@@ -59,14 +59,14 @@ abstract class Base_CPT_List_Hooks {
 	 *
 	 * @var object[]
 	 */
-	protected $supported_shortcode_atts = array(
+	protected $supported_shortcode_atts = [
 		'inx-author'            => false,
 		'inx-limit'             => false,
 		'inx-limit-page'        => false,
 		'inx-ignore-pagination' => false,
 		'inx-order'             => false,
 		'inx-demo'              => 'yes',
-	);
+	];
 
 	/**
 	 * Constructor
@@ -89,13 +89,13 @@ abstract class Base_CPT_List_Hooks {
 		 * WP actions and filters
 		 */
 
-		add_action( 'pre_get_posts', array( $this, 'adjust_frontend_query' ), 11 );
+		add_action( 'pre_get_posts', [ $this, 'adjust_frontend_query' ], 11 );
 
 		/**
 		 * Plugin-specific actions and filters
 		 */
 
-		add_action( "{$plugin_prefix}render_{$this->base_name}_list", array( $this, 'render_list' ), 10 );
+		add_action( "{$plugin_prefix}render_{$this->base_name}_list", [ $this, 'render_list' ], 10 );
 
 		/**
 		 * Shortcodes
@@ -103,7 +103,7 @@ abstract class Base_CPT_List_Hooks {
 
 		if ( ! empty( $this->config['has_shortcode'] ) ) {
 			$this->shortcode_name = "{$public_prefix}{$this->base_name}-list";
-			add_shortcode( $this->shortcode_name, array( $this, 'shortcode_list' ) );
+			add_shortcode( $this->shortcode_name, [ $this, 'shortcode_list' ] );
 		}
 	} // __construct
 
@@ -151,7 +151,7 @@ abstract class Base_CPT_List_Hooks {
 		 * Retrieve query variable values.
 		 */
 
-		$search_query_vars = array();
+		$search_query_vars = [];
 
 		if ( count( $var_names ) > 0 ) {
 			foreach ( $var_names as $var_name ) {
@@ -168,7 +168,7 @@ abstract class Base_CPT_List_Hooks {
 			}
 		}
 
-		if ( is_callable( array( $this->cpt_list, 'get_tax_and_meta_queries' ) ) ) {
+		if ( is_callable( [ $this->cpt_list, 'get_tax_and_meta_queries' ] ) ) {
 			$tax_and_meta_queries = $this->cpt_list->get_tax_and_meta_queries( $search_query_vars );
 			if ( $tax_and_meta_queries['tax_query'] ) {
 				$query->set( 'tax_query', $tax_and_meta_queries['tax_query'] );
@@ -228,7 +228,7 @@ abstract class Base_CPT_List_Hooks {
 	 *
 	 * @param mixed[] $atts Rendering attributes.
 	 */
-	public function render_list( $atts = array() ) {
+	public function render_list( $atts = [] ) {
 		$template = isset( $atts['template'] ) && $atts['template'] ?
 			$atts['template'] :
 			"{$this->base_name}-list/index";
@@ -260,7 +260,7 @@ abstract class Base_CPT_List_Hooks {
 		$supported_atts = $this->supported_shortcode_atts;
 
 		// Add prefixes to user shortcode attributes.
-		$prefixed_atts = array();
+		$prefixed_atts = [];
 		if ( is_array( $atts ) && count( $atts ) > 0 ) {
 			foreach ( $atts as $key => $value ) {
 				if ( isset( $supported_atts[ "inx-{$key}" ] ) ) {

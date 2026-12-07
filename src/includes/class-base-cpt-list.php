@@ -63,13 +63,13 @@ abstract class Base_CPT_List {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render( $template = '', $atts = array() ) {
+	public function render( $template = '', $atts = [] ) {
 		if ( ! $template ) {
 			$template = "{$this->base_name}-list/index";
 		}
 
 		if ( empty( $atts ) || ! is_array( $atts ) ) {
-			$atts = array();
+			$atts = [];
 		}
 
 		$org_query = $this->replace_main_query( $atts );
@@ -97,14 +97,14 @@ abstract class Base_CPT_List {
 	 *
 	 * @return \WP_Post[] Matching CPT post objects (if any).
 	 */
-	public function get_items( $args = array() ) {
+	public function get_items( $args = [] ) {
 		$args = array_merge(
-			array(
+			[
 				'post_type'                     => $this->post_type_name,
-				'post_status'                   => array( 'publish' ),
+				'post_status'                   => [ 'publish' ],
 				'posts_per_page'                => -1,
 				'suppress_pre_get_posts_filter' => true,
-			),
+			],
 			$args
 		);
 
@@ -126,10 +126,10 @@ abstract class Base_CPT_List {
 		$prefix     = $this->config['public_prefix'];
 		$inx_prefix = 'inx-';
 
-		$tax_query  = array( 'relation' => 'AND' );
-		$meta_query = array( 'relation' => 'AND' );
+		$tax_query  = [ 'relation' => 'AND' ];
+		$meta_query = [ 'relation' => 'AND' ];
 
-		$special_flags = array( 'demo' );
+		$special_flags = [ 'demo' ];
 
 		foreach ( $special_flags as $flag ) {
 			$flag_key = "{$inx_prefix}{$flag}";
@@ -137,34 +137,34 @@ abstract class Base_CPT_List {
 			if ( isset( $params[ $flag_key ] ) ) {
 				switch ( strtolower( $params[ $flag_key ] ) ) {
 					case 'only':
-						$meta_query[] = array(
+						$meta_query[] = [
 							'key'     => "_immonex_is_{$flag}",
-							'value'   => array( 1, 'on' ),
+							'value'   => [ 1, 'on' ],
 							'compare' => 'IN',
-						);
+						];
 						break;
 					case 'no':
-						$meta_query[] = array(
+						$meta_query[] = [
 							'relation' => 'OR',
-							array(
+							[
 								'key'     => "_immonex_is_{$flag}",
 								'compare' => 'NOT EXISTS',
-							),
-							array(
+							],
+							[
 								'key'     => "_immonex_is_{$flag}",
-								'value'   => array( 0, 'off', '' ),
+								'value'   => [ 0, 'off', '' ],
 								'compare' => 'IN',
-							),
-						);
+							],
+						];
 						break;
 				}
 			}
 		}
 
-		$queries = array(
+		$queries = [
 			'tax_query'  => count( $tax_query ) > 1 ? $tax_query : false,
 			'meta_query' => count( $meta_query ) > 1 ? $meta_query : false,
-		);
+		];
 
 		if ( $apply_filters ) {
 			$queries = apply_filters(
@@ -195,7 +195,7 @@ abstract class Base_CPT_List {
 
 		global $wp_query;
 
-		$query_vars = array();
+		$query_vars = [];
 
 		// Inherit plugin related variables of main query.
 		foreach ( $wp_query->query_vars as $key => $value ) {
@@ -221,11 +221,11 @@ abstract class Base_CPT_List {
 		}
 
 		$args = array_merge(
-			array(
+			[
 				'post_type'   => $this->post_type_name,
-				'post_status' => array( 'publish' ),
+				'post_status' => [ 'publish' ],
 				'paged'       => $paged,
-			),
+			],
 			$query_vars
 		);
 

@@ -151,7 +151,7 @@ class Quick_Openimmo_Feedback {
 		$anfrage     = ! empty( $prospect['message'] ) ? htmlspecialchars( stripslashes( sanitize_textarea_field( $prospect['message'] ) ), ENT_XML1 ) : '';
 
 		$marketing_type_sale = strtolower( (string) $immobilie->objektkategorie->vermarktungsart['KAUF'] );
-		$is_sale             = in_array( (string) $marketing_type_sale, array( 'true', '1' ), true );
+		$is_sale             = in_array( (string) $marketing_type_sale, [ 'true', '1' ], true );
 		$vermarktungsart     = $is_sale ? 'Verkauf' : 'Vermietung/Verpachtung';
 
 		$bezeichnung = htmlspecialchars( $property->post_title, ENT_XML1 );
@@ -161,7 +161,7 @@ class Quick_Openimmo_Feedback {
 
 		$oi_fb_params = apply_filters(
 			'inx_team_openimmo_feedback_params',
-			array(
+			[
 				'name'             => $name,
 				'openimmo_anid'    => $openimmo_anid,
 				'datum'            => $datum,
@@ -184,7 +184,7 @@ class Quick_Openimmo_Feedback {
 				'tel'              => $tel,
 				'email'            => $email,
 				'anfrage'          => $anfrage,
-			),
+			],
 			$this->property_post_id
 		);
 
@@ -295,10 +295,10 @@ EOT
 			$primary_agent_id = array_shift( $agent_ids );
 			$agency_id        = get_post_meta( $primary_agent_id, '_inx_team_agency_id', true );
 
-			return array(
+			return [
 				'agent_id'  => $primary_agent_id,
 				'agency_id' => $agency_id,
-			);
+			];
 		}
 
 		return false;

@@ -1,6 +1,16 @@
 # Kontaktformular
 
-Das Add-on bringt ein **einheitliches** Kontaktformular mit, das in den Detailansichten und Widgets der [Agenturen](agentur-details) und [Kontaktpersonen](kontaktpersonen-details) verwendet werden kann.
+Das Add-on bringt ein **einheitliches** Kontaktformular mit, das sowohl für objektbezogene Anfragen in den Immobilien-Detailseiten als auch für die allgemeine Kontaktaufnahme mit bestimmten [Ansprechpartnern](kontaktpersonen-details) oder [Immobilienmakler-Agenturen](agentur-details) verwendet werden kann.
+
+Der Fokus hierbei liegt auf einer möglichst einfachen Übermittlung von **Erstanfragen**. Der Formularumfang wurde deswegen in der Standardkonfiguration mit nur vier Eingabefeldern sehr kompakt gestaltet.
+
+!> Das Anfrage-/Kontaktformular dient im Regelfall **nicht** dem direkten Abschluss von Maklerverträgen. Hierfür sind **nach** der initialen Kontaktaufnahme weitere Schritte erforderlich.
+
+Das Formular enthält zudem einen ogligatorischen [Datenschutzhinweis](../schnellstart/einrichtung?id=datenschutzhinweis) inkl. Link zur Datenschutzerklärung, die Teil jeder gewerblichen WP-Website ist (***Einstellungen → Datenschutz*** im Backend).
+
+Eine Bestätigung oder Einwilligung des Formularnutzers in Bezug auf die Verarbeitung der übermittelten Daten (per Checkbox o. ä.) ist **nicht** erforderlich. Für **Sonderfälle**, in denen das Formular bspw. als Teil eines „erweiterten Workflows“ eingesetzt wird, kann aber in den Optionen ein [separater Text](../schnellstart/einrichtung?id=obligatorischer-einwilligungstext) hinterlegt werden, dessen explizite Bestätigung Voraussetzung für die Übermittlung der Formulardaten ist.
+
+Dieser könnte bspw. Hinweise zu den AGB oder einen Link zur [Widerrufsbelehrung](../schnellstart/einrichtung?id=seite-der-widerrufsbelehrung) enthalten. In diesem Zusammenhang können auch die Anpassung der [Beschriftung des Absende-Buttons](../schnellstart/einrichtung?id=absende-button-text) sowie [Dateianhänge](../schnellstart/einrichtung?id=anh%c3%a4nge-pdf) bei den Bestätigungsmails relevant sein.
 
 Die Grundeinstellungen bezüglich Formularumfang und Mailversand/-inhalten werden in den [Plugin-Optionen](../schnellstart/einrichtung#Kontaktformular) vorgenommen.
 
@@ -18,7 +28,7 @@ Per Widget-Einstellung (*Kontaktformular-Umfang*) kann eine erweiterte Variante 
 
 Hier ein Beispiel der Formulareinbindung in einer [Kontaktpersonen-Detailseite](kontaktpersonen-details):
 
-![Kontaktformular in einer Kontaktpersonen-Detailansicht](../assets/scst-contact-form-agent-details-1.jpg)
+![Kontaktformular in einer Kontaktpersonen-Detailansicht](../assets/scst-contact-form-agent-details-1.png)
 
 Auch hier gilt: Eine **erweiterte Formular-Variante** kann in den [Plugin-Optionen](../schnellstart/einrichtung#erweitertes-formular) aktiviert werden. Zudem besteht die Möglichkeit (in Sonderfällen) zusätzliche, **benutzerdefinierte** Formularelemente über den Filter-Hook [`inx_team_contact_form_fields`](../anpassung-erweiterung/filter-inx-team-contact-form-fields) zu ergänzen oder vorhandene Elemente individuell anzupassen.
 

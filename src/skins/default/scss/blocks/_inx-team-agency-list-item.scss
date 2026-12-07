@@ -25,24 +25,18 @@
 }
 
 .inx-team-agency-list-item__logo {
-	position: relative;
+	display: flex;
 	width: 12em;
 	height: 12em;
+	margin: 0 auto;
 	padding: 1em;
-	text-align: center;
-}
+	align-items: center;
+	justify-content: center;
 
-.inx-team-agency-list-item__logo-wrap {
-	position: absolute;
-	top: 50%;
-	left: 0;
-	width: 100%;
-	margin: 0;
-	padding: 1em;
-	-ms-transform: translateY(-50%);
-	transform: translateY(-50%);
-	box-sizing: border-box;
-	color: #D0D0D0;
+	img {
+		max-width: 100%;
+		height: auto;
+	}
 }
 
 .inx-team-agency-list-item__body {

@@ -42,20 +42,20 @@ class WP_Bootstrap {
 	 * @param Kickstart_Team $plugin Main plugin object.
 	 */
 	public function __construct( $bootstrap_data, $plugin ) {
-		$this->data   = is_array( $bootstrap_data ) ? $bootstrap_data : array();
+		$this->data   = is_array( $bootstrap_data ) ? $bootstrap_data : [];
 		$this->prefix = $bootstrap_data['plugin_prefix'];
 		$this->plugin = $plugin;
 
 		if ( ! empty( $bootstrap_data['custom_post_types'] ) ) {
-			add_filter( 'immonex-kickstart_option_fields', array( $this, 'add_slug_rewrites_to_base_plugin_options' ) );
-			add_action( 'init', array( $this, 'register_custom_post_types' ), 100 );
+			add_filter( 'immonex-kickstart_option_fields', [ $this, 'add_slug_rewrites_to_base_plugin_options' ] );
+			add_action( 'init', [ $this, 'register_custom_post_types' ], 100 );
 		}
 
-		add_action( 'show_user_profile', array( $this, 'extend_user_form' ) );
-		add_action( 'edit_user_profile', array( $this, 'extend_user_form' ) );
+		add_action( 'show_user_profile', [ $this, 'extend_user_form' ] );
+		add_action( 'edit_user_profile', [ $this, 'extend_user_form' ] );
 
-		add_action( 'personal_options_update', array( $this, 'save_extended_user_contents' ) );
-		add_action( 'edit_user_profile_update', array( $this, 'save_extended_user_contents' ) );
+		add_action( 'personal_options_update', [ $this, 'save_extended_user_contents' ] );
+		add_action( 'edit_user_profile_update', [ $this, 'save_extended_user_contents' ] );
 	} // __construct
 
 	/**
@@ -78,23 +78,25 @@ class WP_Bootstrap {
 					$label   = __( 'Agent', 'immonex-kickstart-team' );
 					$default = _x( 'real-estate-agents', 'Custom Post Type Slug (plural only!)', 'immonex-kickstart-team' );
 					break;
+				default:
+					continue 2;
 			}
 
-			$fields[] = array(
+			$fields[] = [
 				'name'    => "inx_team_{$cpt_base_name}_post_type_slug_rewrite",
 				'type'    => 'text',
 				'label'   => $label . ' (+Team)',
 				'section' => 'section_post_type_slugs',
-				'args'    => array(
+				'args'    => [
 					'value'       => $this->plugin->{"{$cpt_base_name}_post_type_slug_rewrite"},
 					'description' => wp_sprintf(
 						/* translators: %1$s = CPT default rewrite slug, %2$s = CPT name */
-						'[Team Add-on] ' . __( 'This should be a single term in its plural form and in the site\'s <strong>main language</strong> (usually <strong>%1$s</strong>). If empty, <em>%2$s</em> will be used as base slug.', 'immonex-kickstart-team' ),
+						'[Team Add-on] ' . __( 'This should be a single term in its plural form and in the site\'s <strong>main language</strong> (usually <code>%1$s</code>). If empty, <code>%2$s</code> will be used as base slug.', 'immonex-kickstart-team' ),
 						$default,
 						$cpt['post_type_name']
 					),
-				),
-			);
+				],
+			];
 		}
 
 		return $fields;
@@ -108,9 +110,9 @@ class WP_Bootstrap {
 	public function register_custom_post_types() {
 		$post_type_args = apply_filters(
 			'inx_team_custom_post_type_args',
-			array(
-				'agency'  => array(
-					'labels'       => array(
+			[
+				'agency'  => [
+					'labels'       => [
 						'name'               => __( 'Agencies', 'immonex-kickstart-team' ),
 						'singular_name'      => __( 'Agency', 'immonex-kickstart-team' ),
 						'add_new_item'       => __( 'Add New Agency', 'immonex-kickstart-team' ),
@@ -120,20 +122,20 @@ class WP_Bootstrap {
 						'search_items'       => __( 'Search Agencies', 'immonex-kickstart-team' ),
 						'not_found'          => __( 'No agencies found', 'immonex-kickstart-team' ),
 						'not_found_in_trash' => __( 'No agencies found in Trash', 'immonex-kickstart-team' ),
-					),
+					],
 					'public'       => true,
 					'has_archive'  => apply_filters( 'inx_agency_has_archive', true ),
 					'show_ui'      => true,
 					'show_in_menu' => 'inx_menu',
-					'show_in_rest' => false,
-					'supports'     => array( 'title', 'editor', 'author', 'thumbnail' ),
+					'show_in_rest' => true,
+					'supports'     => [ 'title', 'editor', 'author', 'thumbnail' ],
 					'map_meta_cap' => true,
-					'rewrite'      => array(
+					'rewrite'      => [
 						'slug' => $this->plugin->agency_post_type_slug_rewrite,
-					),
-				),
-				'agent'   => array(
-					'labels'       => array(
+					],
+				],
+				'agent'   => [
+					'labels'       => [
 						'name'               => __( 'Agents', 'immonex-kickstart-team' ),
 						'singular_name'      => __( 'Agent', 'immonex-kickstart-team' ),
 						'add_new_item'       => __( 'Add New Agent', 'immonex-kickstart-team' ),
@@ -143,20 +145,20 @@ class WP_Bootstrap {
 						'search_items'       => __( 'Search Agents', 'immonex-kickstart-team' ),
 						'not_found'          => __( 'No agents found', 'immonex-kickstart-team' ),
 						'not_found_in_trash' => __( 'No agents found in Trash', 'immonex-kickstart-team' ),
-					),
+					],
 					'public'       => true,
 					'has_archive'  => apply_filters( 'inx_agent_has_archive', true ),
 					'show_ui'      => true,
 					'show_in_menu' => 'inx_menu',
-					'show_in_rest' => false,
-					'supports'     => array( 'title', 'editor', 'author', 'thumbnail' ),
+					'show_in_rest' => true,
+					'supports'     => [ 'title', 'editor', 'author', 'thumbnail' ],
 					'map_meta_cap' => true,
-					'rewrite'      => array(
+					'rewrite'      => [
 						'slug' => $this->plugin->agent_post_type_slug_rewrite,
-					),
-				),
-				'inquiry' => array(
-					'labels'       => array(
+					],
+				],
+				'inquiry' => [
+					'labels'       => [
 						'name'               => __( 'Inquiries', 'immonex-kickstart-team' ),
 						'singular_name'      => __( 'Inquiry', 'immonex-kickstart-team' ),
 						'add_new_item'       => __( 'Add New Inquiry', 'immonex-kickstart-team' ),
@@ -166,16 +168,16 @@ class WP_Bootstrap {
 						'search_items'       => __( 'Search Inquiries', 'immonex-kickstart-team' ),
 						'not_found'          => __( 'No inquiries found', 'immonex-kickstart-team' ),
 						'not_found_in_trash' => __( 'No inquiries found in Trash', 'immonex-kickstart-team' ),
-					),
+					],
 					'public'       => false,
 					'has_archive'  => false,
 					'show_ui'      => true,
 					'show_in_menu' => 'inx_menu',
 					'show_in_rest' => false,
-					'supports'     => array( 'title', 'editor' ),
+					'supports'     => [ 'title', 'editor' ],
 					'map_meta_cap' => true,
-				),
-			)
+				],
+			]
 		);
 
 		foreach ( $this->data['custom_post_types'] as $cpt_base_name => $cpt ) {

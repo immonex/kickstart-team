@@ -16,7 +16,11 @@ $inx_skin_heading_level = isset( $immonex_kickstart ) ?
 	$immonex_kickstart->heading_base_level + 1 :
 	2;
 
-get_header();
+if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+	require __DIR__ . '/header.php';
+} else {
+	get_header();
+}
 ?>
 
 <div class="inx-team-agency-archive" role="main">
@@ -37,21 +41,25 @@ get_header();
 		<?php
 		do_action(
 			'inx_team_render_agency_list',
-			array(
+			[
 				'is_regular_archive_page' => true,
 				'inx-order'               => 'title ASC',
-			)
+			]
 		);
 		do_action(
 			'inx_team_render_pagination',
-			array(
+			[
 				'is_regular_archive_page' => true,
 				'cpt'                     => 'agency',
-			)
+			]
 		);
 		?>
 	</div>
 </div>
 
 <?php
-get_footer();
+if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+	require __DIR__ . '/footer.php';
+} else {
+	get_footer();
+}

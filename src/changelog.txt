@@ -1,5 +1,15 @@
 == Changelog ==
 
+= 1.11.0 =
+* Release date: 2026-12-07
+* Reworked the unified contact/inquiry contact form (no consent text by default anymore).
+* Added an option to customize the label of the submit button.
+* Added the option to attach PDF files to form data receipt confirmation mails.
+* Optimized the processing of legal notes imported via immonex OpenImmo2WP.
+* Extended default skin to improve compatibility with block-based themes.
+* Optimized the agency list item display.
+* Updated dependencies.
+
 = 1.10.0 =
 * Release date: 2026-08-06
 * Added admin mail subject options.

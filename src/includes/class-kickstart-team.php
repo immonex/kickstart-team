@@ -10,30 +10,30 @@ namespace immonex\Kickstart\Team;
 /**
  * Main plugin class
  */
-class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
+class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_15_0\Base {
 
 	const PLUGIN_NAME                = 'immonex Kickstart Team';
 	const ADDON_NAME                 = 'Team';
 	const ADDON_TAB_ID               = 'addon_team';
 	const PLUGIN_PREFIX              = 'inx_team_';
 	const PUBLIC_PREFIX              = 'inx-team-';
-	const PLUGIN_VERSION             = '1.10.0';
+	const PLUGIN_VERSION             = '1.11.0';
 	const PLUGIN_HOME_URL            = 'https://de.wordpress.org/plugins/immonex-kickstart-team/';
-	const PLUGIN_DOC_URLS            = array(
+	const PLUGIN_DOC_URLS            = [
 		'de' => 'https://docs.immonex.de/kickstart-team/',
-	);
-	const PLUGIN_SUPPORT_URLS        = array(
+	];
+	const PLUGIN_SUPPORT_URLS        = [
 		'de' => 'https://wordpress.org/support/plugin/immonex-kickstart-team/',
-	);
-	const PLUGIN_DEV_URLS            = array(
+	];
+	const PLUGIN_DEV_URLS            = [
 		'de' => 'https://github.com/immonex/kickstart-team',
-	);
+	];
 	const OPTIONS_LINK_MENU_LOCATION = false;
-	const CUSTOM_POST_TYPES          = array(
+	const CUSTOM_POST_TYPES          = [
 		'agency'  => 'inx_agency',
 		'agent'   => 'inx_agent',
 		'inquiry' => 'inx_inquiry',
-	);
+	];
 	const PARENT_PLUGIN_MAIN_CLASS   = 'immonex\Kickstart\Kickstart';
 
 	/**
@@ -41,24 +41,25 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 	 *
 	 * @var mixed[]
 	 */
-	protected $plugin_options = array(
+	protected $plugin_options = [
 		'plugin_version'                       => self::PLUGIN_VERSION,
 		'skin'                                 => 'default',
 		'enable_agency_archive'                => true,
 		'agency_archive_title'                 => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'enable_agency_single_view'            => true,
-		'agency_single_view_optional_sections' => array( 'agents', 'properties', 'legal_notice' ),
+		'agency_single_view_optional_sections' => [ 'agents', 'properties', 'legal_notice' ],
 		'enable_agent_archive'                 => true,
 		'agent_archive_title'                  => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'enable_agent_single_view'             => true,
-		'agent_single_view_optional_sections'  => array( 'properties', 'agency_link' ),
+		'agent_single_view_optional_sections'  => [ 'properties', 'agency_link' ],
 		'default_contact_section_adaptation'   => 'replace',
 		'default_contact_section_title'        => 'auto',
 		'save_inquiries'                       => true,
 		'extended_form'                        => false,
 		'cancellation_page_id'                 => 0,
-		'consent_text_cancellation'            => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'consent_text_privacy'                 => 'INSERT_TRANSLATED_DEFAULT_VALUE',
+		'consent_text_mandatory'               => '',
+		'submit_button_text'                   => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'form_confirmation_message'            => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'form_confirmation_page'               => '',
 		'send_receipt_confirmation'            => false,
@@ -85,9 +86,10 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 		'rcpt_conf_logo_position'              => 'top_center',
 		'rcpt_conf_mail_template'              => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'rcpt_conf_mail_signature'             => '{{ site_title }}' . PHP_EOL . '{{ site_url }}',
+		'rcpt_conf_attachment_ids'             => '',
 		'agency_post_type_slug_rewrite'        => 'INSERT_TRANSLATED_DEFAULT_VALUE',
 		'agent_post_type_slug_rewrite'         => 'INSERT_TRANSLATED_DEFAULT_VALUE',
-	);
+	];
 
 	/**
 	 * Here we go!
@@ -104,7 +106,7 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 		// Set up custom post types, taxonomies and backend menus.
 		new WP_Bootstrap( $this->bootstrap_data, $this );
 
-		add_filter( 'sanitize_option_immonex-kickstart_options', array( $this, 'synchronize_slugs_from_kickstart_options' ), 5 );
+		add_filter( 'sanitize_option_immonex-kickstart_options', [ $this, 'synchronize_slugs_from_kickstart_options' ], 5 );
 	} // __construct
 
 	/**
@@ -122,126 +124,8 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 	protected function activate_plugin_single_site( $fire_before_hook = true, $fire_after_hook = true ) {
 		parent::activate_plugin_single_site( true, false );
 
-		$update_options = false;
-
-		// Set plugin-specific option values that contain content to be translated (only on first activation).
-		foreach ( $this->plugin_options as $option_name => $option_value ) {
-			if ( 'INSERT_TRANSLATED_DEFAULT_VALUE' === $option_value ) {
-				switch ( $option_name ) {
-					case 'agency_archive_title':
-						$this->plugin_options[ $option_name ] = __( 'Real Estate Agencies', 'immonex-kickstart-team' );
-						$update_options                       = true;
-						break;
-					case 'agent_archive_title':
-						$this->plugin_options[ $option_name ] = __( 'Real Estate Agents', 'immonex-kickstart-team' );
-						$update_options                       = true;
-						break;
-					case 'consent_text_cancellation':
-						$this->plugin_options[ $option_name ] = __( 'According to the [cancellation_policy], I expressly wish that services I have commissioned can be provided even before the statutory cancellation period expires. I am aware that I thereby lose my right of cancellation if the contract is fully fulfilled.', 'immonex-kickstart-team' );
-						$update_options                       = true;
-						break;
-					case 'consent_text_privacy':
-						$this->plugin_options[ $option_name ] = __( 'By submitting I consent to my data being processed and stored in accordance with the [privacy_policy] in order to answer my request. This consent can be revoked at any time.', 'immonex-kickstart-team' );
-						$update_options                       = true;
-						break;
-					case 'form_mail_subject_general':
-						$this->plugin_options[ $option_name ] = wp_sprintf(
-							'[{{ site_title }}] %s',
-							__( 'Inquiry', 'immonex-kickstart-team' )
-						);
-						$update_options                       = true;
-						break;
-					case 'form_mail_subject_property':
-						$this->plugin_options[ $option_name ] = wp_sprintf(
-							'[{{ site_title }}] %s %s',
-							__( 'Inquiry for', 'immonex-kickstart-team' ),
-							'{{ property_title_ext_id }}'
-						);
-						$update_options                       = true;
-						break;
-					case 'form_confirmation_message':
-						$this->plugin_options[ $option_name ] = __( 'Thank you for the inquiry!', 'immonex-kickstart-team' );
-						$update_options                       = true;
-						break;
-					case 'agency_post_type_slug_rewrite':
-						$this->plugin_options[ $option_name ] = _x( 'real-estate-agencies', 'Custom Post Type Slug (plural only!)', 'immonex-kickstart-team' );
-						$update_options                       = true;
-						break;
-					case 'agent_post_type_slug_rewrite':
-						$this->plugin_options[ $option_name ] = _x( 'real-estate-agents', 'Custom Post Type Slug (plural only!)', 'immonex-kickstart-team' );
-						$update_options                       = true;
-						break;
-					case 'rcpt_conf_mail_subject_general':
-						$this->plugin_options[ $option_name ] = wp_sprintf(
-							'[{{ site_title }}] %s',
-							__( 'Confirmation of receipt', 'immonex-kickstart-team' )
-						);
-						$update_options                       = true;
-						break;
-					case 'rcpt_conf_mail_subject_property':
-						$this->plugin_options[ $option_name ] = wp_sprintf(
-							'[{{ site_title }}] %s %s',
-							__( 'Your inquiry for the property', 'immonex-kickstart-team' ),
-							'{{ property_title_ext_id }}'
-						);
-						$update_options                       = true;
-						break;
-					case 'rcpt_conf_mail_template':
-						$this->plugin_options[ $option_name ] = wp_sprintf(
-							'%1$s
-
-{%% if is_property_inquiry %%}
-%2$s
-
-{{ property_title_ext_id_url }}
-{%% else %%}
-%3$s
-{%% endif %%}
-
-{%% if confirmation_sender == \'agent\' %%}
-%4$s
-
-%5$s
-
-{{ sender_info.name }}
-{{ sender_info.company }}
-{%% else %%}
-%6$s
-
-%5$s
-
-{{ sender_info.company }}
-{%% endif %%}',
-							__( 'Good day!', 'immonex-kickstart-team' ),
-							__( 'Thanks for the inquiry on the following property:', 'immonex-kickstart-team' ),
-							__( 'Thanks for the message!', 'immonex-kickstart-team' ),
-							__( 'I will get in touch with you as soon as possible.', 'immonex-kickstart-team' ),
-							__( 'Best regards,', 'immonex-kickstart-team' ),
-							__( 'We will get in touch with you as soon as possible.', 'immonex-kickstart-team' )
-						);
-						$update_options                       = true;
-						break;
-				}
-			}
-		}
-
-		$page_id = $this->find_cancellation_policy_page();
-
-		if ( ! $this->plugin_options['cancellation_page_id'] && $page_id ) {
-			$this->plugin_options['cancellation_page_id'] = $page_id;
-			$update_options                               = true;
-		}
-
-		$facepalm_sigh = 'Mit dem Absenden stimme der Verarbeitung und Speicherung meiner Daten gemäß der [privacy_policy] zwecks Beantwortung meiner Anfrage zu. Diese Einwilligung kann jederzeit widerrufen werden.';
-		if ( $facepalm_sigh === $this->plugin_options['consent_text_privacy'] ) {
-			// TEMPORARY fix.
-			$this->plugin_options['consent_text_privacy'] = str_replace( 'stimme der', 'stimme ich der', $facepalm_sigh );
-			$update_options                               = true;
-		}
-
-		if ( $update_options ) {
-			update_option( $this->plugin_options_name, $this->plugin_options );
-		}
+		$install = new Install( $this->bootstrap_data, $this->utils );
+		$install->insert_translated_default_option_values( $this->plugin_options );
 
 		update_option( 'rewrite_rules', false );
 
@@ -295,14 +179,14 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 
 		parent::init_plugin( $fire_before_hook, $fire_after_hook );
 
-		$core_options     = apply_filters( 'inx_options', array(), 'core' );
+		$core_options     = apply_filters( 'inx_options', [], 'core' );
 		$component_config = array_merge(
 			$this->bootstrap_data,
 			$this->plugin_options,
-			array(
+			[
 				'plugin_home_url' => self::PLUGIN_HOME_URL,
 				'core_options'    => $core_options,
-			)
+			]
 		);
 
 		new Pagination( $component_config, $this->utils );
@@ -312,9 +196,9 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 		}
 
 		if ( is_admin() ) {
-			add_filter( 'immonex-kickstart_option_tabs', array( $this, 'extend_tabs' ), 15 );
-			add_filter( 'immonex-kickstart_option_sections', array( $this, 'extend_sections' ), 15 );
-			add_filter( 'immonex-kickstart_option_fields', array( $this, 'extend_fields' ), 15 );
+			add_filter( 'immonex-kickstart_option_tabs', [ $this, 'extend_tabs' ], 15 );
+			add_filter( 'immonex-kickstart_option_sections', [ $this, 'extend_sections' ], 15 );
+			add_filter( 'immonex-kickstart_option_fields', [ $this, 'extend_fields' ], 15 );
 		}
 
 		// Internal filter.
@@ -393,7 +277,7 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 		wp_localize_script(
 			$this->frontend_base_js_handle,
 			'inx_team',
-			array(
+			[
 				'hide_form_after_submit'  => $this->plugin_options['hide_form_after_submit'],
 				'enable_ts'               => $this->plugin_options['spam_prot_enable_turnstile']
 					&& $ts_sitekey
@@ -411,7 +295,7 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 					__( 'An unexpected error occurred, please contact the <a href="mailto:%s">website admin</a>.', 'immonex-kickstart-team' ),
 					get_bloginfo( 'admin_email' )
 				),
-			)
+			]
 		);
 	} // frontend_scripts_and_styles
 
@@ -427,23 +311,23 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 	 * @return mixed[] Property flag selection options.
 	 */
 	public function get_display_for_options( $key_title_only = true ) {
-		$options = array(
-			'all'                   => array(
+		$options = [
+			'all'                   => [
 				'title' => __( 'all properties', 'immonex-kickstart-team' ),
-			),
-			'all_except_references' => array(
+			],
+			'all_except_references' => [
 				'title' => __( 'all properties except references', 'immonex-kickstart-team' ),
-			),
-			'available_only'        => array(
+			],
+			'available_only'        => [
 				'title' => __( 'available properties only', 'immonex-kickstart-team' ),
-			),
-			'references_only'       => array(
+			],
+			'references_only'       => [
 				'title' => __( 'references only', 'immonex-kickstart-team' ),
-			),
-			'unavailable_only'      => array(
+			],
+			'unavailable_only'      => [
 				'title' => __( 'unavailable properties only', 'immonex-kickstart-team' ),
-			),
-		);
+			],
+		];
 
 		$options = apply_filters( 'inx_team_display_for_options', $options );
 
@@ -451,7 +335,7 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 			return $options;
 		}
 
-		$compact_options = array();
+		$compact_options = [];
 		foreach ( $options as $key => $option ) {
 			$compact_options[ $key ] = $option['title'];
 		}
@@ -513,18 +397,18 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_13_4\Base {
 	public function extend_tabs( $tabs ) {
 		$addon_footer_infos = implode( ' | ', $this->get_plugin_footer_infos() );
 
-		$addon_tabs = array(
-			self::ADDON_TAB_ID => array(
+		$addon_tabs = [
+			self::ADDON_TAB_ID => [
 				'title'      => self::ADDON_NAME,
 				'content'    => '',
-				'attributes' => array(
+				'attributes' => [
 					'tabbed_sections' => true,
 					'plugin_slug'     => $this->plugin_slug,
 					'footer_info'     => $addon_footer_infos,
 					'is_addon_tab'    => true,
-				),
-			),
-		);
+				],
+			],
+		];
 
 		do_action( 'immonex_plugin_options_add_extension_tabs', $this->plugin_slug, $addon_tabs );
 
@@ -643,43 +527,44 @@ and conditions can be used in the related input fields:<br><br>
 			'immonex-kickstart-team'
 		);
 
-		$addon_sections = array(
-			"{$prefix}layout"             => array(
+		$addon_sections = [
+			"{$prefix}layout"             => [
 				'title'       => __( 'Layout & Design', 'immonex-kickstart-team' ),
 				'description' => '',
 				'tab'         => self::ADDON_TAB_ID,
-			),
-			"{$prefix}agencies"           => array(
+			],
+			"{$prefix}agencies"           => [
 				'title'       => __( 'Agencies', 'immonex-kickstart-team' ),
 				'description' => '',
 				'tab'         => self::ADDON_TAB_ID,
-			),
-			"{$prefix}agents"             => array(
+			],
+			"{$prefix}agents"             => [
 				'title'       => __( 'Agents', 'immonex-kickstart-team' ),
 				'description' => '',
 				'tab'         => self::ADDON_TAB_ID,
-			),
-			"{$prefix}property_details"   => array(
+			],
+			"{$prefix}property_details"   => [
 				'title'       => __( 'Property Details', 'immonex-kickstart-team' ),
 				'description' => '',
 				'tab'         => self::ADDON_TAB_ID,
-			),
-			"{$prefix}contact_form"       => array(
+			],
+			"{$prefix}contact_form"       => [
 				'title'       => __( 'Contact Form', 'immonex-kickstart-team' ),
-				'description' => '',
+				'description' => __( 'The focus of the "streamlined", unified contact form is to make an <strong>initial inquiry</strong> as simple as possible—whether general or related to a specific property. (Further steps are required to conclude a brokerage agreement based on this.)', 'immonex-kickstart-team' ) . '<br><br>' . PHP_EOL .
+					__( 'For forms of this type, notices or terms that must be explicitly acknowledged—for example, via a checkbox—before submission are generally <strong>not required</strong>. In exceptional cases, however, these can be entered in the <em>Mandatory Consent Text</em> field.', 'immonex-kickstart-team' ),
 				'tab'         => self::ADDON_TAB_ID,
-			),
-			"{$prefix}contact_form_mails" => array(
+			],
+			"{$prefix}contact_form_mails" => [
 				'title'       => __( 'Contact Form Mails', 'immonex-kickstart-team' ),
-				'description' => array( $templating_info, $ext_templating_info ),
+				'description' => [ $templating_info, $ext_templating_info ],
 				'tab'         => self::ADDON_TAB_ID,
-			),
-			"{$prefix}rcpt_conf_mails"    => array(
+			],
+			"{$prefix}rcpt_conf_mails"    => [
 				'title'       => __( 'Receipt Confirmation Mails', 'immonex-kickstart-team' ),
-				'description' => array( $templating_info, $ext_templating_info ),
+				'description' => [ $templating_info, $ext_templating_info ],
 				'tab'         => self::ADDON_TAB_ID,
-			),
-		);
+			],
+		];
 
 		do_action( 'immonex_plugin_options_add_extension_sections', $this->plugin_slug, $addon_sections );
 
@@ -700,7 +585,7 @@ and conditions can be used in the related input fields:<br><br>
 
 		$pages = apply_filters(
 			'inx_page_list_all_languages',
-			$this->utils['template']->get_page_list( array( 'lang' => '' ) )
+			$this->utils['template']->get_page_list( [ 'lang' => '' ] )
 		);
 
 		if ( count( $pages ) > 0 ) {
@@ -715,28 +600,28 @@ and conditions can be used in the related input fields:<br><br>
 				);
 			}
 		}
-		$pages_list = array( __( 'none', 'immonex-kickstart-team' ) ) + $pages;
+		$pages_list = [ __( 'none', 'immonex-kickstart-team' ) ] + $pages;
 
-		$addon_fields = array(
-			array(
+		$addon_fields = [
+			[
 				'name'    => 'skin',
 				'type'    => 'select',
 				'label'   => __( 'Skin', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}layout",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'A skin is a set of templates files (PHP, Twig, CSS, JS etc.) and related resources like images and fonts for plugin frontend elements and pages.', 'immonex-kickstart-team' ),
 					'options'     => $this->utils['template']->get_frontend_skins(),
 					'value'       => $this->plugin_options['skin'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'enable_agency_archive',
 				'type'    => 'checkbox',
 				'label'   => __( 'Archive', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}agencies",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
@@ -746,26 +631,26 @@ and conditions can be used in the related input fields:<br><br>
 						__( 'This has no effect on lists embedded via shortcode or widget.', 'immonex-kickstart-team' )
 					),
 					'value'       => $this->plugin_options['enable_agency_archive'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'agency_archive_title',
 				'type'    => 'text',
 				'label'   => __( 'Archive Title', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}agencies",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'default title for the agency post type archive pages', 'immonex-kickstart-team' ),
 					'value'       => $this->plugin_options['agency_archive_title'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'enable_agency_single_view',
 				'type'    => 'checkbox',
 				'label'   => __( 'Single View', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}agencies",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
@@ -775,14 +660,14 @@ and conditions can be used in the related input fields:<br><br>
 						__( 'This has no effect on views embedded via shortcode or widget.', 'immonex-kickstart-team' )
 					),
 					'value'       => $this->plugin_options['enable_agency_single_view'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'agency_single_view_optional_sections',
 				'type'    => 'checkbox_group',
 				'label'   => __( 'Optional Sections', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}agencies",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'Enable or disable sections to appear in addition to the contact information in the <strong>single views</strong> (depending on the skin).', 'immonex-kickstart-team' )
@@ -794,20 +679,20 @@ and conditions can be used in the related input fields:<br><br>
 							__( 'agency', 'immonex-kickstart-team' )
 						)
 						. ')',
-					'options'     => array(
+					'options'     => [
 						'agents'       => __( 'Agents (Team)', 'immonex-kickstart-team' ),
 						'properties'   => __( 'related Real Estate Offers', 'immonex-kickstart-team' ),
 						'legal_notice' => __( 'Legal Notice', 'immonex-kickstart-team' ),
-					),
+					],
 					'value'       => $this->plugin_options['agency_single_view_optional_sections'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'enable_agent_archive',
 				'type'    => 'checkbox',
 				'label'   => __( 'Archive', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}agents",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
@@ -817,26 +702,26 @@ and conditions can be used in the related input fields:<br><br>
 						__( 'This has no effect on lists embedded via shortcode or widget.', 'immonex-kickstart-team' )
 					),
 					'value'       => $this->plugin_options['enable_agent_archive'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'agent_archive_title',
 				'type'    => 'text',
 				'label'   => __( 'Archive Title', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}agents",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'default title for the agent post type archive pages', 'immonex-kickstart-team' ),
 					'value'       => $this->plugin_options['agent_archive_title'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'enable_agent_single_view',
 				'type'    => 'checkbox',
 				'label'   => __( 'Single View', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}agents",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
@@ -846,14 +731,14 @@ and conditions can be used in the related input fields:<br><br>
 						__( 'This has no effect on views embedded via shortcode or widget.', 'immonex-kickstart-team' )
 					),
 					'value'       => $this->plugin_options['enable_agent_single_view'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'agent_single_view_optional_sections',
 				'type'    => 'checkbox_group',
 				'label'   => __( 'Optional Sections', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}agents",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'Enable or disable sections to appear in addition to the contact information in the <strong>single views</strong> (depending on the skin).', 'immonex-kickstart-team' )
@@ -865,49 +750,49 @@ and conditions can be used in the related input fields:<br><br>
 							__( 'agent', 'immonex-kickstart-team' )
 						)
 						. ')',
-					'options'     => array(
+					'options'     => [
 						'properties'  => __( 'related Real Estate Offers', 'immonex-kickstart-team' ),
 						'agency_link' => __( 'Footer Box with Agency Details Link (Name/Logo and Short Description)', 'immonex-kickstart-team' ),
-					),
+					],
 					'value'       => $this->plugin_options['agent_single_view_optional_sections'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'default_contact_section_adaptation',
 				'type'    => 'select',
 				'label'   => __( 'Default Contact Section Adaptation', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}property_details",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'The default contact data section in <strong>property detail pages</strong> can optionally be disabled or replaced by the related primary agent contact data and form supplied by this add-on.', 'immonex-kickstart-team' ),
-					'options'     => array(
+					'options'     => [
 						''        => __( 'no change', 'immonex-kickstart-team' ),
 						'replace' => __( 'replace', 'immonex-kickstart-team' ),
 						'disable' => __( 'disable', 'immonex-kickstart-team' ),
-					),
+					],
 					'value'       => $this->plugin_options['default_contact_section_adaptation'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'default_contact_section_title',
 				'type'    => 'text',
 				'label'   => __( 'Default Contact Section Headline', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}property_details",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'default headline for the contact section/form in property detail pages if <strong>replace</strong> is selected above', 'immonex-kickstart-team' ) .
 						' (' . __( 'Use "auto" for a gender-related default title.', 'immonex-kickstart-team' ) . ')',
 					'value'       => $this->plugin_options['default_contact_section_title'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'save_inquiries',
 				'type'    => 'checkbox',
 				'label'   => __( 'Save Inquiries', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
@@ -916,126 +801,142 @@ and conditions can be used in the related input fields:<br><br>
 						admin_url( 'edit.php?post_type=' . self::CUSTOM_POST_TYPES['inquiry'] )
 					),
 					'value'       => $this->plugin_options['save_inquiries'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'extended_form',
 				'type'    => 'checkbox',
 				'label'   => __( 'Extended Form', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'Add salutation, street, postal code and city as required fields in contact forms by default (can be overridden by widget option or shortcode attribute).', 'immonex-kickstart-team' ),
 					'value'       => $this->plugin_options['extended_form'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'cancellation_page_id',
 				'type'    => 'select',
 				'label'   => __( 'Cancellation Policy Page', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
-					'description' => __( 'If a cancellation policy page is selected, the following consent text will be added to the form.', 'immonex-kickstart-team' ) . ' (' .
-						__( "If the page is available in multiple languages, please select the version in the <strong>site's primary language</strong> here.", 'immonex-kickstart-team' ) . ')',
+					'description' => __( 'If a cancellation policy page is selected here, a corresponding link can be added to the following two input fields with <code>[cancellation_policy]</code>.', 'immonex-kickstart-team' ) . ' (' .
+						__( "If the page is available in multiple languages, the version in the <strong>site's primary language</strong> is to be selected here.", 'immonex-kickstart-team' ) . ')',
 					'options'     => $pages_list,
 					'value'       => $this->plugin_options['cancellation_page_id'],
-				),
-			),
-			array(
-				'name'    => 'consent_text_cancellation',
-				'type'    => 'textarea',
-				'label'   => __( 'Cancellation Consent Text', 'immonex-kickstart-team' ),
-				'section' => "{$prefix}contact_form",
-				'args'    => array(
-					'plugin_slug' => $this->plugin_slug,
-					'option_name' => $this->plugin_options_name,
-					'description' => __( 'This text must be confirmed by the user if a cancellation policy page has been selected above (insert <code>[cancellation_policy]</code> to add a link).', 'immonex-kickstart-team' ),
-					'value'       => $this->plugin_options['consent_text_cancellation'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'consent_text_privacy',
 				'type'    => 'textarea',
 				'label'   => __( 'Privacy Note', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
 						/* translators: %s = privacy options page URL */
-						__( 'The privacy policy notice is mandatory, but does <strong>not</strong> have to be confirmed (insert <code>[privacy_policy]</code> to add a link to the privacy policy page defined in the <a href="%s">site options</a>).', 'immonex-kickstart-team' ),
+						__( 'The privacy policy notice is mandatory, but does <strong>not</strong> have to be confirmed. With <code>[privacy_policy]</code> and <code>[cancellation_policy]</code> links to the respective pages (see <a href="%s">site options</a> and selection above) can be inserted.', 'immonex-kickstart-team' ),
 						admin_url( 'options-privacy.php' )
+					) . '<br>' . PHP_EOL .
+					wp_sprintf(
+						/* translators: %s = options page URL */
+						__( 'If <em>Cloudflare Turnstile</em> is used for spam and bot protection (see option below), a corresponding <a href="%s">notice</a> is automatically appended.', 'immonex-kickstart-team' ),
+						admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_general&section_tab=7#wp-immonex-kickstart_turnstile_consent_note-wrap' )
 					),
 					'value'       => $this->plugin_options['consent_text_privacy'],
-				),
-			),
-			array(
+				],
+			],
+			[
+				'name'    => 'consent_text_mandatory',
+				'type'    => 'textarea',
+				'label'   => __( 'Mandatory Consent Text', 'immonex-kickstart-team' ),
+				'section' => "{$prefix}contact_form",
+				'args'    => [
+					'plugin_slug' => $this->plugin_slug,
+					'option_name' => $this->plugin_options_name,
+					'description' => __( 'In <strong>special cases</strong>, it may be necessary for certain conditions to be explicitly confirmed before the form data can be submitted. These can be specified here.', 'immonex-kickstart-team' ),
+					'value'       => $this->plugin_options['consent_text_mandatory'],
+				],
+			],
+			[
+				'name'    => 'submit_button_text',
+				'type'    => 'text',
+				'label'   => __( 'Submit Button Text', 'immonex-kickstart-team' ),
+				'section' => "{$prefix}contact_form",
+				'args'    => [
+					'plugin_slug' => $this->plugin_slug,
+					'option_name' => $this->plugin_options_name,
+					'value'       => $this->plugin_options['submit_button_text'],
+				],
+			],
+			[
 				'name'    => 'form_confirmation_message',
 				'type'    => 'text',
 				'label'   => __( 'Confirmation Message', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'This message is being displayed when the form data have been successfully submitted.', 'immonex-kickstart-team' ) . ' ' .
 						__( 'Embedding in a (local) confirmation page is possbile with the shortcode <code>[inx-team-contact-form-confirmation-message]</code>.', 'immonex-kickstart-team' ),
 					'value'       => $this->plugin_options['form_confirmation_message'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'form_confirmation_page',
 				'type'    => 'text',
 				'label'   => __( 'Confirmation Page ID/URL', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'Redirect to this page (<strong>ID</strong>) or full URL on successful form submissions.', 'immonex-kickstart-team' ) .
 						' (' . __( 'Enter the ID of the page in the <strong>primary language</strong> in multilingual sites.', 'immonex-kickstart-team' ) . ')',
 					'value'       => $this->plugin_options['form_confirmation_page'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'hide_form_after_submit',
 				'type'    => 'checkbox',
 				'label'   => __( 'Hide form after submit', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'value'       => $this->plugin_options['hide_form_after_submit'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'header_spam_protection',
 				'type'    => 'subsection_header',
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'title'       => __( 'Spam Protection', 'immonex-kickstart-team' ),
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'spam_prot_enable_honeypot',
 				'type'    => 'checkbox',
 				'label'   => wp_sprintf( __( 'Honeypot', 'immonex-kickstart-team' ) ),
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'value'       => $this->plugin_options['spam_prot_enable_honeypot'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'spam_prot_enable_time_threshold',
 				'type'    => 'number',
 				'label'   => __( 'Time Threshold', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug'  => $this->plugin_slug,
 					'option_name'  => $this->plugin_options_name,
 					'description'  => __( 'Block form submissions that are "too fast", that is, within the stated number of seconds after the page has loaded (0 to disable).', 'immonex-kickstart-team' ),
@@ -1044,14 +945,14 @@ and conditions can be used in the related input fields:<br><br>
 					'min'          => 0,
 					'max'          => 20,
 					'value'        => $this->plugin_options['spam_prot_enable_time_threshold'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'spam_prot_enable_turnstile',
 				'type'    => 'checkbox',
 				'label'   => 'Cloudflare Turnstile',
 				'section' => "{$prefix}contact_form",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
@@ -1063,13 +964,13 @@ and conditions can be used in the related input fields:<br><br>
 					'value'       => $this->plugin_options['spam_prot_enable_turnstile'],
 					'doc_url'     => 'https://docs.immonex.de/kickstart/#/schnellstart/einrichtung?id=cloudflare-turnstile',
 					'condition'   => function () {
-						$options   = apply_filters( 'inx_options', array(), 'core' );
+						$options   = apply_filters( 'inx_options', [], 'core' );
 						$is_active = ! empty( $options['turnstile_sitekey'] )
 							&& strlen( $options['turnstile_sitekey'] ) >= 20
 							&& ! empty( $options['turnstile_secret_key'] )
 							&& strlen( $options['turnstile_secret_key'] ) >= 24;
 
-						return array(
+						return [
 							'is_active' => $is_active,
 							'info'      => wp_sprintf(
 								/* translators: %s = Turnstile options tab URL */
@@ -1077,28 +978,28 @@ and conditions can be used in the related input fields:<br><br>
 								admin_url( 'admin.php?page=immonex-kickstart_settings&tab=tab_general&section_tab=7#immonex-kickstart_turnstile_sitekey' )
 							),
 							'value'     => 0,
-						);
+						];
 					},
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'form_mail_sender_name',
 				'type'    => 'text',
 				'label'   => __( 'Sender Name', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'sender <strong>name</strong> for form mails (default: <em>WordPress</em> – may be overridden by an SMTP plugin if installed)', 'immonex-kickstart-team' ),
 					'value'       => $this->plugin_options['form_mail_sender_name'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'form_mail_sender_email',
 				'type'    => 'email',
 				'label'   => __( 'Sender Email', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
@@ -1107,38 +1008,38 @@ and conditions can be used in the related input fields:<br><br>
 						get_option( 'admin_email' )
 					),
 					'value'       => $this->plugin_options['form_mail_sender_email'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'fallback_form_mail_recipients',
 				'type'    => 'email_list',
 				'label'   => __( 'Fallback Recipient Mail Addresses', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'comma-separated list of <strong>fallback</strong> recipient addresses used if no property related agent/agency address is determinable (default: main site admin address)', 'immonex-kickstart-team' ),
 					'value'       => $this->plugin_options['fallback_form_mail_recipients'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'form_mail_cc_recipients',
 				'type'    => 'email_list',
 				'label'   => __( 'CC Mail Addresses', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'comma-separated list of addresses to which <strong>copies of all inquiry mails</strong> should be sent', 'immonex-kickstart-team' ),
 					'value'       => $this->plugin_options['form_mail_cc_recipients'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'admin_mails_as_html',
 				'type'    => 'checkbox',
 				'label'   => __( 'Send HTML Mails', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
@@ -1147,39 +1048,39 @@ and conditions can be used in the related input fields:<br><br>
 						__( 'contact form messages/inquiries', 'immonex-kickstart-team' )
 					),
 					'value'       => $this->plugin_options['admin_mails_as_html'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'form_mail_subject_general',
 				'type'    => 'text',
 				'label'   => __( 'Subject (General)', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'The Twig variables listed above can be used here and in the following field.', 'immonex-kickstart-team' ),
 					'value'       => $this->plugin_options['form_mail_subject_general'],
 					'class'       => 'large-text',
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'form_mail_subject_property',
 				'type'    => 'text',
 				'label'   => __( 'Subject (Property Inquiries)', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'value'       => $this->plugin_options['form_mail_subject_property'],
 					'class'       => 'large-text',
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'admin_contact_form_mail_template',
 				'type'    => 'wysiwyg',
 				'label'   => __( 'Contact Form Mail Body', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug'     => $this->plugin_slug,
 					'option_name'     => $this->plugin_options_name,
 					'description'     => wp_sprintf(
@@ -1190,37 +1091,37 @@ and conditions can be used in the related input fields:<br><br>
 						__( 'The variable <code>{{ form_data }}</code> <strong>must</strong> be included.', 'immonex-kickstart-team' ) . ' ' .
 						__( 'If this field is <strong>empty</strong>, a default template in the skin folder will be used instead.', 'immonex-kickstart-team' ),
 					'value'           => $this->plugin_options['admin_contact_form_mail_template'],
-					'editor_settings' => array(
+					'editor_settings' => [
 						'default_editor' => 'tinymce',
 						'teeny'          => true,
-						'quicktags'      => array( 'buttons' => 'strong,em,link,img,close' ),
+						'quicktags'      => [ 'buttons' => 'strong,em,link,img,close' ],
 						'tinymce'        => true,
-					),
-				),
-			),
-			array(
+					],
+				],
+			],
+			[
 				'name'    => 'oi_feedback_type',
 				'type'    => 'select',
 				'label'   => __( 'OpenImmo-Feedback Type', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}contact_form_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'This option defines if and how <strong>OpenImmo-Feedback-XML data</strong> are attached to contact form mails sent to admin/agent recipients (e.g. for further processing in an external software solution).', 'immonex-kickstart-team' ),
-					'options'     => array(
+					'options'     => [
 						''           => _x( 'none', 'as a synonym for "without"', 'immonex-kickstart-team' ),
 						'attachment' => __( 'Attachment', 'immonex-kickstart-team' ),
 						'body'       => __( 'Mail Body', 'immonex-kickstart-team' ),
-					),
+					],
 					'value'       => $this->plugin_options['oi_feedback_type'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'oi_feedback_auto_salutation',
 				'type'    => 'checkbox',
 				'label'   => wp_sprintf( __( 'Auto Salutation', 'immonex-kickstart-team' ) ),
 				'section' => "{$prefix}contact_form_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
@@ -1229,51 +1130,51 @@ and conditions can be used in the related input fields:<br><br>
 						'https://genderize.io/'
 					),
 					'value'       => $this->plugin_options['oi_feedback_auto_salutation'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'send_receipt_confirmation',
 				'type'    => 'checkbox',
 				'label'   => __( 'Receipt Confirmation', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}rcpt_conf_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'Activate if prospects shall receive a receipt confirmation mail on successful contact form submissions.', 'immonex-kickstart-team' ),
 					'value'       => $this->plugin_options['send_receipt_confirmation'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'rcpt_conf_mail_subject_general',
 				'type'    => 'text',
 				'label'   => __( 'Subject (General)', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}rcpt_conf_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'The Twig variables listed above can be used here and in the following field.', 'immonex-kickstart-team' ),
 					'value'       => $this->plugin_options['rcpt_conf_mail_subject_general'],
 					'class'       => 'large-text',
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'rcpt_conf_mail_subject_property',
 				'type'    => 'text',
 				'label'   => __( 'Subject (Property Inquiries)', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}rcpt_conf_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'value'       => $this->plugin_options['rcpt_conf_mail_subject_property'],
 					'class'       => 'large-text',
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'rcpt_conf_mails_as_html',
 				'type'    => 'checkbox',
 				'label'   => __( 'Send HTML Mails', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}rcpt_conf_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => wp_sprintf(
@@ -1282,32 +1183,33 @@ and conditions can be used in the related input fields:<br><br>
 						__( 'receipt confirmations', 'immonex-kickstart-team' )
 					),
 					'value'       => $this->plugin_options['rcpt_conf_mails_as_html'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'rcpt_conf_logo_id',
-				'type'    => 'media_image_select',
+				'type'    => 'media_select',
 				'label'   => __( 'Logo', 'immonex-kickstart-team' ) .
 					' (' . __( 'HTML Mails', 'immonex-kickstart-team' ) . ')',
 				'section' => "{$prefix}rcpt_conf_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'If the sending of HTML mails is activated, a logo can be inserted.', 'immonex-kickstart-team' ),
+					'media_type'  => 'image',
 					'value'       => $this->plugin_options['rcpt_conf_logo_id'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'rcpt_conf_logo_position',
 				'type'    => 'select',
 				'label'   => __( 'Logo Position', 'immonex-kickstart-team' ) .
 					' (' . __( 'HTML Mails', 'immonex-kickstart-team' ) . ')',
 				'section' => "{$prefix}rcpt_conf_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug' => $this->plugin_slug,
 					'option_name' => $this->plugin_options_name,
 					'description' => __( 'If selected, you can specify where the logo should appear in the mail here.', 'immonex-kickstart-team' ),
-					'options'     => array(
+					'options'     => [
 						'top_center'    => __( 'top', 'immonex-kickstart-team' ) . ' ' .
 							__( 'centered', 'immonex-kickstart-team' ),
 						'top_left'      => __( 'top', 'immonex-kickstart-team' ) . ' ' .
@@ -1320,16 +1222,16 @@ and conditions can be used in the related input fields:<br><br>
 							__( 'left', 'immonex-kickstart-team' ),
 						'footer_right'  => __( 'bottom', 'immonex-kickstart-team' ) . ' ' .
 							__( 'right', 'immonex-kickstart-team' ),
-					),
+					],
 					'value'       => $this->plugin_options['rcpt_conf_logo_position'],
-				),
-			),
-			array(
+				],
+			],
+			[
 				'name'    => 'rcpt_conf_mail_template',
 				'type'    => 'wysiwyg',
 				'label'   => __( 'Mail Body', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}rcpt_conf_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug'     => $this->plugin_slug,
 					'option_name'     => $this->plugin_options_name,
 					'description'     => wp_sprintf(
@@ -1339,34 +1241,48 @@ and conditions can be used in the related input fields:<br><br>
 					) . ' ' .
 						__( 'If this field is <strong>empty</strong>, a default template in the skin folder will be used instead.', 'immonex-kickstart-team' ),
 					'value'           => $this->plugin_options['rcpt_conf_mail_template'],
-					'editor_settings' => array(
+					'editor_settings' => [
 						'default_editor' => 'tinymce',
 						'teeny'          => true,
-						'quicktags'      => array( 'buttons' => 'strong,em,link,img,close' ),
+						'quicktags'      => [ 'buttons' => 'strong,em,link,img,close' ],
 						'tinymce'        => true,
-					),
-				),
-			),
-			array(
+					],
+				],
+			],
+			[
 				'name'    => 'rcpt_conf_mail_signature',
 				'type'    => 'wysiwyg',
 				'label'   => __( 'Signature', 'immonex-kickstart-team' ),
 				'section' => "{$prefix}rcpt_conf_mails",
-				'args'    => array(
+				'args'    => [
 					'plugin_slug'     => $this->plugin_slug,
 					'option_name'     => $this->plugin_options_name,
 					'description'     => __( 'The (optional) signature is added below the main content of the email.', 'immonex-kickstart-team' ) . ' ' .
 						__( 'The Twig variables listed above can be used here, too.', 'immonex-kickstart-team' ),
 					'value'           => $this->plugin_options['rcpt_conf_mail_signature'],
-					'editor_settings' => array(
+					'editor_settings' => [
 						'default_editor' => 'tinymce',
 						'teeny'          => true,
-						'quicktags'      => array( 'buttons' => 'strong,em,link,img,close' ),
+						'quicktags'      => [ 'buttons' => 'strong,em,link,img,close' ],
 						'tinymce'        => true,
-					),
-				),
-			),
-		);
+					],
+				],
+			],
+			[
+				'name'    => 'rcpt_conf_attachment_ids',
+				'type'    => 'media_select',
+				'label'   => __( 'Attachments', 'immonex-kickstart-team' ) . ' (PDF)',
+				'section' => "{$prefix}rcpt_conf_mails",
+				'args'    => [
+					'plugin_slug' => $this->plugin_slug,
+					'option_name' => $this->plugin_options_name,
+					'description' => __( 'Up to five PDF documents can be attached to the receipt confirmation emails.', 'immonex-kickstart-team' ),
+					'media_type'  => 'application/pdf',
+					'max_files'   => 5,
+					'value'       => $this->plugin_options['rcpt_conf_attachment_ids'],
+				],
+			],
+		];
 
 		do_action(
 			'immonex_plugin_options_add_extension_fields',
@@ -1387,10 +1303,10 @@ and conditions can be used in the related input fields:<br><br>
 	 */
 	private function find_cancellation_policy_page() {
 		$pages        = get_pages();
-		$search_terms = array(
+		$search_terms = [
 			strtolower( __( 'Withdrawal', 'immonex-kickstart-team' ) ),
 			strtolower( __( 'Cancellation', 'immonex-kickstart-team' ) ),
-		);
+		];
 
 		if ( count( $pages ) > 0 ) {
 			foreach ( $pages as $page ) {

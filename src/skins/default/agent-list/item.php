@@ -76,7 +76,7 @@ $inx_skin_photo = isset( $template_data['elements']['photo'] ) ?
 
 			<?php
 			if ( ! empty( $template_data['elements'] ) ) :
-				$inx_skin_displayed_values      = array();
+				$inx_skin_displayed_values      = [];
 				$inx_skin_current_section_order = false;
 				?>
 			<div class="inx-team-agent-list-item__var-elements uk-margin-top">

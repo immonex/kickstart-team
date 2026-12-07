@@ -37,7 +37,7 @@ class Agency_List_Hooks extends Base_CPT_List_Hooks {
 	public function __construct( $config, $utils ) {
 		$config = array_merge(
 			$config,
-			array( 'has_shortcode' => true )
+			[ 'has_shortcode' => true ]
 		);
 
 		parent::__construct( $config, $utils );
@@ -46,14 +46,14 @@ class Agency_List_Hooks extends Base_CPT_List_Hooks {
 		 * WP actions and filters
 		 */
 
-		add_filter( 'document_title_parts', array( $this, 'modify_archive_document_title' ) );
-		add_filter( 'get_the_archive_title', array( $this, 'modify_archive_title' ) );
+		add_filter( 'document_title_parts', [ $this, 'modify_archive_document_title' ] );
+		add_filter( 'get_the_archive_title', [ $this, 'modify_archive_title' ] );
 
 		/**
 		 * Plugin-specific filters
 		 */
 
-		add_filter( 'inx_agency_has_archive', array( $this, 'has_archive' ) );
+		add_filter( 'inx_agency_has_archive', [ $this, 'has_archive' ] );
 	} // __construct
 
 	/**

@@ -51,48 +51,48 @@ class Agent_Hooks extends Base_CPT_Hooks {
 		 */
 
 		// Hook save_post instead of save_post_inx_agent due to CMB2 priority issue.
-		add_action( 'save_post', array( $this, 'maybe_update_post_title' ), 90, 3 );
-		add_action( 'save_post', array( $this, 'update_property_agency_ids' ), 90, 3 );
-		add_action( 'deleted_post', array( $this, 'remove_outdated_agent_ids' ) );
-		add_action( 'template_redirect', array( $this, 'prevent_page_param_redirect' ), 0 );
+		add_action( 'save_post', [ $this, 'maybe_update_post_title' ], 90, 3 );
+		add_action( 'save_post', [ $this, 'update_property_agency_ids' ], 90, 3 );
+		add_action( 'deleted_post', [ $this, 'remove_outdated_agent_ids' ] );
+		add_action( 'template_redirect', [ $this, 'prevent_page_param_redirect' ], 0 );
 
-		add_filter( 'template_include', array( $this, 'maybe_disable_single_view' ) );
+		add_filter( 'template_include', [ $this, 'maybe_disable_single_view' ] );
 
 		/**
 		 * OpenImmo2WP filters
 		 */
 
-		add_filter( 'immonex_oi2wp_import_agency_xml_before_import', array( $this, 'set_xml_agency' ) );
-		add_filter( 'immonex_oi2wp_create_agent', array( $this, 'create_agent_by_xml' ), 10, 4 );
-		add_filter( 'immonex_oi2wp_assign_agent', array( $this, 'maybe_update_agent' ), 10, 5 );
+		add_filter( 'immonex_oi2wp_import_agency_xml_before_import', [ $this, 'set_xml_agency' ] );
+		add_filter( 'immonex_oi2wp_create_agent', [ $this, 'create_agent_by_xml' ], 10, 4 );
+		add_filter( 'immonex_oi2wp_assign_agent', [ $this, 'maybe_update_agent' ], 10, 5 );
 
 		/**
 		 * Kickstart filters
 		 */
 
-		add_filter( 'inx_special_query_vars', array( $this, 'add_agent_query_vars' ), 10, 2 );
-		add_filter( 'inx_search_tax_and_meta_queries', array( $this, 'maybe_add_agent_query' ), 10, 3 );
-		add_filter( 'inx_detail_page_elements', array( $this, 'replace_default_contact_section' ) );
-		add_filter( 'inx_agent_has_single_view', array( $this, 'has_single_view' ) );
+		add_filter( 'inx_special_query_vars', [ $this, 'add_agent_query_vars' ], 10, 2 );
+		add_filter( 'inx_search_tax_and_meta_queries', [ $this, 'maybe_add_agent_query' ], 10, 3 );
+		add_filter( 'inx_detail_page_elements', [ $this, 'replace_default_contact_section' ] );
+		add_filter( 'inx_agent_has_single_view', [ $this, 'has_single_view' ] );
 
 		/**
 		 * Plugin-specific filters
 		 */
 
-		add_filter( 'inx_team_get_agent_template_data', array( $this, 'get_agent_data' ), 10, 2 );
+		add_filter( 'inx_team_get_agent_template_data', [ $this, 'get_agent_data' ], 10, 2 );
 
 		// Filters for "manually" creating and updating agents.
-		add_filter( 'inx_team_create_agent', array( $this, 'create_agent' ), 10, 2 );
-		add_filter( 'inx_team_update_agent', array( $this, 'update_agent' ), 10, 3 );
+		add_filter( 'inx_team_create_agent', [ $this, 'create_agent' ], 10, 2 );
+		add_filter( 'inx_team_update_agent', [ $this, 'update_agent' ], 10, 3 );
 
 		// Internal hook.
-		add_filter( 'inx_team_get_agent_elements', array( $this, 'get_agent_elements' ) );
+		add_filter( 'inx_team_get_agent_elements', [ $this, 'get_agent_elements' ] );
 
 		/**
 		 * Shortcodes
 		 */
 
-		add_shortcode( 'inx-team-agent', array( $this, 'shortcode_agent' ) );
+		add_shortcode( 'inx-team-agent', [ $this, 'shortcode_agent' ] );
 	} // __construct
 
 	/**
@@ -143,9 +143,9 @@ class Agent_Hooks extends Base_CPT_Hooks {
 			return false;
 		}
 
-		$initial_agent_post_data = array(
+		$initial_agent_post_data = [
 			'post_title' => $title,
-		);
+		];
 
 		$post_author = false;
 		if ( ! empty( $data['post_author'] ) ) {
@@ -158,10 +158,10 @@ class Agent_Hooks extends Base_CPT_Hooks {
 			$initial_agent_post_data['post_author'] = (int) $post_author;
 		}
 
-		$initial_agent_meta = array(
+		$initial_agent_meta = [
 			'_immonex_import_folder'     => addslashes( $import_folder ),
 			"{$agent_prefix}auto_update" => isset( $data['auto_update'] ) ? (bool) $data['auto_update'] : true,
-		);
+		];
 
 		$agent_id = $agent->create(
 			$initial_agent_post_data,
@@ -221,16 +221,16 @@ class Agent_Hooks extends Base_CPT_Hooks {
 			return false;
 		}
 
-		$initial_agent_post_data = array(
+		$initial_agent_post_data = [
 			'post_title'  => $title,
 			'post_author' => $core_data['user_id'],
-		);
+		];
 
-		$initial_agent_meta = array(
+		$initial_agent_meta = [
 			'_immonex_import_folder'     => addslashes( $core_data['import_folder'] ),
 			'_immonex_is_demo'           => ! empty( $core_data['is_demo'] ),
 			"{$agent_prefix}auto_update" => true,
-		);
+		];
 
 		$agent_id = $agent->create(
 			$initial_agent_post_data,
@@ -401,7 +401,7 @@ class Agent_Hooks extends Base_CPT_Hooks {
 		);
 		$queries['meta_query']   = is_array( $queries['meta_query'] ) ?
 			$queries['meta_query'] :
-			array( 'relation' => 'AND' );
+			[ 'relation' => 'AND' ];
 		$queries['meta_query'][] = $agent_query;
 
 		return $queries;
@@ -426,20 +426,20 @@ class Agent_Hooks extends Base_CPT_Hooks {
 				if ( 'disable' === $this->config['default_contact_section_adaptation'] ) {
 					unset( $elements['contact_person'] );
 				} elseif ( 'replace' === $this->config['default_contact_section_adaptation'] ) {
-					$params = array(
+					$params = [
 						'inx_team_render_single_agent',
 						$agent->post->ID,
 						'single-agent/default-contact-element-replacement',
-						array(
+						[
 							'type'          => 'default_contact_element_replacement',
 							'convert_links' => true,
-						),
-					);
+						],
+					];
 
-					$elements['contact_person'] = array(
+					$elements['contact_person'] = [
 						'do_action' => $params,
 						'template'  => '',
-					);
+					];
 				}
 			}
 		}
@@ -543,16 +543,16 @@ class Agent_Hooks extends Base_CPT_Hooks {
 			/**
 			 * Create a new agency post.
 			 */
-			$initial_agency_post_data = array(
+			$initial_agency_post_data = [
 				'post_title'  => $company,
 				'post_author' => $core_data['user_id'],
-			);
+			];
 
-			$initial_agency_meta = array(
+			$initial_agency_meta = [
 				'_immonex_import_folder'      => addslashes( $core_data['import_folder'] ),
 				'_immonex_is_demo'            => ! empty( $core_data['is_demo'] ),
 				"{$agency_prefix}auto_update" => true,
-			);
+			];
 
 			$agency_id = $agency->create(
 				$initial_agency_post_data,
@@ -597,10 +597,10 @@ class Agent_Hooks extends Base_CPT_Hooks {
 			}
 
 			if ( $name ) {
-				remove_filter( 'save_post', array( $this, __FUNCTION__ ), 90, 3 );
+				remove_filter( 'save_post', [ $this, __FUNCTION__ ], 90, 3 );
 				$post->post_title = $name;
 				wp_update_post( $post );
-				add_filter( 'save_post', array( $this, __FUNCTION__ ), 90, 3 );
+				add_filter( 'save_post', [ $this, __FUNCTION__ ], 90, 3 );
 			}
 		}
 	} // maybe_update_post_title
@@ -626,18 +626,18 @@ class Agent_Hooks extends Base_CPT_Hooks {
 
 		$property_ids = apply_filters(
 			'inx_get_properties',
-			array(),
-			array(
+			[],
+			[
 				'inx-primary-agent' => $agent_id,
 				'fields'            => 'ids',
-			)
+			]
 		);
 
 		if ( count( $property_ids ) > 0 ) {
 			foreach ( $property_ids as $property_id ) {
 				delete_post_meta( $property_id, '_inx_team_agency_id' );
 
-				$agent_ids            = array( $agent_id );
+				$agent_ids            = [ $agent_id ];
 				$additional_agent_ids = get_post_meta( $property_id, '_inx_team_agents', true );
 				if (
 					is_array( $additional_agent_ids ) &&
@@ -649,7 +649,7 @@ class Agent_Hooks extends Base_CPT_Hooks {
 					);
 				}
 
-				$agency_ids = array();
+				$agency_ids = [];
 				if ( count( $agent_ids ) > 0 ) {
 					foreach ( $agent_ids as $agent_id ) {
 						$agency_id = get_post_meta( $agent_id, '_inx_team_agency_id', true );
@@ -689,15 +689,15 @@ class Agent_Hooks extends Base_CPT_Hooks {
 		 * as primary contact.
 		 */
 
-		$args         = array(
+		$args         = [
 			'post_type'                     => Kickstart::PROPERTY_POST_TYPE_NAME,
 			'fields'                        => 'ids',
 			'suppress_pre_get_posts_filter' => true,
 			'numberposts'                   => -1,
-			'meta_query'                    => array(
+			'meta_query'                    => [
 				$primary_agent_meta_query,
-			),
-		);
+			],
+		];
 		$property_ids = get_posts( $args );
 
 		if ( count( $property_ids ) > 0 ) {
@@ -711,7 +711,7 @@ class Agent_Hooks extends Base_CPT_Hooks {
 		 * within the further (secondary) contacts.
 		 */
 
-		$args['meta_query'] = array( $agent_meta_query );
+		$args['meta_query'] = [ $agent_meta_query ];
 		$property_ids       = get_posts( $args );
 
 		if ( count( $property_ids ) > 0 ) {
@@ -743,20 +743,20 @@ class Agent_Hooks extends Base_CPT_Hooks {
 	 *
 	 * @return mixed[] Property and related meta data.
 	 */
-	public function get_agent_data( $template_data = array(), $atts = array() ) {
+	public function get_agent_data( $template_data = [], $atts = [] ) {
 		$agent = false;
 
 		if ( ! empty( $atts['post_id'] ) ) {
 			$agent = $this->get_post_instance( $atts['post_id'] );
 
 			if ( ! $agent || empty( $agent->post ) ) {
-				return array();
+				return [];
 			}
 		} else {
 			$agent = $this->get_primary_agent_for_current_property();
 		}
 
-		return $agent ? $agent->get_template_data() : array();
+		return $agent ? $agent->get_template_data() : [];
 	} // get_agent_data
 
 	/**
@@ -768,7 +768,7 @@ class Agent_Hooks extends Base_CPT_Hooks {
 	 *
 	 * @return mixed[] Agent elements.
 	 */
-	public function get_agent_elements( $elements = array() ) {
+	public function get_agent_elements( $elements = [] ) {
 		$agent = new Agent( 0, $this->config, $this->utils );
 
 		$elements = $agent->get_elements();
@@ -837,13 +837,13 @@ class Agent_Hooks extends Base_CPT_Hooks {
 	 *
 	 * @return string Rendered shortcode contents.
 	 */
-	public function shortcode_agent( $atts = array() ) {
+	public function shortcode_agent( $atts = [] ) {
 		if ( is_admin() && empty( $atts['is_preview'] ) ) {
 			return '';
 		}
 
 		if ( empty( $atts ) ) {
-			$atts = array();
+			$atts = [];
 		}
 
 		$default_template = 'index';
@@ -910,7 +910,7 @@ class Agent_Hooks extends Base_CPT_Hooks {
 	 *
 	 * @return Agent|bool Agent object or false if inexistent/indeterminable.
 	 */
-	private function get_primary_agent_for_current_property( &$atts = array() ) {
+	private function get_primary_agent_for_current_property( &$atts = [] ) {
 		$agent       = false;
 		$prefix      = $this->get_post_instance()->prefix;
 		$property_id = apply_filters(

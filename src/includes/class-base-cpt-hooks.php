@@ -69,20 +69,20 @@ abstract class Base_CPT_Hooks {
 			! empty( $config['has_single_template'] )
 			|| $utils['template']->locate_template_file( "single-{$this->base_name}" )
 		) {
-			add_filter( 'single_template', array( $this, 'register_single_template' ), 20 );
+			add_filter( 'single_template', [ $this, 'register_single_template' ], 20 );
 		}
 		if (
 			! empty( $config['has_archive_template'] )
 			|| $utils['template']->locate_template_file( "archive-{$this->base_name}" )
 		) {
-			add_filter( 'archive_template', array( $this, 'register_archive_template' ), 20 );
+			add_filter( 'archive_template', [ $this, 'register_archive_template' ], 20 );
 		}
 
 		/**
 		 * Plugin-specific actions and filters
 		 */
 
-		add_action( "{$plugin_prefix}render_single_{$this->base_name}", array( $this, 'render_single' ), 10, 4 );
+		add_action( "{$plugin_prefix}render_single_{$this->base_name}", [ $this, 'render_single' ], 10, 4 );
 	} // __construct
 
 	/**
@@ -152,7 +152,7 @@ abstract class Base_CPT_Hooks {
 	 *
 	 * @return string Rendered template contents.
 	 */
-	public function render_single( $post_id = false, $template = '', $atts = array(), $output = true ) {
+	public function render_single( $post_id = false, $template = '', $atts = [], $output = true ) {
 		if ( ! $post_id && empty( $atts['is_preview'] ) ) {
 			$post_id = $this->utils['general']->get_the_ID();
 		}

@@ -73,17 +73,17 @@ class Base_CPT_Post {
 	 *
 	 * @var mixed[]
 	 */
-	protected $preview_data = array();
+	protected $preview_data = [];
 
 	/**
 	 * Cache
 	 *
 	 * @var mixed[]
 	 */
-	protected $cache = array(
-		'elements'       => array(),
-		'element_values' => array(),
-	);
+	protected $cache = [
+		'elements'       => [],
+		'element_values' => [],
+	];
 
 	/**
 	 * Constructor
@@ -100,7 +100,7 @@ class Base_CPT_Post {
 		$this->utils  = $utils;
 		$this->prefix = '_' . $config['plugin_prefix'] . $this->base_name . '_';
 
-		$this->config['core_options'] = apply_filters( 'inx_options', array(), 'core' );
+		$this->config['core_options'] = apply_filters( 'inx_options', [], 'core' );
 	} // __construct
 
 	/**
@@ -112,10 +112,10 @@ class Base_CPT_Post {
 	 */
 	public function set_post( $post_or_id ) {
 		$this->post  = null;
-		$this->cache = array(
-			'elements'       => array(),
-			'element_values' => array(),
-		);
+		$this->cache = [
+			'elements'       => [],
+			'element_values' => [],
+		];
 
 		if ( is_numeric( $post_or_id ) ) {
 			$this->post = get_post( $post_or_id );
@@ -145,7 +145,7 @@ class Base_CPT_Post {
 	 *
 	 * @return int|\WP_Error Post ID or WP_Error object on failure.
 	 */
-	public function create( $postarr, $custom_fields = array() ) {
+	public function create( $postarr, $custom_fields = [] ) {
 		$postarr['post_type'] = $this->post_type_name;
 
 		$postarr = apply_filters( "inx_team_{$this->base_name}_new_post_data", $postarr );
@@ -181,19 +181,19 @@ class Base_CPT_Post {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render( $template = '', $atts = array() ) {
+	public function render( $template = '', $atts = [] ) {
 		if ( ! $template ) {
 			$template = "single-{$this->base_name}/index";
 		}
 
 		$template_data = array_merge(
 			$this->config,
-			array(
+			[
 				'instance' => $this,
 				'post_id'  => $this->post ? $this->post->ID : false,
 				'title'    => $this->post ? $this->post->post_title : '',
 				'content'  => $this->post ? $this->post->post_content : '',
-			),
+			],
 			$atts
 		);
 
@@ -214,13 +214,13 @@ class Base_CPT_Post {
 	 * @return string[] Key:Name list of networks.
 	 */
 	public function get_networks() {
-		$networks = array(
+		$networks = [
 			'xing'      => 'XING',
 			'linkedin'  => 'LinkedIn',
 			'x'         => 'X',
 			'facebook'  => 'Facebook',
 			'instagram' => 'Instagram',
-		);
+		];
 
 		return apply_filters( "inx_team_{$this->base_name}_networks", $networks );
 	} // get_networks
@@ -236,11 +236,11 @@ class Base_CPT_Post {
 	 */
 	protected function get_network_urls( $value_getter ) {
 		if ( ! is_a( $this->post, 'WP_Post' ) || ! $this->post->ID ) {
-			return array();
+			return [];
 		}
 
 		$prefix   = '_' . $this->config['plugin_prefix'] . $this->base_name . '_';
-		$urls     = array();
+		$urls     = [];
 		$networks = $this->get_networks();
 
 		if ( count( $networks ) > 0 ) {
@@ -248,19 +248,19 @@ class Base_CPT_Post {
 				$url = get_post_meta( $this->post->ID, "{$prefix}{$key}_url", true );
 
 				if ( $url ) {
-					$urls[ $key ] = array(
+					$urls[ $key ] = [
 						'name' => $name,
 						'url'  => $url,
-					);
+					];
 				} elseif ( 'x' === $key ) {
 					$url = get_post_meta( $this->post->ID, "{$prefix}twitter_url", true );
 
 					if ( $url ) {
 						// Convert Twitter to X URL.
-						$urls[ $key ] = array(
+						$urls[ $key ] = [
 							'name' => $name,
 							'url'  => $url,
-						);
+						];
 
 						add_post_meta( $this->post->ID, "{$prefix}{$key}_url", $url, true );
 						delete_post_meta( $this->post->ID, "{$prefix}twitter_url" );
@@ -284,7 +284,7 @@ class Base_CPT_Post {
 	 */
 	protected function get_network_icons( $value_getter ) {
 		$network_urls = $value_getter( 'network_urls' );
-		$items        = array();
+		$items        = [];
 
 		if ( empty( $network_urls ) ) {
 			return '';
@@ -318,7 +318,7 @@ class Base_CPT_Post {
 	 *
 	 * @return mixed Example value or false if indeterminable.
 	 */
-	protected function get_preview_value( $key, $atts = array() ) {
+	protected function get_preview_value( $key, $atts = [] ) {
 		return apply_filters(
 			'inx_team_preview_value',
 			isset( $this->preview_data[ $key ] ) ? $this->preview_data[ $key ] : '',
@@ -365,7 +365,7 @@ class Base_CPT_Post {
 	 * @return string Address string.
 	 */
 	protected function get_address( $value_getter, $divider = ', ' ) {
-		if ( ! in_array( $this->base_name, array( 'agent', 'agency' ), true ) ) {
+		if ( ! in_array( $this->base_name, [ 'agent', 'agency' ], true ) ) {
 			return '';
 		}
 
@@ -405,7 +405,7 @@ class Base_CPT_Post {
 	 */
 	protected function get_featured_image( $value_getter ) {
 		if (
-			! in_array( $this->base_name, array( 'agent', 'agency' ), true )
+			! in_array( $this->base_name, [ 'agent', 'agency' ], true )
 			|| ! is_a( $this->post, 'WP_Post' )
 			|| ! $this->post->ID
 		) {
@@ -427,12 +427,12 @@ class Base_CPT_Post {
 			$matches[1] :
 			get_the_post_thumbnail_url( $this->post, 'large' );
 
-		return array(
+		return [
 			'id'  => $thumbnail_id,
 			'url' => $url,
 			'tag' => $tag,
 			'raw' => $tag,
-		);
+		];
 	} // get_featured_image
 
 	/**
@@ -447,7 +447,7 @@ class Base_CPT_Post {
 	 */
 	protected function get_coords( $value_getter ) {
 		if (
-			! in_array( $this->base_name, array( 'agent', 'agency' ), true )
+			! in_array( $this->base_name, [ 'agent', 'agency' ], true )
 			|| ! is_a( $this->post, 'WP_Post' )
 			|| get_post_meta( $this->post->ID, '_immonex_is_demo', true )
 		) {
@@ -456,7 +456,7 @@ class Base_CPT_Post {
 
 		$lat          = get_post_meta( $this->post->ID, '_inx_lat', true );
 		$lng          = get_post_meta( $this->post->ID, '_inx_lng', true );
-		$coords_check = implode( ',', array( $lat, $lng ) );
+		$coords_check = implode( ',', [ $lat, $lng ] );
 
 		if (
 			'0,0' !== $coords_check
@@ -468,7 +468,7 @@ class Base_CPT_Post {
 		) {
 			$address     = $this->get_address_single_line( $value_getter );
 			$country_iso = call_user_func( $value_getter, 'country_iso' );
-			$api_keys    = array();
+			$api_keys    = [];
 
 			if ( $country_iso ) {
 				$address .= ', ' . $country_iso;
@@ -489,10 +489,10 @@ class Base_CPT_Post {
 			}
 		}
 
-		return array(
+		return [
 			'lat' => $lat,
 			'lng' => $lng,
-		);
+		];
 	} // get_coords
 
 	/**
@@ -513,15 +513,15 @@ class Base_CPT_Post {
 		}
 
 		if ( preg_match( '/^[0-9 +-]+$/', $value ) ) {
-			return array(
+			return [
 				'raw'  => $value,
 				'link' => wp_sprintf( '<a href="tel:%1$s">%1$s</a>', $value ),
-			);
+			];
 		} elseif ( is_email( $value ) ) {
-			return array(
+			return [
 				'raw'  => $value,
 				'link' => wp_sprintf( '<a href="mailto:%1$s">%1$s</a>', $value ),
-			);
+			];
 		}
 
 		return $value;
@@ -543,7 +543,7 @@ class Base_CPT_Post {
 			$key = 'x';
 		}
 
-		$uk_brands = array(
+		$uk_brands = [
 			'500px',
 			'behance',
 			'dribbble',
@@ -573,7 +573,7 @@ class Base_CPT_Post {
 			'xing',
 			'yelp',
 			'youtube',
-		);
+		];
 
 		return in_array( $key, $uk_brands, true ) ? $key : 'world';
 	} // get_network_icon_key

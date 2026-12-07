@@ -31,9 +31,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 				'inx_team_render_single_agency',
 				false,
 				'agency-list/item',
-				array(
+				[
 					'convert_links' => true,
-				)
+				]
 			);
 			do_action( 'inx_team_after_render_agency_list_item' );
 			?>

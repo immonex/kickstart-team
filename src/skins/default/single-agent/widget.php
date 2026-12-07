@@ -48,7 +48,7 @@ if (
 
 	<?php
 	if ( ! empty( $template_data['elements'] ) ) :
-		$inx_skin_displayed_values      = array();
+		$inx_skin_displayed_values      = [];
 		$inx_skin_current_section_order = false;
 
 		foreach ( $template_data['elements'] as $inx_skin_element_key => $inx_skin_element ) :
@@ -99,18 +99,18 @@ if (
 					// phpcs:ignore
 					$inx_skin_action,
 					'',
-					array(
+					[
 						'origin_post_id'     => $template_data['agent_id'],
 						'contact_form_scope' => $template_data['contact_form_scope'],
 						'is_preview'         => $template_data['is_preview'],
-					)
+					]
 				);
 				continue;
 			}
 
 			if (
 				$inx_skin_link_type
-				&& in_array( $inx_skin_element_key, array( 'photo', 'full_name', 'full_name_incl_title' ), true )
+				&& in_array( $inx_skin_element_key, [ 'photo', 'full_name', 'full_name_incl_title' ], true )
 				&& $template_data['url']
 			) {
 				if ( 'external' === $inx_skin_link_type ) {

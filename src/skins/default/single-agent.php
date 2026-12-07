@@ -10,7 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-get_header();
+if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+	require __DIR__ . '/header.php';
+} else {
+	get_header();
+}
 ?>
 <div class="uk-container" role="main">
 <?php
@@ -23,10 +27,10 @@ while ( have_posts() ) {
 			'inx_team_render_single_agent',
 			false,
 			'',
-			array(
+			[
 				'is_regular_single_page' => true,
 				'convert_links'          => true,
-			)
+			]
 		);
 		do_action( 'inx_team_after_render_single_agent' );
 	} else {
@@ -36,4 +40,8 @@ while ( have_posts() ) {
 ?>
 </div>
 <?php
-get_footer();
+if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+	require __DIR__ . '/footer.php';
+} else {
+	get_footer();
+}

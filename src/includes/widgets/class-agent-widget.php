@@ -24,9 +24,9 @@ class Agent_Widget extends \WP_Widget {
 		parent::__construct(
 			'inx_agent_widget',
 			'immonex Kickstart: ' . __( 'Agent', 'immonex-kickstart-team' ),
-			array(
+			[
 				'description' => __( 'Property related agent information and contact data/form', 'immonex-kickstart-team' ),
-			)
+			]
 		);
 	} // __construct
 
@@ -64,7 +64,7 @@ class Agent_Widget extends \WP_Widget {
 			return;
 		}
 
-		$elements = array();
+		$elements = [];
 		foreach ( $instance as $key => $value ) {
 			if (
 				'show_' === substr( $key, 0, 5 )
@@ -83,7 +83,7 @@ class Agent_Widget extends \WP_Widget {
 			$immonex_kickstart_team->cpt_hooks['Agent_Hooks']->render_single(
 				$agent_ids[0],
 				'single-agent/widget',
-				array(
+				[
 					'type'               => 'widget',
 					'before_title'       => isset( $args['before_title'] ) ? $args['before_title'] : '',
 					'title'              => apply_filters( 'widget_title', isset( $instance['title'] ) ? $instance['title'] : '' ),
@@ -93,7 +93,7 @@ class Agent_Widget extends \WP_Widget {
 					'contact_form_scope' => ! empty( $instance['contact_form_scope'] ) ? $instance['contact_form_scope'] : '',
 					'convert_links'      => isset( $instance['convert_links'] ) ? ! empty( $instance['convert_links'] ) : true,
 					'elements'           => $elements,
-				)
+				]
 			);
 		}
 
@@ -115,12 +115,12 @@ class Agent_Widget extends \WP_Widget {
 		global $immonex_kickstart_team;
 
 		$selectable_elements = $this->get_selectable_elements();
-		$options             = array(
+		$options             = [
 			'display_for'        => 'all',
 			'link_type'          => 'internal',
 			'convert_links'      => true,
 			'contact_form_scope' => '',
-		);
+		];
 
 		$instance = wp_parse_args( (array) $instance, array_merge( $selectable_elements['defaults'], $options ) );
 		$title    = isset( $instance['title'] ) ? $instance['title'] : 'auto';
@@ -226,7 +226,7 @@ class Agent_Widget extends \WP_Widget {
 	 * @return mixed[] Sanitized values to be saved.
 	 */
 	public function update( $new_instance, $old_instance ) {
-		$instance          = array();
+		$instance          = [];
 		$instance['title'] = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
 
 		$selectable_elements = $this->get_selectable_elements();
@@ -280,15 +280,15 @@ class Agent_Widget extends \WP_Widget {
 		global $immonex_kickstart_team;
 
 		if ( empty( $immonex_kickstart_team->cpt_hooks['Agent_Hooks'] ) ) {
-			return array(
-				'full_data' => array(),
-				'defaults'  => array(),
-			);
+			return [
+				'full_data' => [],
+				'defaults'  => [],
+			];
 		}
 
 		$agent               = $immonex_kickstart_team->cpt_hooks['Agent_Hooks']->get_post_instance();
 		$elements            = $agent->get_elements();
-		$selectable_elements = array();
+		$selectable_elements = [];
 
 		foreach ( $elements as $key => $element ) {
 			if ( ! empty( $element['selectable_for_output'] ) ) {

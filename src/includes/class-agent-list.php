@@ -43,7 +43,7 @@ class Agent_List extends Base_CPT_List {
 		$queries    = parent::get_tax_and_meta_queries( $params, false );
 
 		if ( empty( $queries['meta_query'] ) ) {
-			$queries['meta_query'] = array( 'relation' => 'AND' );
+			$queries['meta_query'] = [ 'relation' => 'AND' ];
 		}
 
 		foreach ( $params as $key => $value ) {
@@ -53,11 +53,11 @@ class Agent_List extends Base_CPT_List {
 
 			switch ( $key ) {
 				case "{$inx_prefix}agency":
-					$queries['meta_query'][] = array(
+					$queries['meta_query'][] = [
 						'key'     => '_inx_team_agency_id',
-						'value'   => is_array( $value ) ? $value : array( $value ),
+						'value'   => is_array( $value ) ? $value : [ $value ],
 						'compare' => 'IN',
-					);
+					];
 					break;
 			}
 		}

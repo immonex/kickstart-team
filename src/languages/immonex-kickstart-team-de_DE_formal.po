@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the immonex Kickstart Team package.
 msgid ""
 msgstr ""
-"Project-Id-Version: immonex Kickstart Team 1.10\n"
+"Project-Id-Version: immonex Kickstart Team 1.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/src\n"
-"POT-Creation-Date: 2026-08-06T09:37:14+00:00\n"
-"PO-Revision-Date: 2026-08-06 11:38+0200\n"
+"POT-Creation-Date: 2026-12-02T09:04:38+00:00\n"
+"PO-Revision-Date: 2026-12-02 10:05+0100\n"
 "Last-Translator: \n"
 "Language-Team: Carsten Scheuer <scheuer@inveris.de>\n"
 "Language: de_DE@formal\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #. Plugin Name of the plugin
 #: immonex-kickstart-team.php:3
@@ -51,60 +51,60 @@ msgstr "https://immonex.dev/"
 msgid "Contact Data"
 msgstr "Kontaktdaten"
 
-#: includes/class-agency-backend-form.php:83 includes/class-agency.php:475
-#: includes/class-agency.php:1135 includes/class-agent-backend-form.php:137
+#: includes/class-agency-backend-form.php:83 includes/class-agency.php:487
+#: includes/class-agency.php:1155 includes/class-agent-backend-form.php:137
 #: includes/class-agent.php:661 includes/class-inquiry-backend-form.php:122
 msgid "Email"
 msgstr "E-Mail"
 
 #: includes/class-agency-backend-form.php:89
-#: includes/class-agency-backend-form.php:223 includes/class-agency.php:485
-#: includes/class-agency.php:1130 includes/class-agent.php:711
-#: includes/class-contact-form.php:625 includes/class-contact-form.php:626
+#: includes/class-agency-backend-form.php:223 includes/class-agency.php:497
+#: includes/class-agency.php:1150 includes/class-agent.php:711
+#: includes/class-contact-form.php:640 includes/class-contact-form.php:641
 #: includes/class-inquiry-backend-form.php:116
 msgid "Phone"
 msgstr "Telefon"
 
-#: includes/class-agency-backend-form.php:95 includes/class-agency.php:495
+#: includes/class-agency-backend-form.php:95 includes/class-agency.php:507
 #: includes/class-agent-backend-form.php:185 includes/class-agent.php:771
 msgid "Fax"
 msgstr "Fax"
 
-#: includes/class-agency-backend-form.php:107 includes/class-agency.php:512
+#: includes/class-agency-backend-form.php:107 includes/class-agency.php:524
 #: includes/class-agent-backend-form.php:203 includes/class-agent.php:806
-#: includes/class-contact-form.php:588 includes/class-contact-form.php:589
+#: includes/class-contact-form.php:603 includes/class-contact-form.php:604
 #: includes/class-inquiry-backend-form.php:98
 msgid "Street"
 msgstr "Straße"
 
-#: includes/class-agency-backend-form.php:113 includes/class-agency.php:520
+#: includes/class-agency-backend-form.php:113 includes/class-agency.php:532
 #: includes/class-agent-backend-form.php:209 includes/class-agent.php:815
 msgid "House Number"
 msgstr "Hausnummer"
 
-#: includes/class-agency-backend-form.php:119 includes/class-agency.php:528
+#: includes/class-agency-backend-form.php:119 includes/class-agency.php:540
 #: includes/class-agent-backend-form.php:215 includes/class-agent.php:824
 msgid "ZIP Code"
 msgstr "PLZ"
 
-#: includes/class-agency-backend-form.php:125 includes/class-agency.php:536
+#: includes/class-agency-backend-form.php:125 includes/class-agency.php:548
 #: includes/class-agent-backend-form.php:221 includes/class-agent.php:833
-#: includes/class-contact-form.php:606 includes/class-contact-form.php:607
+#: includes/class-contact-form.php:621 includes/class-contact-form.php:622
 #: includes/class-inquiry-backend-form.php:110
 msgid "City"
 msgstr "Ort"
 
-#: includes/class-agency-backend-form.php:131 includes/class-agency.php:544
+#: includes/class-agency-backend-form.php:131 includes/class-agency.php:556
 #: includes/class-agent-backend-form.php:227 includes/class-agent.php:842
 msgid "P.O. Box"
 msgstr "Postfach"
 
-#: includes/class-agency-backend-form.php:137 includes/class-agency.php:552
+#: includes/class-agency-backend-form.php:137 includes/class-agency.php:564
 #: includes/class-agent-backend-form.php:233 includes/class-agent.php:850
 msgid "P.O. Box ZIP Code"
 msgstr "Postfach-PLZ"
 
-#: includes/class-agency-backend-form.php:143 includes/class-agency.php:560
+#: includes/class-agency-backend-form.php:143 includes/class-agency.php:572
 #: includes/class-agent-backend-form.php:239 includes/class-agent.php:858
 msgid "P.O. Box City"
 msgstr "Postfach-Ort"
@@ -133,7 +133,7 @@ msgstr "Breitengrad"
 msgid "Longitude"
 msgstr "Längengrad"
 
-#: includes/class-agency-backend-form.php:179 includes/class-agency.php:687
+#: includes/class-agency-backend-form.php:179 includes/class-agency.php:699
 #: includes/class-agent-backend-form.php:263
 #: includes/class-agent-backend-form.php:280 includes/class-agent.php:928
 msgid "Business/Social Networks"
@@ -143,7 +143,7 @@ msgstr "Netzwerke (Business/Social)"
 msgid "Legal Information"
 msgstr "Rechtliche Informationen"
 
-#: includes/class-agency-backend-form.php:211 includes/class-agency.php:461
+#: includes/class-agency-backend-form.php:211 includes/class-agency.php:473
 #: includes/class-agent-backend-form.php:191 includes/class-agent.php:790
 msgid "Company"
 msgstr "Firma"
@@ -152,25 +152,25 @@ msgstr "Firma"
 msgid "Address"
 msgstr "Adresse"
 
-#: includes/class-agency-backend-form.php:229 includes/class-agency.php:1140
+#: includes/class-agency-backend-form.php:229 includes/class-agency.php:1160
 msgid "Represented by"
 msgstr "Vertreten durch"
 
-#: includes/class-agency-backend-form.php:235 includes/class-agency.php:647
-#: includes/class-agency.php:1102
+#: includes/class-agency-backend-form.php:235 includes/class-agency.php:659
+#: includes/class-agency.php:1122
 msgid "Supervisory Authority"
 msgstr "Aufsichtsbehörde"
 
-#: includes/class-agency-backend-form.php:241 includes/class-agency.php:655
+#: includes/class-agency-backend-form.php:241 includes/class-agency.php:667
 msgid "Registry Court"
 msgstr "Registergericht"
 
-#: includes/class-agency-backend-form.php:247 includes/class-agency.php:663
+#: includes/class-agency-backend-form.php:247 includes/class-agency.php:675
 msgid "Trade Register Number"
 msgstr "Handelsregister-Nr."
 
-#: includes/class-agency-backend-form.php:253 includes/class-agency.php:671
-#: includes/class-agency.php:1162
+#: includes/class-agency-backend-form.php:253 includes/class-agency.php:683
+#: includes/class-agency.php:1182
 msgid "VATIN"
 msgstr "USt-ID"
 
@@ -178,8 +178,8 @@ msgstr "USt-ID"
 msgid "Further Information"
 msgstr "Weitere Angaben"
 
-#: includes/class-agency-backend-form.php:265 includes/class-agency.php:600
-#: includes/class-agency.php:607 includes/class-kickstart-team.php:800
+#: includes/class-agency-backend-form.php:265 includes/class-agency.php:612
+#: includes/class-agency.php:619 includes/class-kickstart-team.php:685
 #: skins/default/single-agency/index.php:188
 msgid "Legal Notice"
 msgstr "Impressum"
@@ -194,7 +194,7 @@ msgstr "Sonstiges"
 msgid "Auto Update"
 msgstr "Auto-Update"
 
-#: includes/class-agency-backend-form.php:296 includes/class-agency.php:576
+#: includes/class-agency-backend-form.php:296 includes/class-agency.php:588
 #: includes/class-agent.php:875
 msgid "Address Publishing Approval"
 msgstr "Adressveröffentlichung"
@@ -269,69 +269,69 @@ msgstr ""
 "handelt. Zugehörige Kontaktformulardaten werden in diesem Fall "
 "<strong>nicht</strong> übermittelt."
 
-#: includes/class-agency.php:454 includes/class-agency.php:909
-#: includes/class-kickstart-team.php:1290
+#: includes/class-agency.php:466 includes/class-agency.php:921
+#: includes/class-kickstart-team.php:1191
 msgid "Logo"
 msgstr "Logo"
 
-#: includes/class-agency.php:468
+#: includes/class-agency.php:480
 msgid "About"
 msgstr "Über"
 
-#: includes/class-agency.php:505 includes/class-agent.php:782
+#: includes/class-agency.php:517 includes/class-agent.php:782
 msgid "URL (Company)"
 msgstr "URL (Unternehmen)"
 
-#: includes/class-agency.php:568 includes/class-agent.php:866
+#: includes/class-agency.php:580 includes/class-agent.php:866
 msgid "Country (ISO3)"
 msgstr "Land (ISO3)"
 
-#: includes/class-agency.php:583 includes/class-agent.php:882
+#: includes/class-agency.php:595 includes/class-agent.php:882
 msgid "Full Address"
 msgstr "Vollständige Adresse"
 
-#: includes/class-agency.php:585 includes/class-agent.php:884
+#: includes/class-agency.php:597 includes/class-agent.php:884
 msgid "Disables &quot;City&quot; if set."
 msgstr "Deaktiviert &quot;Ort&quot;, sofern markiert."
 
-#: includes/class-agency.php:592 includes/class-agent.php:891
+#: includes/class-agency.php:604 includes/class-agent.php:891
 msgid "Address (single line)"
 msgstr "Adresse (einzelne Zeile)"
 
-#: includes/class-agency.php:615
+#: includes/class-agency.php:627
 msgid "Company (Legal)"
 msgstr "Firma (Impressum)"
 
-#: includes/class-agency.php:623
+#: includes/class-agency.php:635
 msgid "Address (Legal)"
 msgstr "Adresse (Impressum)"
 
-#: includes/class-agency.php:631
+#: includes/class-agency.php:643
 msgid "Phone (Legal)"
 msgstr "Telefon (Impressum)"
 
-#: includes/class-agency.php:639
+#: includes/class-agency.php:651
 msgid "Representative"
 msgstr "Vertretungsberechtigte Person"
 
-#: includes/class-agency.php:679
+#: includes/class-agency.php:691
 msgid "Legal (Miscellaneous)"
 msgstr "Impressum (Sonstiges)"
 
-#: includes/class-agency.php:693 includes/class-agent.php:934
+#: includes/class-agency.php:705 includes/class-agent.php:934
 msgid "Business/Social Network Icons"
 msgstr "Netzwerk-Icons (Business/Social)"
 
-#: includes/class-agency.php:700 includes/class-agent.php:941
-#: includes/class-kickstart-team.php:668
+#: includes/class-agency.php:712 includes/class-agent.php:941
+#: includes/class-kickstart-team.php:552
 msgid "Contact Form"
 msgstr "Kontaktformular"
 
-#: includes/class-agency.php:707 includes/class-agent.php:948
+#: includes/class-agency.php:719 includes/class-agent.php:948
 msgid "Geo Coordinates"
 msgstr "Geo-Koordinaten"
 
-#: includes/class-agency.php:935 includes/class-agency.php:938
+#: includes/class-agency.php:947 includes/class-agency.php:950
 #: includes/class-agent.php:1130 includes/class-agent.php:1135
 #: includes/class-agent.php:1146 includes/class-agent.php:1148
 #: includes/class-agent.php:1149
@@ -339,7 +339,7 @@ msgctxt "Sample data"
 msgid "ONE Realty Group"
 msgstr "ONE Immobiliengruppe"
 
-#: includes/class-agency.php:941
+#: includes/class-agency.php:953
 msgctxt "Sample data"
 msgid ""
 "ONE Realty Group is a leading real estate company in the region. We offer a "
@@ -349,37 +349,37 @@ msgstr ""
 "bieten eine breite Palette von Dienstleistungen rund um den Kauf, Verkauf "
 "und die Vermietung von Immobilien an."
 
-#: includes/class-agency.php:946
+#: includes/class-agency.php:958
 msgctxt "Sample data"
 msgid "hello@immonex.one"
 msgstr "hallo@immonex.one"
 
-#: includes/class-agency.php:947 includes/class-agent.php:1144
+#: includes/class-agency.php:959 includes/class-agent.php:1144
 msgctxt "Sample data"
 msgid "+999 123 4567890"
 msgstr "+49 123 4567890"
 
-#: includes/class-agency.php:949 includes/class-agent.php:1151
+#: includes/class-agency.php:961 includes/class-agent.php:1151
 msgctxt "Sample data"
 msgid "Fake Street"
 msgstr "Beispielstraße"
 
-#: includes/class-agency.php:952 includes/class-agent.php:1154
+#: includes/class-agency.php:964 includes/class-agent.php:1154
 msgctxt "Sample data"
 msgid "Demotown"
 msgstr "Demostadt"
 
-#: includes/class-agency.php:954 includes/class-agent.php:1156
+#: includes/class-agency.php:966 includes/class-agent.php:1156
 msgctxt "Sample data"
 msgid "Fake Street 123<br>99999 Demotown"
 msgstr "Beispielstraße 123<br>99999 Demostadt"
 
-#: includes/class-agency.php:955 includes/class-agent.php:1157
+#: includes/class-agency.php:967 includes/class-agent.php:1157
 msgctxt "Sample data"
 msgid "Fake Street 123, 99999 Demotown"
 msgstr "Beispielstraße 123, 99999 Demostadt"
 
-#: includes/class-agency.php:972
+#: includes/class-agency.php:984
 msgid ""
 "Publisher\n"
 "\n"
@@ -411,7 +411,7 @@ msgstr ""
 "\n"
 "IHK Demostadt"
 
-#: includes/class-agency.php:989
+#: includes/class-agency.php:1001
 msgid ""
 "<strong>Publisher</strong>\n"
 "<p>\n"
@@ -451,11 +451,11 @@ msgstr ""
 "\tIHK Demostadt\n"
 "</p>"
 
-#: includes/class-agency.php:1101
+#: includes/class-agency.php:1121
 msgid "Publisher"
 msgstr "Herausgeber"
 
-#: includes/class-agency.php:1155
+#: includes/class-agency.php:1175
 msgid "Trade Register"
 msgstr "Handelsregister"
 
@@ -467,7 +467,7 @@ msgstr "Über..."
 msgid "Gender"
 msgstr "Geschlecht"
 
-#: includes/class-agent-backend-form.php:87 includes/class-contact-form.php:561
+#: includes/class-agent-backend-form.php:87 includes/class-contact-form.php:576
 #: includes/class-inquiry-backend-form.php:73
 msgid "not specified"
 msgstr "keine Angabe"
@@ -487,13 +487,13 @@ msgid "Title"
 msgstr "Titel"
 
 #: includes/class-agent-backend-form.php:100 includes/class-agent.php:608
-#: includes/class-contact-form.php:572 includes/class-contact-form.php:573
+#: includes/class-contact-form.php:587 includes/class-contact-form.php:588
 #: includes/class-inquiry-backend-form.php:80
 msgid "First Name"
 msgstr "Vorname"
 
 #: includes/class-agent-backend-form.php:106 includes/class-agent.php:615
-#: includes/class-contact-form.php:580 includes/class-contact-form.php:581
+#: includes/class-contact-form.php:595 includes/class-contact-form.php:596
 #: includes/class-inquiry-backend-form.php:86
 msgid "Last Name"
 msgstr "Nachname"
@@ -531,7 +531,7 @@ msgid "Phone (private)"
 msgstr "Telefon (privat)"
 
 #: includes/class-agent-backend-form.php:312 includes/class-wp-bootstrap.php:74
-#: includes/class-wp-bootstrap.php:115
+#: includes/class-wp-bootstrap.php:117
 #: includes/widgets/class-agency-widget.php:27
 msgid "Agency"
 msgstr "Agentur"
@@ -602,7 +602,7 @@ msgid "Agent (primary)"
 msgstr "Kontaktperson (primär)"
 
 #: includes/class-agent-backend-form.php:427
-#: includes/class-kickstart-team.php:658 includes/class-wp-bootstrap.php:137
+#: includes/class-kickstart-team.php:542 includes/class-wp-bootstrap.php:139
 msgid "Agents"
 msgstr "Kontaktpersonen"
 
@@ -732,22 +732,30 @@ msgstr ""
 msgid "I am interested in the property &quot;%1$s&quot; (%2$s)."
 msgstr "Ich interessiere mich für die Immobilie &quot;%1$s&quot; (%2$s)."
 
-#: includes/class-contact-form.php:170
+#: includes/class-contact-form.php:173
 msgid "Your submission could not be verified."
 msgstr "Ihre übermittelten Daten konnten nicht verifiziert werden."
 
-#: includes/class-contact-form.php:205
+#: includes/class-contact-form.php:181
+msgid ""
+"Please confirm the anti-spam check above and then click the submit button "
+"again."
+msgstr ""
+"Bitte bestätigen Sie die obenstehende Anti-Spam-Prüfung und klicken Sie "
+"anschließend erneut auf die Absenden-Schaltfläche."
+
+#: includes/class-contact-form.php:216
 msgid "If this wasn't a demo form, the inquiry would have been sent now!"
 msgstr "Wäre dies kein Demo-Formular, wäre die Anfrage jetzt versendet worden!"
 
-#: includes/class-contact-form.php:220
+#: includes/class-contact-form.php:231
 msgid ""
 "A problem occured while processing your inquiry data. Please try again later!"
 msgstr ""
 "Beim Verarbeiten der Anfragedaten ist ein Problem aufgetreten - bitte etwas "
 "später erneut versuchen!"
 
-#: includes/class-contact-form.php:229
+#: includes/class-contact-form.php:240
 msgid ""
 "Uh-oh! A problem occured while processing your inquiry data. Please try "
 "again later!"
@@ -755,16 +763,16 @@ msgstr ""
 "Hoppla! Bei der Verarbeitung der Anfragedaten ist ein Problem aufgetreten - "
 "bitte etwas später erneut versuchen!"
 
-#: includes/class-contact-form.php:329 includes/class-inquiry.php:117
-#: includes/class-kickstart-team.php:150 includes/class-wp-bootstrap.php:161
+#: includes/class-contact-form.php:340 includes/class-inquiry.php:117
+#: includes/class-install.php:69 includes/class-wp-bootstrap.php:163
 msgid "Inquiry"
 msgstr "Anfrage"
 
-#: includes/class-contact-form.php:331
+#: includes/class-contact-form.php:342
 msgid "for"
 msgstr "für"
 
-#: includes/class-contact-form.php:483
+#: includes/class-contact-form.php:498
 msgid ""
 "Uh-oh! A problem occured while sending your inquiry data. Please try again "
 "later!"
@@ -772,75 +780,75 @@ msgstr ""
 "Hoppla! Beim Versenden der Anfragedaten ist ein Problem aufgetreten - bitte "
 "etwas später erneut versuchen!"
 
-#: includes/class-contact-form.php:559
+#: includes/class-contact-form.php:574
 #: includes/class-inquiry-backend-form.php:69
 msgid "Salutation"
 msgstr "Anrede"
 
-#: includes/class-contact-form.php:562
+#: includes/class-contact-form.php:577
 #: includes/class-inquiry-backend-form.php:75
 msgid "Ms."
 msgstr "Frau"
 
-#: includes/class-contact-form.php:563
+#: includes/class-contact-form.php:578
 #: includes/class-inquiry-backend-form.php:76
 msgid "Mr."
 msgstr "Herr"
 
-#: includes/class-contact-form.php:597 includes/class-contact-form.php:598
+#: includes/class-contact-form.php:612 includes/class-contact-form.php:613
 #: includes/class-inquiry-backend-form.php:104
 msgid "Postal Code"
 msgstr "PLZ"
 
-#: includes/class-contact-form.php:615 includes/class-contact-form.php:617
+#: includes/class-contact-form.php:630 includes/class-contact-form.php:632
 msgid "Name"
 msgstr "Name"
 
-#: includes/class-contact-form.php:616
+#: includes/class-contact-form.php:631
 msgid "Prospect"
 msgstr "Interessent/in"
 
-#: includes/class-contact-form.php:634 includes/class-contact-form.php:635
+#: includes/class-contact-form.php:649 includes/class-contact-form.php:650
 msgid "Email Address"
 msgstr "E-Mail-Adresse"
 
-#: includes/class-contact-form.php:642 includes/class-contact-form.php:643
+#: includes/class-contact-form.php:657 includes/class-contact-form.php:658
 msgid "Message"
 msgstr "Nachricht"
 
-#: includes/class-contact-form.php:723
+#: includes/class-contact-form.php:738
 msgid "This is a required field!"
 msgstr "Dies ist ein Pflichtfeld!"
 
 #. translators: %s = caption of an alternative required field
-#: includes/class-contact-form.php:731
+#: includes/class-contact-form.php:746
 #, php-format
 msgid "Please fill out this or the alternative field <strong>%s</strong>."
 msgstr "Bitte dieses oder das Alternativfeld <strong>%s</strong> ausfüllen."
 
-#: includes/class-contact-form.php:740
+#: includes/class-contact-form.php:755
 msgid "Please check the inputs!"
 msgstr "Bitte die Eingaben prüfen!"
 
-#: includes/class-contact-form.php:746
+#: includes/class-contact-form.php:761
 msgid "Your data could not be submitted. Please reload the page and try again!"
 msgstr ""
 "Ihre Angaben konnten nicht übermittelt werden. Bitte laden Sie die Seite neu "
 "und versuchen Sie es noch einmal!"
 
-#: includes/class-contact-form.php:851 includes/class-kickstart-team.php:184
+#: includes/class-contact-form.php:866 includes/class-install.php:85
 msgid "Your inquiry for the property"
 msgstr "Ihre Anfrage zur Immobilie"
 
-#: includes/class-contact-form.php:858 includes/class-kickstart-team.php:177
+#: includes/class-contact-form.php:873 includes/class-install.php:81
 msgid "Confirmation of receipt"
 msgstr "Eingangsbestätigung"
 
-#: includes/class-contact-form.php:1002 includes/class-contact-form.php:1005
+#: includes/class-contact-form.php:1046 includes/class-contact-form.php:1048
 msgid "Privacy Policy"
 msgstr "Datenschutzerklärung"
 
-#: includes/class-contact-form.php:1040
+#: includes/class-contact-form.php:1067 includes/class-contact-form.php:1069
 msgid "Cancellation Policy"
 msgstr "Widerrufsbelehrung"
 
@@ -881,27 +889,77 @@ msgctxt "…inquiry for property 123…"
 msgid "for property"
 msgstr "zum Objekt"
 
-#: includes/class-kickstart-team.php:132
+#: includes/class-install.php:63
 msgid "Real Estate Agencies"
 msgstr "Immobilien-Agenturen"
 
-#: includes/class-kickstart-team.php:136
+#: includes/class-install.php:64
 msgid "Real Estate Agents"
 msgstr "Immobilienmakler/innen"
 
-#: includes/class-kickstart-team.php:140
+#: includes/class-install.php:65
 msgid ""
-"According to the [cancellation_policy], I expressly wish that services I "
-"have commissioned can be provided even before the statutory cancellation "
-"period expires. I am aware that I thereby lose my right of cancellation if "
-"the contract is fully fulfilled."
+"The transmitted data will be processed and stored for specific purposes in "
+"accordance with the [privacy_policy]. The corresponding consent may be "
+"revoked at any time."
 msgstr ""
-"Gemäß der [cancellation_policy] wünsche ich ausdrücklich, dass von mir "
-"beauftragte Dienstleistungen bereits vor Ablauf der gesetzlichen "
-"Widerrufsfrist erbracht werden können. (Mein Widerrufsrecht erlischt bei "
-"vollständiger Vertragserfüllung vor dem Fristende.)"
+"Die übermittelten Daten werden gemäß der [privacy_policy] zweckgebunden "
+"verarbeitet und gespeichert. Die entsprechende Einwilligung kann jederzeit "
+"widerrufen werden."
 
-#: includes/class-kickstart-team.php:144
+#: includes/class-install.php:66 skins/default/contact-form.php:21
+msgid "Send"
+msgstr "Senden"
+
+#: includes/class-install.php:73
+msgid "Inquiry for"
+msgstr "Anfrage zu"
+
+#: includes/class-install.php:76
+msgid "Thank you for the inquiry!"
+msgstr "Vielen Dank für die Anfrage!"
+
+#: includes/class-install.php:77 includes/class-wp-bootstrap.php:75
+msgctxt "Custom Post Type Slug (plural only!)"
+msgid "real-estate-agencies"
+msgstr "Immobilienmakler-agenturen"
+
+#: includes/class-install.php:78 includes/class-wp-bootstrap.php:79
+msgctxt "Custom Post Type Slug (plural only!)"
+msgid "real-estate-agents"
+msgstr "Immobilienmakler"
+
+#: includes/class-install.php:113 skins/default/mail/receipt-confirmation.php:9
+msgid "Good day!"
+msgstr "Guten Tag!"
+
+#: includes/class-install.php:114
+#: skins/default/mail/receipt-confirmation.php:13
+msgid "Thanks for the inquiry on the following property:"
+msgstr "Vielen Dank für die Anfrage zu folgendem Objekt:"
+
+#: includes/class-install.php:115
+#: skins/default/mail/receipt-confirmation.php:18
+msgid "Thanks for the message!"
+msgstr "Vielen Dank für die Nachricht!"
+
+#: includes/class-install.php:116
+#: skins/default/mail/receipt-confirmation.php:27
+msgid "I will get in touch with you as soon as possible."
+msgstr "Wir melden uns schnellstmöglich."
+
+#: includes/class-install.php:117
+#: skins/default/mail/receipt-confirmation.php:29
+#: skins/default/mail/receipt-confirmation.php:48
+msgid "Best regards,"
+msgstr "Freundliche Grüße"
+
+#: includes/class-install.php:118
+#: skins/default/mail/receipt-confirmation.php:46
+msgid "We will get in touch with you as soon as possible."
+msgstr "Wir melden uns schnellstmöglich."
+
+#: includes/class-install.php:124
 msgid ""
 "By submitting I consent to my data being processed and stored in accordance "
 "with the [privacy_policy] in order to answer my request. This consent can be "
@@ -911,61 +969,22 @@ msgstr ""
 "gemäß der [privacy_policy] zwecks Beantwortung meiner Anfrage zu. Diese "
 "Einwilligung kann jederzeit widerrufen werden."
 
-#: includes/class-kickstart-team.php:157
-msgid "Inquiry for"
-msgstr "Anfrage zu"
+#: includes/class-install.php:125
+msgid ""
+"I consent to my data being processed and stored in accordance with the "
+"[privacy_policy] in order to answer my request. This consent can be revoked "
+"at any time."
+msgstr ""
+"Ich stimme der Verarbeitung und Speicherung meiner Daten gemäß der "
+"[privacy_policy] zwecks Beantwortung meiner Anfrage zu. Diese Einwilligung "
+"kann jederzeit widerrufen werden."
 
-#: includes/class-kickstart-team.php:163
-msgid "Thank you for the inquiry!"
-msgstr "Vielen Dank für die Anfrage!"
-
-#: includes/class-kickstart-team.php:167 includes/class-wp-bootstrap.php:75
-msgctxt "Custom Post Type Slug (plural only!)"
-msgid "real-estate-agencies"
-msgstr "Immobilienmakler-agenturen"
-
-#: includes/class-kickstart-team.php:171 includes/class-wp-bootstrap.php:79
-msgctxt "Custom Post Type Slug (plural only!)"
-msgid "real-estate-agents"
-msgstr "Immobilienmakler"
-
-#: includes/class-kickstart-team.php:215
-#: skins/default/mail/receipt-confirmation.php:9
-msgid "Good day!"
-msgstr "Guten Tag!"
-
-#: includes/class-kickstart-team.php:216
-#: skins/default/mail/receipt-confirmation.php:13
-msgid "Thanks for the inquiry on the following property:"
-msgstr "Vielen Dank für die Anfrage zu folgendem Objekt:"
-
-#: includes/class-kickstart-team.php:217
-#: skins/default/mail/receipt-confirmation.php:18
-msgid "Thanks for the message!"
-msgstr "Vielen Dank für die Nachricht!"
-
-#: includes/class-kickstart-team.php:218
-#: skins/default/mail/receipt-confirmation.php:27
-msgid "I will get in touch with you as soon as possible."
-msgstr "Wir melden uns schnellstmöglich."
-
-#: includes/class-kickstart-team.php:219
-#: skins/default/mail/receipt-confirmation.php:29
-#: skins/default/mail/receipt-confirmation.php:48
-msgid "Best regards,"
-msgstr "Freundliche Grüße"
-
-#: includes/class-kickstart-team.php:220
-#: skins/default/mail/receipt-confirmation.php:46
-msgid "We will get in touch with you as soon as possible."
-msgstr "Wir melden uns schnellstmöglich."
-
-#: includes/class-kickstart-team.php:402
+#: includes/class-kickstart-team.php:286
 msgid "Please refresh the page and try again."
 msgstr "Bitte versuchen Sie es nach einer Aktualisierung der Seite erneut."
 
 #. translators: %s = admin email address
-#: includes/class-kickstart-team.php:405
+#: includes/class-kickstart-team.php:289
 #, php-format
 msgid ""
 "Configuration error, please contact the <a href=\"mailto:%s\">website admin</"
@@ -974,7 +993,7 @@ msgstr ""
 "Konfigurationsfehler, bitte kontaktieren Sie den <a href=\"mailto:"
 "%s\">Website-Administrator</a>."
 
-#: includes/class-kickstart-team.php:408
+#: includes/class-kickstart-team.php:292
 msgid ""
 "Security check failed. Please try refreshing or using a different browser."
 msgstr ""
@@ -982,7 +1001,7 @@ msgstr ""
 "oder verwenden Sie einen alternativen Browser."
 
 #. translators: %s = admin email address
-#: includes/class-kickstart-team.php:411
+#: includes/class-kickstart-team.php:295
 #, php-format
 msgid ""
 "An unexpected error occurred, please contact the <a href=\"mailto:"
@@ -991,28 +1010,28 @@ msgstr ""
 "Ein unerwarteter Fehler ist aufgetreten, bitte kontaktieren Sie den <a "
 "href=\"mailto:%s\">Website-Administrator</a>."
 
-#: includes/class-kickstart-team.php:432
+#: includes/class-kickstart-team.php:316
 msgid "all properties"
 msgstr "alle Immobilien"
 
-#: includes/class-kickstart-team.php:435
+#: includes/class-kickstart-team.php:319
 msgid "all properties except references"
 msgstr "alle Immobilien außer Referenzobjekte"
 
-#: includes/class-kickstart-team.php:438
+#: includes/class-kickstart-team.php:322
 msgid "available properties only"
 msgstr "nur verfügbare Immobilien"
 
-#: includes/class-kickstart-team.php:441
+#: includes/class-kickstart-team.php:325
 msgid "references only"
 msgstr "nur Referenzobjekte"
 
-#: includes/class-kickstart-team.php:444
+#: includes/class-kickstart-team.php:328
 msgid "unavailable properties only"
 msgstr "nur nicht verfügbare Immobilien"
 
 #. translators: %1$s, %2$s and %3$s are placeholders for URLs.
-#: includes/class-kickstart-team.php:548
+#: includes/class-kickstart-team.php:432
 #, php-format
 msgid ""
 "All mail <strong>subject, body and signature contents</strong> can be "
@@ -1070,7 +1089,7 @@ msgstr ""
 "\t<dd><a href=\"%3$s\">Agenturname</a> (wenn verfügbar)</dd>\n"
 "</dl>"
 
-#: includes/class-kickstart-team.php:578
+#: includes/class-kickstart-team.php:462
 msgid ""
 "<strong>User Form Data</strong>\n"
 "\n"
@@ -1214,37 +1233,61 @@ msgstr ""
 "<strong>Absender-Typs</strong> (Kontaktperson oder Agentur)</dd>\n"
 "</dl>"
 
-#: includes/class-kickstart-team.php:648
+#: includes/class-kickstart-team.php:532
 msgid "Layout & Design"
 msgstr "Layout & Design"
 
-#: includes/class-kickstart-team.php:653 includes/class-wp-bootstrap.php:114
+#: includes/class-kickstart-team.php:537 includes/class-wp-bootstrap.php:116
 msgid "Agencies"
 msgstr "Agenturen"
 
-#: includes/class-kickstart-team.php:663
+#: includes/class-kickstart-team.php:547
 msgid "Property Details"
 msgstr "Objektdetails"
 
-#: includes/class-kickstart-team.php:673
+#: includes/class-kickstart-team.php:553
+msgid ""
+"The focus of the \"streamlined\", unified contact form is to make an "
+"<strong>initial inquiry</strong> as simple as possible—whether general or "
+"related to a specific property. (Further steps are required to conclude a "
+"brokerage agreement based on this.)"
+msgstr ""
+"Der Fokus des „schlanken“, einheitlichen Kontaktformulars ist eine möglichst "
+"einfache <strong>Erstanfrage</strong> – egal ob allgemein oder "
+"objektbezogen. (Für den Abschluss eines hierauf basierenden Maklervertrags "
+"sind weitere Schritte erforderlich.)"
+
+#: includes/class-kickstart-team.php:554
+msgid ""
+"For forms of this type, notices or terms that must be explicitly acknowledged"
+"—for example, via a checkbox—before submission are generally <strong>not "
+"required</strong>. In exceptional cases, however, these can be entered in "
+"the <em>Mandatory Consent Text</em> field."
+msgstr ""
+"Bei Formularen dieser Art sind Hinweise oder Bedingungen, die vor dem "
+"Versenden explizit zu bestätigen sind – bspw. per Checkbox – normalerweise "
+"<strong>nicht notwendig</strong>. In Ausnahmefällen können diese aber im "
+"Feld <em>Obligatorischer Einwilligungstext</em> hinterlegt werden."
+
+#: includes/class-kickstart-team.php:558
 msgid "Contact Form Mails"
 msgstr "Kontaktformular-Mails"
 
-#: includes/class-kickstart-team.php:678
+#: includes/class-kickstart-team.php:563
 msgid "Receipt Confirmation Mails"
 msgstr "Eingangsbestätigungsmails"
 
-#: includes/class-kickstart-team.php:718
+#: includes/class-kickstart-team.php:603
 #: includes/widgets/class-agency-widget.php:164
 #: includes/widgets/class-agent-widget.php:158
 msgid "none"
 msgstr "keine"
 
-#: includes/class-kickstart-team.php:724
+#: includes/class-kickstart-team.php:609
 msgid "Skin"
 msgstr "Skin"
 
-#: includes/class-kickstart-team.php:729
+#: includes/class-kickstart-team.php:614
 msgid ""
 "A skin is a set of templates files (PHP, Twig, CSS, JS etc.) and related "
 "resources like images and fonts for plugin frontend elements and pages."
@@ -1253,59 +1296,59 @@ msgstr ""
 "zugehörigen Ressourcen wie Bildern und Fonts für Plugin-Frontend-Elemente "
 "und -Seiten."
 
-#: includes/class-kickstart-team.php:737 includes/class-kickstart-team.php:808
+#: includes/class-kickstart-team.php:622 includes/class-kickstart-team.php:693
 msgid "Archive"
 msgstr "Archiv"
 
 #. translators: %1$s = post type name, %2$s = exception info
-#: includes/class-kickstart-team.php:744 includes/class-kickstart-team.php:815
+#: includes/class-kickstart-team.php:629 includes/class-kickstart-team.php:700
 #, php-format
 msgid "Enable the default archive view for <strong>%1$s</strong> posts. (%2$s)"
 msgstr ""
 "Standard-Archivansicht für <strong>%1$s-Beiträge</strong> aktivieren. (%2$s)"
 
-#: includes/class-kickstart-team.php:745 includes/class-kickstart-team.php:774
-#: includes/class-kickstart-team.php:794
+#: includes/class-kickstart-team.php:630 includes/class-kickstart-team.php:659
+#: includes/class-kickstart-team.php:679
 msgid "agency"
 msgstr "Agentur"
 
-#: includes/class-kickstart-team.php:746 includes/class-kickstart-team.php:817
+#: includes/class-kickstart-team.php:631 includes/class-kickstart-team.php:702
 msgid "This has no effect on lists embedded via shortcode or widget."
 msgstr ""
 "Das hat keine Auswirkungen auf Listen, die per Shortcode oder Widget "
 "eingebunden werden."
 
-#: includes/class-kickstart-team.php:754 includes/class-kickstart-team.php:825
+#: includes/class-kickstart-team.php:639 includes/class-kickstart-team.php:710
 msgid "Archive Title"
 msgstr "Archiv-Titel"
 
-#: includes/class-kickstart-team.php:759
+#: includes/class-kickstart-team.php:644
 msgid "default title for the agency post type archive pages"
 msgstr "Standardtitel für Archivseiten des Agentur-Beitragstyps"
 
-#: includes/class-kickstart-team.php:766 includes/class-kickstart-team.php:837
+#: includes/class-kickstart-team.php:651 includes/class-kickstart-team.php:722
 msgid "Single View"
 msgstr "Einzelansicht"
 
 #. translators: %1$s = post type name, %2$s = exception info
-#: includes/class-kickstart-team.php:773 includes/class-kickstart-team.php:844
+#: includes/class-kickstart-team.php:658 includes/class-kickstart-team.php:729
 #, php-format
 msgid "Enable the default single view for <strong>%1$s</strong> posts. (%2$s)"
 msgstr ""
 "Standard-Einzelansicht (Single) für <strong>%1$s-Beiträge</strong> "
 "aktivieren. (%2$s)"
 
-#: includes/class-kickstart-team.php:775 includes/class-kickstart-team.php:846
+#: includes/class-kickstart-team.php:660 includes/class-kickstart-team.php:731
 msgid "This has no effect on views embedded via shortcode or widget."
 msgstr ""
 "Das hat keine Auswirkungen auf Ansichten, die per Shortcode oder Widget "
 "eingebunden werden."
 
-#: includes/class-kickstart-team.php:783 includes/class-kickstart-team.php:854
+#: includes/class-kickstart-team.php:668 includes/class-kickstart-team.php:739
 msgid "Optional Sections"
 msgstr "Optionale Abschnitte"
 
-#: includes/class-kickstart-team.php:788 includes/class-kickstart-team.php:859
+#: includes/class-kickstart-team.php:673 includes/class-kickstart-team.php:744
 msgid ""
 "Enable or disable sections to appear in addition to the contact information "
 "in the <strong>single views</strong> (depending on the skin)."
@@ -1314,7 +1357,7 @@ msgstr ""
 "(Single)</strong> zusätzlich zu den Kontaktdaten angezeigt werden sollen."
 
 #. translators: %1$s = post type backend URL, %2$s = post type name
-#: includes/class-kickstart-team.php:792 includes/class-kickstart-team.php:863
+#: includes/class-kickstart-team.php:677 includes/class-kickstart-team.php:748
 #, php-format
 msgid ""
 "This <strong>default</strong> can be overridden by the corresponding "
@@ -1324,32 +1367,32 @@ msgstr ""
 "individuellen Einstellungen jedes <a href=\"%1$s\">%2$s-Datensatzes</a> "
 "überschrieben werden."
 
-#: includes/class-kickstart-team.php:798
+#: includes/class-kickstart-team.php:683
 msgid "Agents (Team)"
 msgstr "Kontaktpersonen (Team)"
 
-#: includes/class-kickstart-team.php:799 includes/class-kickstart-team.php:869
+#: includes/class-kickstart-team.php:684 includes/class-kickstart-team.php:754
 msgid "related Real Estate Offers"
 msgstr "zugehörige Immobilien-Angebote"
 
-#: includes/class-kickstart-team.php:816 includes/class-kickstart-team.php:845
-#: includes/class-kickstart-team.php:865
+#: includes/class-kickstart-team.php:701 includes/class-kickstart-team.php:730
+#: includes/class-kickstart-team.php:750
 msgid "agent"
 msgstr "Kontaktperson"
 
-#: includes/class-kickstart-team.php:830
+#: includes/class-kickstart-team.php:715
 msgid "default title for the agent post type archive pages"
 msgstr "Standardtitel für Archivseiten des Kontaktpersonen-Beitragstyps"
 
-#: includes/class-kickstart-team.php:870
+#: includes/class-kickstart-team.php:755
 msgid "Footer Box with Agency Details Link (Name/Logo and Short Description)"
 msgstr "Footer-Box mit Agentur-Details-Link (Name/Logo und Kurzbeschreibung)"
 
-#: includes/class-kickstart-team.php:878
+#: includes/class-kickstart-team.php:763
 msgid "Default Contact Section Adaptation"
 msgstr "Anpassung des Standard-Kontaktabschnitts"
 
-#: includes/class-kickstart-team.php:883
+#: includes/class-kickstart-team.php:768
 msgid ""
 "The default contact data section in <strong>property detail pages</strong> "
 "can optionally be disabled or replaced by the related primary agent contact "
@@ -1360,23 +1403,23 @@ msgstr ""
 "Kontaktdaten (inkl. Formular) ersetzt werden, die von diesem Add-on "
 "bereitgestellt werden."
 
-#: includes/class-kickstart-team.php:885
+#: includes/class-kickstart-team.php:770
 msgid "no change"
 msgstr "keine Änderung"
 
-#: includes/class-kickstart-team.php:886
+#: includes/class-kickstart-team.php:771
 msgid "replace"
 msgstr "ersetzen"
 
-#: includes/class-kickstart-team.php:887
+#: includes/class-kickstart-team.php:772
 msgid "disable"
 msgstr "ausblenden"
 
-#: includes/class-kickstart-team.php:895
+#: includes/class-kickstart-team.php:780
 msgid "Default Contact Section Headline"
 msgstr "Standard-Überschrift des Kontaktabschnitts"
 
-#: includes/class-kickstart-team.php:900
+#: includes/class-kickstart-team.php:785
 msgid ""
 "default headline for the contact section/form in property detail pages if "
 "<strong>replace</strong> is selected above"
@@ -1384,17 +1427,17 @@ msgstr ""
 "Standard-Überschrift für den Kontakt/Formular-Abschnitt in Immobilien-"
 "Detailseiten, wenn oben <strong>ersetzen</strong> ausgewählt ist"
 
-#: includes/class-kickstart-team.php:901
+#: includes/class-kickstart-team.php:786
 #: includes/widgets/class-agent-widget.php:135
 msgid "Use \"auto\" for a gender-related default title."
 msgstr "Für einen genderkonformen Standardtitel \"auto\" hinterlegen."
 
-#: includes/class-kickstart-team.php:908
+#: includes/class-kickstart-team.php:793
 msgid "Save Inquiries"
 msgstr "Anfragen speichern"
 
 #. translators: %s = backend URL
-#: includes/class-kickstart-team.php:915
+#: includes/class-kickstart-team.php:800
 #, php-format
 msgid ""
 "If activated, inquiries and messages sent via contact forms are will also be "
@@ -1405,11 +1448,11 @@ msgstr ""
 "gesendet werden, auch in der WP-Datenbank gespeichert und sind im <a "
 "href=\"%s\">Backend</a> verfügbar."
 
-#: includes/class-kickstart-team.php:924
+#: includes/class-kickstart-team.php:809
 msgid "Extended Form"
 msgstr "Erweitertes Formular"
 
-#: includes/class-kickstart-team.php:929
+#: includes/class-kickstart-team.php:814
 msgid ""
 "Add salutation, street, postal code and city as required fields in contact "
 "forms by default (can be overridden by widget option or shortcode attribute)."
@@ -1418,62 +1461,82 @@ msgstr ""
 "zusätzliche Pflichtfelder ergänzen (Überschreiben per Widget-Option oder "
 "Shortcode-Attribut möglich)."
 
-#: includes/class-kickstart-team.php:936
+#: includes/class-kickstart-team.php:821
 msgid "Cancellation Policy Page"
 msgstr "Seite der Widerrufsbelehrung"
 
-#: includes/class-kickstart-team.php:941
+#: includes/class-kickstart-team.php:826
 msgid ""
-"If a cancellation policy page is selected, the following consent text will "
-"be added to the form."
+"If a cancellation policy page is selected here, a corresponding link can be "
+"added to the following two input fields with <code>[cancellation_policy]</"
+"code>."
 msgstr ""
-"Wenn eine Seite ausgewählt ist, die Infos und Bedingungen zum Widerrufsrecht "
-"enthält, wird der folgende Einwilligungstext zum Formular hinzugefügt."
+"Wenn hier eine Seite ausgewählt ist, die eine Widerrufsbelehrung enthält, "
+"kann in den folgenden beiden Eingabefeldern mit <code>[cancellation_policy]</"
+"code> ein entsprechender Link ergänzt werden."
 
-#: includes/class-kickstart-team.php:942
+#: includes/class-kickstart-team.php:827
 msgid ""
-"If the page is available in multiple languages, please select the version in "
-"the <strong>site's primary language</strong> here."
+"If the page is available in multiple languages, the version in the "
+"<strong>site's primary language</strong> is to be selected here."
 msgstr ""
-"Sollte die Seite in mehreren Sprachen verfügbar sein, hier bitte die Version "
-"in der <strong>primären Sprache der Website</strong> auswählen."
+"Sollte die Seite in mehreren Sprachen verfügbar sein, ist hier die Version "
+"in der <strong>primären Sprache der Website</strong> auszuwählen."
 
-#: includes/class-kickstart-team.php:950
-msgid "Cancellation Consent Text"
-msgstr "Einwilligungstext zum Widerrufsrecht"
-
-#: includes/class-kickstart-team.php:955
-msgid ""
-"This text must be confirmed by the user if a cancellation policy page has "
-"been selected above (insert <code>[cancellation_policy]</code> to add a "
-"link)."
-msgstr ""
-"Dieser Text muss vom Benutzer bestätigt werden, wenn zuvor eine Seite "
-"ausgewählt wurde, die eine Widerrufsbelehrung enthält (mit "
-"<code>[cancellation_policy]</code> kann ein Link eingefügt werden)."
-
-#: includes/class-kickstart-team.php:962
+#: includes/class-kickstart-team.php:835
 msgid "Privacy Note"
 msgstr "Datenschutzhinweis"
 
 #. translators: %s = privacy options page URL
-#: includes/class-kickstart-team.php:969
+#: includes/class-kickstart-team.php:842
 #, php-format
 msgid ""
 "The privacy policy notice is mandatory, but does <strong>not</strong> have "
-"to be confirmed (insert <code>[privacy_policy]</code> to add a link to the "
-"privacy policy page defined in the <a href=\"%s\">site options</a>)."
+"to be confirmed. With <code>[privacy_policy]</code> and "
+"<code>[cancellation_policy]</code> links to the respective pages (see <a "
+"href=\"%s\">site options</a> and selection above) can be inserted."
 msgstr ""
 "Der Hinweis zum Datenschutz ist obligatorisch, muss aber <strong>nicht</"
-"strong> bestätigt werden. (Mit <code>[privacy_policy]</code> kann ein Link "
-"zur Seite der Datenschutzerklärung eingefügt werden, die in den <a "
-"href=\"%s\">Website-Einstellungen</a> definiert wurde.)"
+"strong> bestätigt werden. Mit <code>[privacy_policy]</code> und "
+"<code>[cancellation_policy]</code> können Links zu den jeweiligen Seiten "
+"(siehe <a href=\"%s\">Website-Einstellungen</a> bzw. Auswahl oben) eingefügt "
+"werden."
 
-#: includes/class-kickstart-team.php:978
+#. translators: %s = options page URL
+#: includes/class-kickstart-team.php:847
+#, php-format
+msgid ""
+"If <em>Cloudflare Turnstile</em> is used for spam and bot protection (see "
+"option below), a corresponding <a href=\"%s\">notice</a> is automatically "
+"appended."
+msgstr ""
+"Wenn <em>Cloudflare Turnstile</em> für den Schutz vor Spam und Bots "
+"eingesetzt wird (siehe Option unten), wird automatisch ein entsprechender <a "
+"href=\"%s\">Hinweis</a> angehängt."
+
+#: includes/class-kickstart-team.php:856
+msgid "Mandatory Consent Text"
+msgstr "Obligatorischer Einwilligungstext"
+
+#: includes/class-kickstart-team.php:861
+msgid ""
+"In <strong>special cases</strong>, it may be necessary for certain "
+"conditions to be explicitly confirmed before the form data can be submitted. "
+"These can be specified here."
+msgstr ""
+"In <strong>Sonderfällen</strong> kann es notwendig sein, dass bestimmte "
+"Bedingungen explizit bestätigt werden müssen, bevor die Formulardaten "
+"übermittelt werden können. Diese können hier hinterlegt werden."
+
+#: includes/class-kickstart-team.php:868
+msgid "Submit Button Text"
+msgstr "Absende-Button-Text"
+
+#: includes/class-kickstart-team.php:879
 msgid "Confirmation Message"
 msgstr "Bestätigungsmeldung"
 
-#: includes/class-kickstart-team.php:983
+#: includes/class-kickstart-team.php:884
 msgid ""
 "This message is being displayed when the form data have been successfully "
 "submitted."
@@ -1481,7 +1544,7 @@ msgstr ""
 "Diese Meldung wird angezeigt, wenn die Formulardaten erfolgreich übermittelt "
 "wurden."
 
-#: includes/class-kickstart-team.php:984
+#: includes/class-kickstart-team.php:885
 msgid ""
 "Embedding in a (local) confirmation page is possbile with the shortcode "
 "<code>[inx-team-contact-form-confirmation-message]</code>."
@@ -1489,11 +1552,11 @@ msgstr ""
 "Die Einbindung in eine (lokale) Bestätigungsseite ist mit dem Shortcode "
 "<code>[inx-team-contact-form-confirmation-message]</code> möglich."
 
-#: includes/class-kickstart-team.php:991
+#: includes/class-kickstart-team.php:892
 msgid "Confirmation Page ID/URL"
 msgstr "Eingangsbestätigungsseite ID/URL"
 
-#: includes/class-kickstart-team.php:996
+#: includes/class-kickstart-team.php:897
 msgid ""
 "Redirect to this page (<strong>ID</strong>) or full URL on successful form "
 "submissions."
@@ -1501,7 +1564,7 @@ msgstr ""
 "Nach erfolgreicher Übermittlung der Formulardaten zu dieser Seite "
 "(<strong>ID</strong>) oder URL weiterleiten."
 
-#: includes/class-kickstart-team.php:997
+#: includes/class-kickstart-team.php:898
 msgid ""
 "Enter the ID of the page in the <strong>primary language</strong> in "
 "multilingual sites."
@@ -1509,23 +1572,23 @@ msgstr ""
 "Im mehrsprachigen Installationen muss hier die ID der Seite in der "
 "<strong>primären Sprache</strong> hinterlegt werden."
 
-#: includes/class-kickstart-team.php:1004
+#: includes/class-kickstart-team.php:905
 msgid "Hide form after submit"
 msgstr "Formular nach Absenden ausblenden"
 
-#: includes/class-kickstart-team.php:1019
+#: includes/class-kickstart-team.php:920
 msgid "Spam Protection"
 msgstr "Spamschutz"
 
-#: includes/class-kickstart-team.php:1025
+#: includes/class-kickstart-team.php:926
 msgid "Honeypot"
 msgstr "Honeypot"
 
-#: includes/class-kickstart-team.php:1036
+#: includes/class-kickstart-team.php:937
 msgid "Time Threshold"
 msgstr "Zeitschwelle"
 
-#: includes/class-kickstart-team.php:1041
+#: includes/class-kickstart-team.php:942
 msgid ""
 "Block form submissions that are \"too fast\", that is, within the stated "
 "number of seconds after the page has loaded (0 to disable)."
@@ -1534,12 +1597,12 @@ msgstr ""
 "innerhalb der angegebenen Anzahl von Sekunden nach dem Laden der Seite (0 "
 "zum Deaktivieren)."
 
-#: includes/class-kickstart-team.php:1042
+#: includes/class-kickstart-team.php:943
 msgid "Seconds"
 msgstr "Sekunden"
 
 #. translators: %1$s = Turnstile product page URL, %2$s = Turnstile options tab URL
-#: includes/class-kickstart-team.php:1059
+#: includes/class-kickstart-team.php:960
 #, php-format
 msgid ""
 "<a href=\"%1$s\" target=\"_blank\">Turnstile</a> is a <em>CAPTCHA</em> "
@@ -1551,7 +1614,7 @@ msgstr ""
 "href=\"%2$s\">Allgemein → Integrationen</a> für Konfigurationsoptionen)."
 
 #. translators: %s = Turnstile options tab URL
-#: includes/class-kickstart-team.php:1076
+#: includes/class-kickstart-team.php:977
 #, php-format
 msgid ""
 "To activate this option, the corresponding <strong>site and secret keys</"
@@ -1562,11 +1625,11 @@ msgstr ""
 "und Secret-Keys</strong> im Abschnitt <em>Cloudflare Turnstile</em> des <a "
 "href=\"%s\">Integrationen-Tabs</a> hinterlegt werden."
 
-#: includes/class-kickstart-team.php:1087
+#: includes/class-kickstart-team.php:988
 msgid "Sender Name"
 msgstr "Absendername"
 
-#: includes/class-kickstart-team.php:1092
+#: includes/class-kickstart-team.php:993
 msgid ""
 "sender <strong>name</strong> for form mails (default: <em>WordPress</em> – "
 "may be overridden by an SMTP plugin if installed)"
@@ -1574,12 +1637,12 @@ msgstr ""
 "Absender<strong>name</strong> für Formularmails (Standard: <em>WordPress</"
 "em> – könnte von einem SMTP-Plugin überschrieben werden, falls installiert)"
 
-#: includes/class-kickstart-team.php:1099
+#: includes/class-kickstart-team.php:1000
 msgid "Sender Email"
 msgstr "Absender-E-Mail"
 
 #. translators: %s = default sender email address
-#: includes/class-kickstart-team.php:1106
+#: includes/class-kickstart-team.php:1007
 #, php-format
 msgid ""
 "sender <strong>address</strong> for form mails (default: <em>%s</em> – may "
@@ -1588,11 +1651,11 @@ msgstr ""
 "Absender-<strong>Mailadresse</strong> für Formularmails (Standard: <em>%s</"
 "em> – könnte von einem SMTP-Plugin überschrieben werden, falls installiert)"
 
-#: includes/class-kickstart-team.php:1115
+#: includes/class-kickstart-team.php:1016
 msgid "Fallback Recipient Mail Addresses"
 msgstr "Fallback-Empfänger-Mailadressen"
 
-#: includes/class-kickstart-team.php:1120
+#: includes/class-kickstart-team.php:1021
 msgid ""
 "comma-separated list of <strong>fallback</strong> recipient addresses used "
 "if no property related agent/agency address is determinable (default: main "
@@ -1603,11 +1666,11 @@ msgstr ""
 "Agenturenadresse ermittelbar ist (Standard: Haupt-Admin-Mailadresse der "
 "Website)"
 
-#: includes/class-kickstart-team.php:1127
+#: includes/class-kickstart-team.php:1028
 msgid "CC Mail Addresses"
 msgstr "CC-Mailadressen"
 
-#: includes/class-kickstart-team.php:1132
+#: includes/class-kickstart-team.php:1033
 msgid ""
 "comma-separated list of addresses to which <strong>copies of all inquiry "
 "mails</strong> should be sent"
@@ -1615,13 +1678,13 @@ msgstr ""
 "kommagetrennte Liste von Mailadressen, an die <strong>Kopien aller "
 "Anfragemails</strong> gesendet werden sollen"
 
-#: includes/class-kickstart-team.php:1139
-#: includes/class-kickstart-team.php:1274
+#: includes/class-kickstart-team.php:1040
+#: includes/class-kickstart-team.php:1175
 msgid "Send HTML Mails"
 msgstr "HTML-Mails senden"
 
 #. translators: %s = placeholder for the message type
-#: includes/class-kickstart-team.php:1146
+#: includes/class-kickstart-team.php:1047
 #, php-format
 msgid ""
 "Activate to send %s as <strong>HTML-formatted</strong> mails. (An "
@@ -1630,35 +1693,35 @@ msgstr ""
 "Aktivieren, um %s als <strong>HTML-formatierte</strong> Mails zu versenden. "
 "(Eine alternative Klartext-Version wird automatisch generiert.)"
 
-#: includes/class-kickstart-team.php:1147
+#: includes/class-kickstart-team.php:1048
 msgid "contact form messages/inquiries"
 msgstr "Kontaktformular-Nachrichten/Anfragen"
 
-#: includes/class-kickstart-team.php:1155
-#: includes/class-kickstart-team.php:1249
+#: includes/class-kickstart-team.php:1056
+#: includes/class-kickstart-team.php:1150
 msgid "Subject (General)"
 msgstr "Betreff (allgemein)"
 
-#: includes/class-kickstart-team.php:1160
-#: includes/class-kickstart-team.php:1254
+#: includes/class-kickstart-team.php:1061
+#: includes/class-kickstart-team.php:1155
 msgid ""
 "The Twig variables listed above can be used here and in the following field."
 msgstr ""
 "Die oben gelisteten Twig-Variablen können in diesem sowie im folgenden Feld "
 "verwendet werden."
 
-#: includes/class-kickstart-team.php:1168
-#: includes/class-kickstart-team.php:1262
+#: includes/class-kickstart-team.php:1069
+#: includes/class-kickstart-team.php:1163
 msgid "Subject (Property Inquiries)"
 msgstr "Betreff (Immobilien-Anfragen)"
 
-#: includes/class-kickstart-team.php:1180
+#: includes/class-kickstart-team.php:1081
 msgid "Contact Form Mail Body"
 msgstr "Kontaktformular-Mailtext"
 
 #. translators: %s = URL placeholder
-#: includes/class-kickstart-team.php:1187
-#: includes/class-kickstart-team.php:1337
+#: includes/class-kickstart-team.php:1088
+#: includes/class-kickstart-team.php:1239
 #, php-format
 msgid ""
 "HTML and Twig 3 markup can be used here (see info section above and the <a "
@@ -1668,15 +1731,15 @@ msgstr ""
 "oben sowie die <a href=\"%s\" target=\"_blank\">Twig-Dokumentation</a> für "
 "Details)."
 
-#: includes/class-kickstart-team.php:1190
+#: includes/class-kickstart-team.php:1091
 msgid ""
 "The variable <code>{{ form_data }}</code> <strong>must</strong> be included."
 msgstr ""
 "Die Variable <code>{{ form_data }}</code> <strong>muss</strong> enthalten "
 "sein."
 
-#: includes/class-kickstart-team.php:1191
-#: includes/class-kickstart-team.php:1340
+#: includes/class-kickstart-team.php:1092
+#: includes/class-kickstart-team.php:1242
 msgid ""
 "If this field is <strong>empty</strong>, a default template in the skin "
 "folder will be used instead."
@@ -1684,11 +1747,11 @@ msgstr ""
 "Bei einem <strong>leeren</strong> Feld wird stattdessen eine Standard-"
 "Vorlage aus dem Skin-Ordner übernommen."
 
-#: includes/class-kickstart-team.php:1204
+#: includes/class-kickstart-team.php:1105
 msgid "OpenImmo-Feedback Type"
 msgstr "OpenImmo-Feedback-Typ"
 
-#: includes/class-kickstart-team.php:1209
+#: includes/class-kickstart-team.php:1110
 msgid ""
 "This option defines if and how <strong>OpenImmo-Feedback-XML data</strong> "
 "are attached to contact form mails sent to admin/agent recipients (e.g. for "
@@ -1696,29 +1759,29 @@ msgid ""
 msgstr ""
 "Mit dieser Option kann festgelegt werden, ob und wie <strong>OpenImmo-"
 "Feedback-XML-Daten</strong> an Kontaktformular-Mails für Admin-/Makler-"
-"Benutzer angehangen werden (z. B. für die Weiterverarbeitung in einer "
+"Benutzer angehängt werden (z. B. für die Weiterverarbeitung in einer "
 "externen Software-Lösung)."
 
-#: includes/class-kickstart-team.php:1211
+#: includes/class-kickstart-team.php:1112
 msgctxt "as a synonym for \"without\""
 msgid "none"
 msgstr "ohne"
 
-#: includes/class-kickstart-team.php:1212
+#: includes/class-kickstart-team.php:1113
 msgid "Attachment"
 msgstr "Anhang"
 
-#: includes/class-kickstart-team.php:1213
-#: includes/class-kickstart-team.php:1330
+#: includes/class-kickstart-team.php:1114
+#: includes/class-kickstart-team.php:1232
 msgid "Mail Body"
 msgstr "Mailtext"
 
-#: includes/class-kickstart-team.php:1221
+#: includes/class-kickstart-team.php:1122
 msgid "Auto Salutation"
 msgstr "Auto-Anrede"
 
 #. translators: %s = genderize.io URL
-#: includes/class-kickstart-team.php:1228
+#: includes/class-kickstart-team.php:1129
 #, php-format
 msgid ""
 "If not specified, automatically determine a suitable salutation for the "
@@ -1729,11 +1792,11 @@ msgstr ""
 "Feedback-Anhang anhand des Interessenten-Vornamens via <a href=\"%s\" "
 "target=\"_blank\">genderize.io</a> ermitteln."
 
-#: includes/class-kickstart-team.php:1237
+#: includes/class-kickstart-team.php:1138
 msgid "Receipt Confirmation"
 msgstr "Eingangsbestätigung"
 
-#: includes/class-kickstart-team.php:1242
+#: includes/class-kickstart-team.php:1143
 msgid ""
 "Activate if prospects shall receive a receipt confirmation mail on "
 "successful contact form submissions."
@@ -1742,82 +1805,93 @@ msgstr ""
 "Formulardaten eine Empfangsbestätigung per Mail erhalten sollen."
 
 #. translators: %s = placholder for the message type
-#: includes/class-kickstart-team.php:1281
+#: includes/class-kickstart-team.php:1182
 #, php-format
 msgid "Activate to send %s as HTML-formatted mails."
 msgstr "Aktivieren, um %s als HTML-formatierte Mails zu versenden."
 
-#: includes/class-kickstart-team.php:1282
+#: includes/class-kickstart-team.php:1183
 msgid "receipt confirmations"
 msgstr "Eingangsbestätigungen"
 
-#: includes/class-kickstart-team.php:1291
-#: includes/class-kickstart-team.php:1304
+#: includes/class-kickstart-team.php:1192
+#: includes/class-kickstart-team.php:1206
 msgid "HTML Mails"
 msgstr "HTML-Mails"
 
-#: includes/class-kickstart-team.php:1296
+#: includes/class-kickstart-team.php:1197
 msgid "If the sending of HTML mails is activated, a logo can be inserted."
 msgstr ""
 "Wenn der Versand von HTML-Mails aktiviert ist, kann ein Logo eingefügt "
 "werden."
 
-#: includes/class-kickstart-team.php:1303
+#: includes/class-kickstart-team.php:1205
 msgid "Logo Position"
 msgstr "Logo-Position"
 
-#: includes/class-kickstart-team.php:1309
+#: includes/class-kickstart-team.php:1211
 msgid ""
 "If selected, you can specify where the logo should appear in the mail here."
 msgstr ""
 "Sofern ausgewählt, kann hier festgelegt werden, wo das Logo in der Mail "
 "erscheinen soll."
 
-#: includes/class-kickstart-team.php:1311
-#: includes/class-kickstart-team.php:1313
-#: includes/class-kickstart-team.php:1315
+#: includes/class-kickstart-team.php:1213
+#: includes/class-kickstart-team.php:1215
+#: includes/class-kickstart-team.php:1217
 msgid "top"
 msgstr "oben"
 
-#: includes/class-kickstart-team.php:1312
-#: includes/class-kickstart-team.php:1318
+#: includes/class-kickstart-team.php:1214
+#: includes/class-kickstart-team.php:1220
 msgid "centered"
 msgstr "zentriert"
 
-#: includes/class-kickstart-team.php:1314
-#: includes/class-kickstart-team.php:1320
+#: includes/class-kickstart-team.php:1216
+#: includes/class-kickstart-team.php:1222
 msgid "left"
 msgstr "links"
 
-#: includes/class-kickstart-team.php:1316
-#: includes/class-kickstart-team.php:1322
+#: includes/class-kickstart-team.php:1218
+#: includes/class-kickstart-team.php:1224
 msgid "right"
 msgstr "rechts"
 
-#: includes/class-kickstart-team.php:1317
-#: includes/class-kickstart-team.php:1319
-#: includes/class-kickstart-team.php:1321
+#: includes/class-kickstart-team.php:1219
+#: includes/class-kickstart-team.php:1221
+#: includes/class-kickstart-team.php:1223
 msgid "bottom"
 msgstr "unten"
 
-#: includes/class-kickstart-team.php:1353
+#: includes/class-kickstart-team.php:1255
 msgid "Signature"
 msgstr "Signatur"
 
-#: includes/class-kickstart-team.php:1358
+#: includes/class-kickstart-team.php:1260
 msgid "The (optional) signature is added below the main content of the email."
 msgstr ""
 "Die (optionale) Signatur wird unterhalb des Hauptinhalts der Mail eingefügt."
 
-#: includes/class-kickstart-team.php:1359
+#: includes/class-kickstart-team.php:1261
 msgid "The Twig variables listed above can be used here, too."
 msgstr "Die o. g. Twig-Variablen können hier ebenfalls genutzt werden."
 
-#: includes/class-kickstart-team.php:1391
+#: includes/class-kickstart-team.php:1274
+msgid "Attachments"
+msgstr "Anhänge"
+
+#: includes/class-kickstart-team.php:1279
+msgid ""
+"Up to five PDF documents can be attached to the receipt confirmation emails."
+msgstr ""
+"Bis zu fünf PDF-Dokumente können an die Eingangsbestätigungsmails angehängt "
+"werden."
+
+#: includes/class-kickstart-team.php:1307
 msgid "Withdrawal"
 msgstr "Widerruf"
 
-#: includes/class-kickstart-team.php:1392
+#: includes/class-kickstart-team.php:1308
 msgid "Cancellation"
 msgstr "Widerruf"
 
@@ -1833,24 +1907,27 @@ msgstr "Herr"
 #: includes/class-turnstile.php:65
 #, php-format
 msgid ""
-"By confirming, <a href=\"%s\" target=\"_blank\">Cloudflare Turnstile</a> "
-"will be activated, which we use to protect our forms from spam and bots."
+"<em>Cloudflare Turnstile<em> is used to protect this form from spam and "
+"bots. <a href=\"%s\" target=\"_blank\">Cloudflare’s privacy policy</a> "
+"applies to this service. Further details can be found in our "
+"[privacy_policy]."
 msgstr ""
-"Mit der Bestätigung wird <a href=\"%s\" target=\"_blank\">Cloudflare "
-"Turnstile</a> aktiviert, das wir zum Schutz unserer Formulare vor Spam und "
-"Bots einsetzen."
+"<em>Cloudflare Turnstile</em> wird für den Schutz dieses Formulars vor Spam "
+"und Bots eingesetzt. Hierfür gelten die <a href=\"%s\" "
+"target=\"_blank\">Datenschutzbestimmungen von Cloudflare</a>. Details hierzu "
+"in unserer [privacy_policy]."
 
 #: includes/class-turnstile.php:66
 msgid "https://www.cloudflare.com/privacypolicy/"
 msgstr "https://www.cloudflare.com/de-de/privacypolicy/"
 
-#: includes/class-wp-bootstrap.php:78 includes/class-wp-bootstrap.php:138
+#: includes/class-wp-bootstrap.php:78 includes/class-wp-bootstrap.php:140
 #: includes/widgets/class-agent-widget.php:26
 msgid "Agent"
 msgstr "Kontaktperson"
 
 #. translators: %1$s = CPT default rewrite slug, %2$s = CPT name
-#: includes/class-wp-bootstrap.php:92
+#: includes/class-wp-bootstrap.php:94
 #, php-format
 msgid ""
 "This should be a single term in its plural form and in the site's "
@@ -1861,99 +1938,99 @@ msgstr ""
 "<strong>Hauptsprache</strong> der Website sein (normalerweise <strong>%1$s</"
 "strong>). Falls leer, wird <em>%2$s</em> als Basis-Slug verwendet."
 
-#: includes/class-wp-bootstrap.php:116
+#: includes/class-wp-bootstrap.php:118
 msgid "Add New Agency"
 msgstr "Neue Agentur hinzufügen"
 
-#: includes/class-wp-bootstrap.php:117
+#: includes/class-wp-bootstrap.php:119
 msgid "Edit Agency"
 msgstr "Agentur bearbeiten"
 
-#: includes/class-wp-bootstrap.php:118
+#: includes/class-wp-bootstrap.php:120
 msgid "New Agency"
 msgstr "Neue Agentur"
 
-#: includes/class-wp-bootstrap.php:119
+#: includes/class-wp-bootstrap.php:121
 msgid "View Agency"
 msgstr "Agentur anzeigen"
 
-#: includes/class-wp-bootstrap.php:120
+#: includes/class-wp-bootstrap.php:122
 msgid "Search Agencies"
 msgstr "Agenturen durchsuchen"
 
-#: includes/class-wp-bootstrap.php:121
+#: includes/class-wp-bootstrap.php:123
 msgid "No agencies found"
 msgstr "Keine Agenturen gefunden"
 
-#: includes/class-wp-bootstrap.php:122
+#: includes/class-wp-bootstrap.php:124
 msgid "No agencies found in Trash"
 msgstr "Keine Agenturen im Papierkorb gefunden"
 
-#: includes/class-wp-bootstrap.php:139
+#: includes/class-wp-bootstrap.php:141
 msgid "Add New Agent"
 msgstr "Neue Kontaktperson hinzufügen"
 
-#: includes/class-wp-bootstrap.php:140
+#: includes/class-wp-bootstrap.php:142
 msgid "Edit Agent"
 msgstr "Kontaktperson bearbeiten"
 
-#: includes/class-wp-bootstrap.php:141
+#: includes/class-wp-bootstrap.php:143
 msgid "New Agent"
 msgstr "Neue Kontaktperson"
 
-#: includes/class-wp-bootstrap.php:142
+#: includes/class-wp-bootstrap.php:144
 msgid "View Agent"
 msgstr "Kontaktperson anzeigen"
 
-#: includes/class-wp-bootstrap.php:143
+#: includes/class-wp-bootstrap.php:145
 msgid "Search Agents"
 msgstr "Kontaktpersonen durchsuchen"
 
-#: includes/class-wp-bootstrap.php:144
+#: includes/class-wp-bootstrap.php:146
 msgid "No agents found"
 msgstr "Keine Kontaktpersonen gefunden"
 
-#: includes/class-wp-bootstrap.php:145
+#: includes/class-wp-bootstrap.php:147
 msgid "No agents found in Trash"
 msgstr "Keine Kontaktpersonen im Papierkorb gefunden"
 
-#: includes/class-wp-bootstrap.php:160
+#: includes/class-wp-bootstrap.php:162
 msgid "Inquiries"
 msgstr "Anfragen"
 
-#: includes/class-wp-bootstrap.php:162
+#: includes/class-wp-bootstrap.php:164
 msgid "Add New Inquiry"
 msgstr "Neue Anfrage hinzufügen"
 
-#: includes/class-wp-bootstrap.php:163
+#: includes/class-wp-bootstrap.php:165
 msgid "Edit Inquiry"
 msgstr "Anfrage bearbeiten"
 
-#: includes/class-wp-bootstrap.php:164
+#: includes/class-wp-bootstrap.php:166
 msgid "New Inquiry"
 msgstr "Neue Anfrage"
 
-#: includes/class-wp-bootstrap.php:165
+#: includes/class-wp-bootstrap.php:167
 msgid "View Inquiry"
 msgstr "Anfrage anzeigen"
 
-#: includes/class-wp-bootstrap.php:166
+#: includes/class-wp-bootstrap.php:168
 msgid "Search Inquiries"
 msgstr "Anfragen durchsuchen"
 
-#: includes/class-wp-bootstrap.php:167
+#: includes/class-wp-bootstrap.php:169
 msgid "No inquiries found"
 msgstr "Keine Anfragen gefunden"
 
-#: includes/class-wp-bootstrap.php:168
+#: includes/class-wp-bootstrap.php:170
 msgid "No inquiries found in Trash"
 msgstr "Keine Anfragen im Papierkorb gefunden"
 
-#: includes/class-wp-bootstrap.php:220
+#: includes/class-wp-bootstrap.php:222
 msgid "Agency ID"
 msgstr "Agentur-ID"
 
-#: includes/class-wp-bootstrap.php:224
+#: includes/class-wp-bootstrap.php:226
 msgid "Agent ID"
 msgstr "Kontaktpersonen-ID"
 
@@ -2551,11 +2628,11 @@ msgstr "Meine Angebote"
 msgid "About Me"
 msgstr "Über mich"
 
-#: skins/default/contact-form.php:169 skins/default/contact-form.php:171
+#: skins/default/contact-form.php:171 skins/default/contact-form.php:173
 msgid "consent"
 msgstr "einwilligen"
 
-#: skins/default/contact-form.php:197
+#: skins/default/contact-form.php:199
 msgid ""
 "Heads up! This is only sample data, the form data will <strong>not</strong> "
 "be submitted."
@@ -2563,17 +2640,13 @@ msgstr ""
 "Achtung! Dies sind nur Beispieldaten, die Angaben im Formular werden "
 "<strong>nicht</strong> übermittelt."
 
-#: skins/default/contact-form.php:205
+#: skins/default/contact-form.php:207
 msgid "Secure submission"
 msgstr "Sichere Übermittlung"
 
-#: skins/default/contact-form.php:205
+#: skins/default/contact-form.php:207
 msgid "Secure!"
 msgstr "Sicher!"
-
-#: skins/default/contact-form.php:211
-msgid "Send"
-msgstr "Senden"
 
 #: skins/default/mail/receipt-confirmation.php:50
 msgid "The team of"
@@ -2628,6 +2701,43 @@ msgstr "Ihre Ansprechpartnerin"
 msgctxt "gender neutral"
 msgid "Your contact"
 msgstr "Ihre Kontaktperson"
+
+#~ msgid ""
+#~ "According to the [cancellation_policy], I expressly wish that services I "
+#~ "have commissioned can be provided even before the statutory cancellation "
+#~ "period expires. I am aware that I thereby lose my right of cancellation "
+#~ "if the contract is fully fulfilled."
+#~ msgstr ""
+#~ "Gemäß der [cancellation_policy] wünsche ich ausdrücklich, dass von mir "
+#~ "beauftragte Dienstleistungen bereits vor Ablauf der gesetzlichen "
+#~ "Widerrufsfrist erbracht werden können. (Mein Widerrufsrecht erlischt bei "
+#~ "vollständiger Vertragserfüllung vor dem Fristende.)"
+
+#~ msgid ""
+#~ "If a cancellation policy page is selected, the following consent text "
+#~ "will be added to the form."
+#~ msgstr ""
+#~ "Wenn eine Seite ausgewählt ist, die Infos und Bedingungen zum "
+#~ "Widerrufsrecht enthält, wird der folgende Einwilligungstext zum Formular "
+#~ "hinzugefügt."
+
+#~ msgid ""
+#~ "This text must be confirmed by the user if a cancellation policy page has "
+#~ "been selected above (insert <code>[cancellation_policy]</code> to add a "
+#~ "link)."
+#~ msgstr ""
+#~ "Dieser Text muss vom Benutzer bestätigt werden, wenn zuvor eine Seite "
+#~ "ausgewählt wurde, die eine Widerrufsbelehrung enthält (mit "
+#~ "<code>[cancellation_policy]</code> kann ein Link eingefügt werden)."
+
+#, php-format
+#~ msgid ""
+#~ "By confirming, <a href=\"%s\" target=\"_blank\">Cloudflare Turnstile</a> "
+#~ "will be activated, which we use to protect our forms from spam and bots."
+#~ msgstr ""
+#~ "Mit der Bestätigung wird <a href=\"%s\" target=\"_blank\">Cloudflare "
+#~ "Turnstile</a> aktiviert, das wir zum Schutz unserer Formulare vor Spam "
+#~ "und Bots einsetzen."
 
 #~ msgid "Inquiry for the property"
 #~ msgstr "Anfrage zur Immobilie"

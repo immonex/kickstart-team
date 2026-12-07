@@ -4,8 +4,9 @@
 			<key name="agency_archive_title" />
 			<key name="agent_archive_title" />
 			<key name="default_contact_section_title" />
-			<key name="consent_text_cancellation" />
 			<key name="consent_text_privacy" />
+			<key name="consent_text_mandatory" />
+			<key name="submit_button_text" />
 			<key name="form_confirmation_message" />
 			<key name="rcpt_conf_mail_subject_general" />
 			<key name="rcpt_conf_mail_subject_property" />

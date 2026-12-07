@@ -11,15 +11,17 @@ if ( defined( 'INX_SKIN_MARK_REQUIRED_FORM_FIELDS' ) ) {
 	$inx_skin_mark_req_fields = false;
 }
 
-$inx_skin_remote_addr          = isset( $_SERVER['REMOTE_ADDR'] ) ?
+$inx_skin_remote_addr            = isset( $_SERVER['REMOTE_ADDR'] ) ?
 	sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : false;
-$inx_skin_is_localhost         = in_array( $inx_skin_remote_addr, array( '127.0.0.1', '::1' ), true );
-$inx_skin_action               = $template_data['plugin_prefix'] . 'submit_contact_form';
-$inx_skin_scope                = ! empty( $template_data['scope'] ) ?
+$inx_skin_is_localhost           = in_array( $inx_skin_remote_addr, [ '127.0.0.1', '::1' ], true );
+$inx_skin_action                 = $template_data['plugin_prefix'] . 'submit_contact_form';
+$inx_skin_scope                  = ! empty( $template_data['scope'] ) ?
 	$template_data['scope'] : 'basic';
-$inx_skin_send_button_disabled = ! empty( $template_data['cancellation_consent_text'] ) && empty( $template_data['is_preview'] );
+$inx_skin_submit_button_text     = ! empty( $template_data['submit_button_text'] ) ?
+	$template_data['submit_button_text'] : __( 'Send', 'immonex-kickstart-team' );
+$inx_skin_submit_button_disabled = ! empty( $template_data['mandatory_consent_text'] ) && empty( $template_data['is_preview'] );
 
-$inx_skin_required = array();
+$inx_skin_required = [];
 foreach ( $template_data['fields'] as $inx_skin_field_name => $inx_skin_field ) {
 	$inx_skin_required[ $inx_skin_field_name ] = ! empty( $inx_skin_field['required'] ) ? ' required' : '';
 }
@@ -79,7 +81,7 @@ foreach ( $template_data['fields'] as $inx_skin_field_name => $inx_skin_field ) 
 
 		<div class="inx-team-contact-form__input<?php echo $inx_skin_add_classes; ?> inx-team-contact-form__input--name--<?php echo $inx_skin_field_name; ?>">
 
-			<?php if ( in_array( $inx_skin_field_type, array( 'text', 'email' ), true ) ) : ?>
+			<?php if ( in_array( $inx_skin_field_type, [ 'text', 'email' ], true ) ) : ?>
 
 			<input
 				type="<?php echo $inx_skin_field_type; ?>"
@@ -162,7 +164,7 @@ foreach ( $template_data['fields'] as $inx_skin_field_name => $inx_skin_field ) 
 		</div>
 		<?php // /Honeypot. ?>
 
-		<?php if ( $template_data['cancellation_consent_text'] ) : ?>
+		<?php if ( $template_data['mandatory_consent_text'] ) : ?>
 		<div class="inx-team-contact-form__input inx-team-contact-form__input--type--full inx-team-contact-form__input--name--consent">
 			<div class="inx-team-contact-form__consent-checkbox">
 				<label class="inx-switch">
@@ -173,7 +175,7 @@ foreach ( $template_data['fields'] as $inx_skin_field_name => $inx_skin_field ) 
 			</div>
 
 			<div class="inx-team-contact-form__consent-text">
-				<?php echo $template_data['cancellation_consent_text']; ?>
+				<?php echo $template_data['mandatory_consent_text']; ?>
 			</div>
 		</div>
 		<?php endif; ?>
@@ -191,7 +193,7 @@ foreach ( $template_data['fields'] as $inx_skin_field_name => $inx_skin_field ) 
 		<div class="inx-team-contact-form__input inx-team-contact-form__input--type--full inx-team-contact-form__result-wrap">
 			<div class="inx-team-contact-form__result"></div>
 
-			<?php if ( $template_data['is_demo'] ) : ?>
+			<?php if ( $template_data['is_demo'] && ( ! defined( 'INXKICK_DISABLE_DEMO_NOTICES' ) || ! INXKICK_DISABLE_DEMO_NOTICES ) ) : ?>
 			<div class="inx-team-contact-form__demo-notice">
 				<span uk-icon="warning"></span>
 				<span><?php _e( 'Heads up! This is only sample data, the form data will <strong>not</strong> be submitted.', 'immonex-kickstart-team' ); ?></span>
@@ -207,8 +209,8 @@ foreach ( $template_data['fields'] as $inx_skin_field_name => $inx_skin_field ) 
 				&nbsp;
 			</div>
 			<div>
-				<button	class="inx-team-contact-form__submit inx-button inx-button--action uk-button uk-button-primary"<?php echo $inx_skin_send_button_disabled ? ' disabled' : ''; ?>>
-					<?php _e( 'Send', 'immonex-kickstart-team' ); ?>
+				<button	class="inx-team-contact-form__submit inx-button inx-button--action uk-button uk-button-primary"<?php echo $inx_skin_submit_button_disabled ? ' disabled' : ''; ?>>
+					<?php echo $inx_skin_submit_button_text; ?>
 				</button>
 			</div>
 		</div>

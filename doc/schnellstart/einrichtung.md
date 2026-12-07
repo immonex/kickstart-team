@@ -86,15 +86,23 @@ Je nach Art der Einbindung kann diese Vorgabe per Widget-Einstellung (*Kontaktfo
 
 #### Seite der Widerrufsbelehrung
 
-Eine hier ausgewählte Seite, die Informationen zum gesetzlichen Widerrufsrecht enthält, ist Voraussetzung für die Einbindung des nachfolgenden **Einwilligungstexts** in das [Kontaktformular](../komponenten/kontaktformular). (Im Rahmen der Plugin-Installation erfolgt eine automatische Zuordnung, sofern eine passende Seite erkannt wurde.)
-
-#### Einwilligungstext zum Widerrufsrecht
-
-Dieser Hinweis muss vom Benutzer bestätigt werden, bevor er seine Anfrage per Kontaktformular absenden kann. Mit `[cancellation_policy]` kann ein Link zur zuvor ausgewählten Seite eingefügt werden.
+Ist hier eine Seite ausgewählt, die Informationen zum gesetzlichen Widerrufsrecht enthält, kann in den folgenden beiden mehrzeiligen Eingabefeldern (Datenschutzhinweis und optionaler Einwilligungstext des [Kontaktformulars](../komponenten/kontaktformular)) mit `[cancellation_policy]` ein Link zu eben dieser eingebunden werden.
 
 #### Datenschutzhinweis
 
-Ein Hinweis zum Thema Datenschutz ist obligatorisch, muss aber **nicht** explizit bestätigt werden. Per Platzhalter `[privacy_policy]` wird ein Link zur entsprechenden Infoseite (**Datenschutzerklärung**) eingefügt, die unter ***Einstellungen → Datenschutz*** definiert wurde.
+Ein Hinweis zum Thema Datenschutz sollte in jedem Kontakt- und Anfrageformular enthalten sein, muss hier aber **nicht** explizit bestätigt werden. Per Platzhalter `[privacy_policy]` wird ein Link zur regulären Infoseite (**Datenschutzerklärung**) eingefügt, die unter ***Einstellungen → Datenschutz*** festgelegt werden kann.
+
+Wird [Cloudflare Turnstile](#cloudflare-turnstile) für den Spamschutz eingesetzt, wird bei der Ausgabe im Frontend automatisch ein entsprechender Hinweis an diesen Text angehängt.
+
+#### Obligatorischer Einwilligungstext
+
+Im Gegensatz zum Datenschutzhinweis muss eine Bestätigung bzw. Einwilligung des Nutzers bzgl. der hier hinterlegten Informationen oder Bedingungen erfolgen, bevor die Formulardaten abgesendet werden können. Auch hier können mit `[privacy_policy]` und `[cancellation_policy]` Links zur Datenschutzerklärung und der Widerrufsbelehrung eingefügt werden.
+
+!> Bei **dieser Art** von Kontaktformularen ist das Einholen von Einwilligungen nicht notwendig und sollte daher auf **Sonderfälle** beschränkt bleiben.
+
+#### Absende-Button-Text
+
+Eine alternative Beschriftung der Sendeschaltfläche kann erforderlich sein, wenn das Formular als Teil eines *erweiterten Workflows* eingesetzt wird, der über die reine Kontaktaufnahme bzw. Anfrage hinausgeht.
 
 #### Bestätigungsmeldung
 
@@ -125,6 +133,8 @@ Diese Option verhindert die Verarbeitung von Anfragen, die – im Regelfall per 
 [Turnstile](https://www.cloudflare.com/de-de/application-services/products/turnstile/) ist ein *Verifizierungstool* für Formulare und stellt damit eine Alternative zu *CAPTCHAs* dar, die im [Free-Tarif](https://www.cloudflare.com/de-de/application-services/products/turnstile/#turnstile-pricing) kostenfrei genutzt werden kann.
 
 Bevor der Dienst aktiviert werden kann, müssen im Tab *Integrationen* der [allgemeinen Kickstart-Optionen](https://docs.immonex.de/kickstart/#/schnellstart/einrichtung?id=cloudflare-turnstile) ein *Sitekey* sowie ein *Secret Key* hinterlegt werden. Diese werden bei der Erstellung eines [Turnstile-Widgets](https://developers.cloudflare.com/turnstile/get-started/) – speziell für den Einsatz in der WordPress-Website – generiert. Sofern noch nicht vorhanden, muss vorab ein [Cloudflare-Benutzerkonto angelegt](https://developers.cloudflare.com/fundamentals/account/create-account/) werden.
+
+Das Turnstile-Widget wird erst nach dem Klick auf den Absende-Button eingebunden und aktiviert, d. h. es werden keinerlei Daten übertragen, bevor der Formularnutzer hierüber informiert wurde.
 
 ?> Beim Einsatz von *Turnstile* sollte ein entsprechender Absatz in die Datenschutzerklärung der Website aufgenommen werden (siehe auch die [EU-DSGVO-Info- und FAQ-Seite von Cloudflare](https://www.cloudflare.com/de-de/trust-hub/gdpr/)). Ein Mustertext ist bspw. bei [eRecht24](https://www.e-recht24.de/dsg/13110-cloudflare-turnstile.html) zu finden.
 
@@ -197,6 +207,10 @@ Ist der HTML-Mailversand aktiviert, kann **optional** auch ein Logo aus der Word
 #### Mailtext / Signatur
 
 Der eigentliche Inhalt der Eingangsbestätigung sowie die (bei Bedarf) ergänzende Signatur können wiederum mittels *Twig*-Variablen/Abfragen<sup>2</sup> sowie zusätzlichen Texten zusammengestellt und (optional) ebenfalls per HTML formatiert werden.
+
+#### Anhänge (PDF)
+
+An die Eingangsbestätigungen können bis zu fünf Dateien im PDF-Format angehängt werden. Auch diese Option ist vornehmlich für **Sonderfälle** vorgesehen, weswegen vorab eine sorgfältige Abwägung erfolgen sollte, ob bzw. welche Anhänge bei **dieser Art** von Mails tatsächlich notwendig bzw. sinnvoll sind.
 
 ---
 

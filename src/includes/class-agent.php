@@ -70,7 +70,7 @@ class Agent extends Base_CPT_Post {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render( $template = '', $atts = array() ) {
+	public function render( $template = '', $atts = [] ) {
 		if ( ! $this->post && empty( $atts['is_preview'] ) ) {
 			return '';
 		}
@@ -91,7 +91,7 @@ class Agent extends Base_CPT_Post {
 	 *
 	 * @return mixed[] Agent and related meta data.
 	 */
-	public function get_template_data( $atts = array() ) {
+	public function get_template_data( $atts = [] ) {
 		if ( ! $this->post ) {
 			$post_id = ! empty( $atts['post_id'] ) ? $atts['post_id'] : false;
 			if ( ! $post_id ) {
@@ -103,7 +103,7 @@ class Agent extends Base_CPT_Post {
 		}
 
 		if ( ! $this->post && empty( $atts['is_preview'] ) ) {
-			return array();
+			return [];
 		}
 
 		$template = isset( $atts['template'] ) ? $atts['template'] : '';
@@ -114,7 +114,7 @@ class Agent extends Base_CPT_Post {
 
 		$this->link_type = ! empty( $atts['link_type'] ) ? $atts['link_type'] : 'internal';
 
-		$post_types = get_post_types( array(), 'objects' );
+		$post_types = get_post_types( [], 'objects' );
 		if ( isset( $post_types[ $this->post_type_name ] ) ) {
 			// phpcs:ignore
 			$this->is_public = apply_filters( "{$this->post_type_name}_has_single_view", $post_types[ $this->post_type_name ]->public );
@@ -141,16 +141,16 @@ class Agent extends Base_CPT_Post {
 		$valid_elements   = $this->get_elements();
 		$default_filter   = in_array(
 			$atts['type'],
-			array(
+			[
 				'single_agent_page',
 				'default_contact_element_replacement',
-			),
+			],
 			true
 		) ? 'all' : $atts['type'];
 		$default_elements = array_keys( $this->get_elements( $default_filter ) );
 		$convert_links    = ! empty( $atts['convert_links'] );
 
-		$template_data = array(
+		$template_data = [
 			'type'                          => $atts['type'],
 			'before_title'                  => isset( $atts['before_title'] ) ? html_entity_decode( $atts['before_title'], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ) : '',
 			'title'                         => isset( $atts['title'] ) ? $atts['title'] : $this->post->post_title,
@@ -169,11 +169,11 @@ class Agent extends Base_CPT_Post {
 			'permalink_url'                 => $permalink_url,
 			'url'                           => $url,
 			'property_count'                => $this->get_property_count(),
-			'elements'                      => array(),
+			'elements'                      => [],
 			'show_all_elements'             => ! empty( $atts['elements'] ),
 			'single_view_optional_sections' => $this->get_single_view_optional_sections( $this->post ? $this->post->ID : false, $atts ),
 			'is_preview'                    => ! empty( $atts['is_preview'] ),
-		);
+		];
 
 		if (
 			'default_contact_element_replacement' === $atts['type']
@@ -184,7 +184,7 @@ class Agent extends Base_CPT_Post {
 
 		$requested_elements = ! empty( $atts['elements'] ) ?
 			$atts['elements'] :
-			array();
+			[];
 
 		if ( ! is_array( $requested_elements ) ) {
 			$requested_elements = array_map( 'trim', explode( ',', (string) $requested_elements ) );
@@ -203,7 +203,7 @@ class Agent extends Base_CPT_Post {
 					$value = $this->maybe_add_link( $value );
 				}
 
-				$template_data['elements'][ $key ] = array(
+				$template_data['elements'][ $key ] = [
 					'label'         => ! empty( $valid_elements[ $key ]['show_label'] ) ?
 						$valid_elements[ $key ]['label'] :
 						'',
@@ -213,11 +213,11 @@ class Agent extends Base_CPT_Post {
 					'value'         => $value,
 					'default_show'  => ! empty( $valid_elements[ $key ]['default_show'] ) ?
 						$valid_elements[ $key ]['default_show'] :
-						array(),
+						[],
 					'section_order' => ! empty( $valid_elements[ $key ]['section_order'] ) ?
 						$valid_elements[ $key ]['section_order'] :
 						90,
-				);
+				];
 			}
 		}
 
@@ -237,10 +237,10 @@ class Agent extends Base_CPT_Post {
 		}
 
 		$elements  = $this->get_elements();
-		$post_data = array();
-		$meta      = array();
+		$post_data = [];
+		$meta      = [];
 
-		$post_title_parts = array();
+		$post_title_parts = [];
 		if ( ! empty( $data['first_name'] ) ) {
 			$post_title_parts[] = sanitize_text_field( $data['first_name'] );
 			$first_name         = $data['first_name'];
@@ -281,10 +281,10 @@ class Agent extends Base_CPT_Post {
 
 		$update = apply_filters(
 			'inx_team_update_agent_data',
-			array(
+			[
 				'post_data' => $post_data,
 				'meta'      => $meta,
-			)
+			]
 		);
 
 		if ( count( $update['post_data'] ) > 0 ) {
@@ -348,11 +348,11 @@ class Agent extends Base_CPT_Post {
 			$title = $company;
 		}
 
-		$post_data = array(
+		$post_data = [
 			'post_title' => sanitize_text_field( $title ),
-		);
+		];
 		$elements  = $this->get_elements();
-		$meta      = array();
+		$meta      = [];
 
 		if ( (string) $kontaktperson->freitextfeld ) {
 			$post_data['post_content'] = sanitize_textarea_field( (string) $kontaktperson->freitextfeld );
@@ -360,7 +360,7 @@ class Agent extends Base_CPT_Post {
 
 		$meta[ "{$this->prefix}address_publishing_approved" ] = in_array(
 			(string) $kontaktperson->adressfreigabe,
-			array( '0', 'false' ),
+			[ '0', 'false' ],
 			true
 		) ? '0' : '1';
 
@@ -387,10 +387,10 @@ class Agent extends Base_CPT_Post {
 
 		$update = apply_filters(
 			'inx_team_update_agent_data',
-			array(
+			[
 				'post_data' => $post_data,
 				'meta'      => $meta,
-			)
+			]
 		);
 
 		if ( count( $update['post_data'] ) > 0 ) {
@@ -488,19 +488,19 @@ class Agent extends Base_CPT_Post {
 				return $temp;
 			}
 
-			$file_data = array(
+			$file_data = [
 				'name'     => basename( $path_or_url ),
 				'tmp_name' => $temp,
-			);
+			];
 		} else {
 			$temp = tmpfile();
 			// phpcs:ignore
 			fwrite( $temp, file_get_contents( $path_or_url ) );
 
-			$file_data = array(
+			$file_data = [
 				'name'     => basename( $path_or_url ),
 				'tmp_name' => stream_get_meta_data( $temp )['uri'],
-			);
+			];
 		}
 
 		$result = media_handle_sideload( $file_data, $this->post->ID, $name );
@@ -527,34 +527,34 @@ class Agent extends Base_CPT_Post {
 	public function get_agent_meta_query( $agent_ids = false, $primary = false ) {
 		if ( empty( $agent_ids ) ) {
 			if ( is_a( $this->post, 'WP_Post' ) ) {
-				$agent_ids = array( $this->post->ID );
+				$agent_ids = [ $this->post->ID ];
 			} else {
 				return false;
 			}
 		}
 
 		if ( ! is_array( $agent_ids ) ) {
-			$agent_ids = array( $agent_ids );
+			$agent_ids = [ $agent_ids ];
 		}
 
 		if ( $primary ) {
-			$agent_query = array(
+			$agent_query = [
 				'key'   => "{$this->prefix}primary",
 				'value' => (int) $agent_ids[0],
-			);
+			];
 		} else {
-			$agent_query = array( 'relation' => 'OR' );
+			$agent_query = [ 'relation' => 'OR' ];
 
 			foreach ( $agent_ids as $agent_id ) {
-				$agent_query[] = array(
+				$agent_query[] = [
 					'key'   => "{$this->prefix}primary",
 					'value' => (int) $agent_id,
-				);
-				$agent_query[] = array(
+				];
+				$agent_query[] = [
 					'key'     => rtrim( $this->prefix, '_' ) . 's',
 					'value'   => '"' . (int) $agent_id . '"',
 					'compare' => 'LIKE',
-				);
+				];
 			}
 		}
 
@@ -582,101 +582,101 @@ class Agent extends Base_CPT_Post {
 			$icon_print    = '<span uk-icon="print"></span>';
 			$icon_location = '<span uk-icon="location"></span>';
 
-			$elements = array(
-				'photo'                       => array(
+			$elements = [
+				'photo'                       => [
 					'label'                 => __( 'Photo', 'immonex-kickstart-team' ),
-					'compose_cb'            => array( '$this', 'get_featured_image' ),
+					'compose_cb'            => [ '$this', 'get_featured_image' ],
 					'selectable_for_output' => true,
-					'default_show'          => array( 'widget' ),
+					'default_show'          => [ 'widget' ],
 					'section_order'         => 10,
-				),
-				'gender'                      => array(
+				],
+				'gender'                      => [
 					'label'                 => __( 'Gender', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}gender",
 					'selectable_for_output' => false,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'default'               => '',
-				),
-				'title'                       => array(
+				],
+				'title'                       => [
 					'label'                 => __( 'Title', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}title",
 					'xpath'                 => '//kontaktperson/titel',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
-				),
-				'first_name'                  => array(
+					'default_show'          => [],
+				],
+				'first_name'                  => [
 					'label'                 => __( 'First Name', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}first_name",
 					'xpath'                 => '//kontaktperson/vorname',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
-				),
-				'last_name'                   => array(
+					'default_show'          => [],
+				],
+				'last_name'                   => [
 					'label'                 => __( 'Last Name', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}last_name",
 					'xpath'                 => '//kontaktperson/name',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
-				),
-				'full_name'                   => array(
+					'default_show'          => [],
+				],
+				'full_name'                   => [
 					'label'                 => __( 'Full Name', 'immonex-kickstart-team' ),
-					'consists_of'           => array( 'first_name', 'last_name' ),
+					'consists_of'           => [ 'first_name', 'last_name' ],
 					'selectable_for_output' => true,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 10,
-				),
-				'full_name_incl_title'        => array(
+				],
+				'full_name_incl_title'        => [
 					'label'                      => __( 'Full Name incl. Title', 'immonex-kickstart-team' ),
 					'description'                => __( 'Disables &quot;Full Name&quot; if set.', 'immonex-kickstart-team' ),
-					'consists_of'                => array( 'title', 'first_name', 'last_name' ),
+					'consists_of'                => [ 'title', 'first_name', 'last_name' ],
 					'agency_fallback_post_field' => 'post_title',
 					'selectable_for_output'      => true,
-					'default_show'               => array( 'widget' ),
+					'default_show'               => [ 'widget' ],
 					'section_order'              => 10,
-				),
-				'position'                    => array(
+				],
+				'position'                    => [
 					'label'                 => __( 'Position', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}position",
 					'xpath'                 => '//kontaktperson/position',
 					'selectable_for_output' => true,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 10,
-				),
-				'position_incl_company'       => array(
+				],
+				'position_incl_company'       => [
 					'label'                 => __( 'Position incl. Company', 'immonex-kickstart-team' ),
 					'description'           => __( 'Position plus Company link <strong>if more than one agency exists</strong>. Disables &quot;Position&quot; if set.', 'immonex-kickstart-team' ),
-					'compose_cb'            => array( '$this', 'get_position_incl_company' ),
+					'compose_cb'            => [ '$this', 'get_position_incl_company' ],
 					'selectable_for_output' => true,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 10,
-				),
-				'bio'                         => array(
+				],
+				'bio'                         => [
 					'label'                 => __( 'Short Biography', 'immonex-kickstart-team' ),
 					'post_data'             => 'post_content',
 					'selectable_for_output' => true,
-					'default_show'          => array( 'single_agent_page' ),
+					'default_show'          => [ 'single_agent_page' ],
 					'section_order'         => 15,
-				),
-				'email_auto_select'           => array(
+				],
+				'email_auto_select'           => [
 					'label'                 => __( 'Email', 'immonex-kickstart-team' ),
 					'show_label'            => true,
 					'icon'                  => $icon_mail,
-					'compose_cb'            => array( '$this', 'get_email_auto_select' ),
+					'compose_cb'            => [ '$this', 'get_email_auto_select' ],
 					'selectable_for_output' => true,
-					'default_show'          => array( 'widget', 'default_contact_element_replacement', 'single_agent_page', 'list_item' ),
+					'default_show'          => [ 'widget', 'default_contact_element_replacement', 'single_agent_page', 'list_item' ],
 					'section_order'         => 20,
-				),
-				'email'                       => array(
+				],
+				'email'                       => [
 					'label'                 => __( 'Email (direct)', 'immonex-kickstart-team' ),
 					'show_label'            => true,
 					'icon'                  => $icon_mail,
 					'meta_key'              => "{$this->prefix}email",
 					'xpath'                 => '//kontaktperson/email_direkt',
 					'selectable_for_output' => false,
-					'default_show'          => array( 'single_agent_page' ),
+					'default_show'          => [ 'single_agent_page' ],
 					'section_order'         => 20,
-				),
-				'email_main_office'           => array(
+				],
+				'email_main_office'           => [
 					'label'                    => __( 'Email (Main Office)', 'immonex-kickstart-team' ),
 					'show_label'               => true,
 					'icon'                     => $icon_mail,
@@ -684,49 +684,49 @@ class Agent extends Base_CPT_Post {
 					'xpath'                    => '//kontaktperson/email_zentrale',
 					'agency_fallback_meta_key' => "{$agency_prefix}email",
 					'selectable_for_output'    => false,
-					'default_show'             => array(),
+					'default_show'             => [],
 					'section_order'            => 20,
-				),
-				'email_feedback'              => array(
+				],
+				'email_feedback'              => [
 					'label'                 => __( 'Email (Feedback)', 'immonex-kickstart-team' ),
 					'show_label'            => true,
 					'icon'                  => $icon_mail,
 					'meta_key'              => "{$this->prefix}email_feedback",
 					'xpath'                 => '//kontaktperson/email_feedback',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 20,
-				),
-				'email_private'               => array(
+				],
+				'email_private'               => [
 					'label'                 => __( 'Email (private)', 'immonex-kickstart-team' ),
 					'show_label'            => true,
 					'icon'                  => $icon_mail,
 					'meta_key'              => "{$this->prefix}email_private",
 					'xpath'                 => '//kontaktperson/email_privat',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 20,
-				),
-				'phone_auto_select'           => array(
+				],
+				'phone_auto_select'           => [
 					'label'                 => __( 'Phone', 'immonex-kickstart-team' ),
 					'show_label'            => true,
 					'icon'                  => $icon_receiver,
-					'compose_cb'            => array( '$this', 'get_phone_auto_select' ),
+					'compose_cb'            => [ '$this', 'get_phone_auto_select' ],
 					'selectable_for_output' => true,
-					'default_show'          => array( 'widget', 'default_contact_element_replacement', 'single_agent_page', 'list_item' ),
+					'default_show'          => [ 'widget', 'default_contact_element_replacement', 'single_agent_page', 'list_item' ],
 					'section_order'         => 30,
-				),
-				'phone'                       => array(
+				],
+				'phone'                       => [
 					'label'                 => __( 'Phone (call-through)', 'immonex-kickstart-team' ),
 					'show_label'            => true,
 					'icon'                  => $icon_receiver,
 					'meta_key'              => "{$this->prefix}phone",
 					'xpath'                 => '//kontaktperson/tel_durchw',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 30,
-				),
-				'phone_main_office'           => array(
+				],
+				'phone_main_office'           => [
 					'label'                    => __( 'Phone (Main Office)', 'immonex-kickstart-team' ),
 					'show_label'               => true,
 					'icon'                     => $icon_receiver,
@@ -734,40 +734,40 @@ class Agent extends Base_CPT_Post {
 					'xpath'                    => '//kontaktperson/tel_zentrale',
 					'agency_fallback_meta_key' => "{$agency_prefix}phone",
 					'selectable_for_output'    => false,
-					'default_show'             => array(),
+					'default_show'             => [],
 					'section_order'            => 30,
-				),
-				'phone_mobile'                => array(
+				],
+				'phone_mobile'                => [
 					'label'                 => __( 'Phone (mobile)', 'immonex-kickstart-team' ),
 					'show_label'            => true,
 					'icon'                  => $icon_mobile,
 					'meta_key'              => "{$this->prefix}phone_mobile",
 					'xpath'                 => '//kontaktperson/tel_handy',
 					'selectable_for_output' => true,
-					'default_show'          => array( 'default_contact_element_replacement', 'single_agent_page', 'list_item' ),
+					'default_show'          => [ 'default_contact_element_replacement', 'single_agent_page', 'list_item' ],
 					'section_order'         => 30,
-				),
-				'phone_private'               => array(
+				],
+				'phone_private'               => [
 					'label'                 => __( 'Phone (private)', 'immonex-kickstart-team' ),
 					'show_label'            => true,
 					'icon'                  => $icon_receiver,
 					'meta_key'              => "{$this->prefix}phone_private",
 					'xpath'                 => '//kontaktperson/tel_privat',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 30,
-				),
-				'phone_other'                 => array(
+				],
+				'phone_other'                 => [
 					'label'                 => __( 'Phone (other)', 'immonex-kickstart-team' ),
 					'show_label'            => true,
 					'icon'                  => $icon_receiver,
 					'meta_key'              => "{$this->prefix}phone_other",
 					'xpath'                 => '//kontaktperson/tel_sonstige',
 					'selectable_for_output' => false,
-					'default_show'          => array( 'single_agent_page' ),
+					'default_show'          => [ 'single_agent_page' ],
 					'section_order'         => 30,
-				),
-				'fax'                         => array(
+				],
+				'fax'                         => [
 					'label'                    => __( 'Fax', 'immonex-kickstart-team' ),
 					'show_label'               => true,
 					'icon'                     => $icon_print,
@@ -775,183 +775,183 @@ class Agent extends Base_CPT_Post {
 					'xpath'                    => '//kontaktperson/tel_fax',
 					'agency_fallback_meta_key' => "{$agency_prefix}fax",
 					'selectable_for_output'    => false,
-					'default_show'             => array( 'single_agent_page' ),
+					'default_show'             => [ 'single_agent_page' ],
 					'section_order'            => 30,
-				),
-				'url'                         => array(
+				],
+				'url'                         => [
 					'label'                    => __( 'URL (Company)', 'immonex-kickstart-team' ),
 					'meta_key'                 => "{$this->prefix}url",
 					'xpath'                    => '//kontaktperson/url',
 					'agency_fallback_meta_key' => "{$agency_prefix}url",
 					'selectable_for_output'    => false,
-					'default_show'             => array(),
-				),
-				'company'                     => array(
+					'default_show'             => [],
+				],
+				'company'                     => [
 					'label'                      => __( 'Company', 'immonex-kickstart-team' ),
 					'meta_key'                   => "{$this->prefix}company",
 					'xpath'                      => '//kontaktperson/firma',
 					'agency_fallback_post_field' => 'post_title',
 					'selectable_for_output'      => false,
-					'default_show'               => array(),
+					'default_show'               => [],
 					'section_order'              => 40,
-				),
-				'company_link'                => array(
+				],
+				'company_link'                => [
 					'label'                 => __( 'Company (Link)', 'immonex-kickstart-team' ),
-					'compose_cb'            => array( '$this', 'get_company_link' ),
+					'compose_cb'            => [ '$this', 'get_company_link' ],
 					'selectable_for_output' => true,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 40,
-				),
-				'street'                      => array(
+				],
+				'street'                      => [
 					'label'                    => __( 'Street', 'immonex-kickstart-team' ),
 					'meta_key'                 => "{$this->prefix}street",
 					'xpath'                    => '//kontaktperson/strasse',
 					'agency_fallback_meta_key' => "{$agency_prefix}street",
 					'selectable_for_output'    => false,
-					'default_show'             => array(),
+					'default_show'             => [],
 					'section_order'            => 40,
-				),
-				'house_number'                => array(
+				],
+				'house_number'                => [
 					'label'                    => __( 'House Number', 'immonex-kickstart-team' ),
 					'meta_key'                 => "{$this->prefix}house_number",
 					'xpath'                    => '//kontaktperson/hausnummer',
 					'agency_fallback_meta_key' => "{$agency_prefix}house_number",
 					'selectable_for_output'    => false,
-					'default_show'             => array(),
+					'default_show'             => [],
 					'section_order'            => 40,
-				),
-				'zip_code'                    => array(
+				],
+				'zip_code'                    => [
 					'label'                    => __( 'ZIP Code', 'immonex-kickstart-team' ),
 					'meta_key'                 => "{$this->prefix}zip_code",
 					'xpath'                    => '//kontaktperson/plz',
 					'agency_fallback_meta_key' => "{$agency_prefix}zip_code",
 					'selectable_for_output'    => false,
-					'default_show'             => array(),
+					'default_show'             => [],
 					'section_order'            => 40,
-				),
-				'city'                        => array(
+				],
+				'city'                        => [
 					'label'                    => __( 'City', 'immonex-kickstart-team' ),
 					'meta_key'                 => "{$this->prefix}city",
 					'xpath'                    => '//kontaktperson/ort',
 					'agency_fallback_meta_key' => "{$agency_prefix}city",
 					'selectable_for_output'    => true,
-					'default_show'             => array(),
+					'default_show'             => [],
 					'section_order'            => 40,
-				),
-				'po_box'                      => array(
+				],
+				'po_box'                      => [
 					'label'                 => __( 'P.O. Box', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}po_box",
 					'xpath'                 => '//kontaktperson/postfach',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 40,
-				),
-				'po_box_zip_code'             => array(
+				],
+				'po_box_zip_code'             => [
 					'label'                 => __( 'P.O. Box ZIP Code', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}po_box_zip_code",
 					'xpath'                 => '//kontaktperson/postf_plz',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 40,
-				),
-				'po_box_city'                 => array(
+				],
+				'po_box_city'                 => [
 					'label'                 => __( 'P.O. Box City', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}po_box_city",
 					'xpath'                 => '//kontaktperson/postf_ort',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 40,
-				),
-				'country_iso'                 => array(
+				],
+				'country_iso'                 => [
 					'label'                    => __( 'Country (ISO3)', 'immonex-kickstart-team' ),
 					'meta_key'                 => "{$this->prefix}country_iso",
 					'xpath'                    => '//kontaktperson/land/@iso_land',
 					'agency_fallback_meta_key' => "{$agency_prefix}country_iso",
 					'selectable_for_output'    => false,
-					'default_show'             => array(),
+					'default_show'             => [],
 					'section_order'            => 40,
-				),
-				'address_publishing_approved' => array(
+				],
+				'address_publishing_approved' => [
 					'label'                 => __( 'Address Publishing Approval', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}address_publishing_approved",
 					'xpath'                 => '//kontaktperson/adressfreigabe',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
-				),
-				'address'                     => array(
+					'default_show'          => [],
+				],
+				'address'                     => [
 					'label'                 => __( 'Full Address', 'immonex-kickstart-team' ),
 					'icon'                  => $icon_location,
 					'description'           => __( 'Disables &quot;City&quot; if set.', 'immonex-kickstart-team' ),
-					'compose_cb'            => array( '$this', 'get_address_multi_line' ),
+					'compose_cb'            => [ '$this', 'get_address_multi_line' ],
 					'selectable_for_output' => true,
-					'default_show'          => array( 'single_agent_page' ),
+					'default_show'          => [ 'single_agent_page' ],
 					'section_order'         => 40,
-				),
-				'address_single_line'         => array(
+				],
+				'address_single_line'         => [
 					'label'                 => __( 'Address (single line)', 'immonex-kickstart-team' ),
 					'icon'                  => $icon_location,
-					'compose_cb'            => array( '$this', 'get_address_single_line' ),
+					'compose_cb'            => [ '$this', 'get_address_single_line' ],
 					'selectable_for_output' => false,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 40,
-				),
-				'personal_number'             => array(
+				],
+				'personal_number'             => [
 					'label'                 => __( 'Personal Number', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}personal_number",
 					'xpath'                 => '//kontaktperson/personnennummer',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
-				),
-				'property_trustee_id'         => array(
+					'default_show'          => [],
+				],
+				'property_trustee_id'         => [
 					'label'                 => __( 'Property Trustee ID', 'immonex-kickstart-team' ),
 					'show_label'            => true,
 					'meta_key'              => "{$this->prefix}property_trustee_id",
 					'xpath'                 => '//kontaktperson/immobilientreuhaenderid',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
-				),
-				'reference_id'                => array(
+					'default_show'          => [],
+				],
+				'reference_id'                => [
 					'label'                 => __( 'Reference ID', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}reference_id",
 					'xpath'                 => '//kontaktperson/referenz_id',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
-				),
-				'misc'                        => array(
+					'default_show'          => [],
+				],
+				'misc'                        => [
 					'label'                 => __( 'Miscellaneous', 'immonex-kickstart-team' ),
 					'meta_key'              => "{$this->prefix}misc",
 					'xpath'                 => '//kontaktperson/zusatzfeld',
 					'selectable_for_output' => false,
-					'default_show'          => array(),
-				),
-				'network_urls'                => array(
+					'default_show'          => [],
+				],
+				'network_urls'                => [
 					'label'                 => __( 'Business/Social Networks', 'immonex-kickstart-team' ),
-					'compose_cb'            => array( '$this', 'get_network_urls' ),
+					'compose_cb'            => [ '$this', 'get_network_urls' ],
 					'selectable_for_output' => false,
-					'default_show'          => array(),
-				),
-				'network_icons'               => array(
+					'default_show'          => [],
+				],
+				'network_icons'               => [
 					'label'                 => __( 'Business/Social Network Icons', 'immonex-kickstart-team' ),
-					'compose_cb'            => array( '$this', 'get_network_icons' ),
+					'compose_cb'            => [ '$this', 'get_network_icons' ],
 					'selectable_for_output' => true,
-					'default_show'          => array( 'widget', 'default_contact_element_replacement', 'single_agent_page' ),
+					'default_show'          => [ 'widget', 'default_contact_element_replacement', 'single_agent_page' ],
 					'section_order'         => 50,
-				),
-				'contact_form'                => array(
+				],
+				'contact_form'                => [
 					'label'                 => __( 'Contact Form', 'immonex-kickstart-team' ),
-					'compose_cb'            => array( '$this', 'get_contact_form' ),
+					'compose_cb'            => [ '$this', 'get_contact_form' ],
 					'selectable_for_output' => true,
-					'default_show'          => array( 'widget', 'default_contact_element_replacement', 'single_agent_page' ),
+					'default_show'          => [ 'widget', 'default_contact_element_replacement', 'single_agent_page' ],
 					'section_order'         => 60,
-				),
-				'coords'                      => array(
+				],
+				'coords'                      => [
 					'label'                 => __( 'Geo Coordinates', 'immonex-kickstart-team' ),
-					'compose_cb'            => array( $this, 'get_coords' ),
+					'compose_cb'            => [ $this, 'get_coords' ],
 					'selectable_for_output' => false,
-					'default_show'          => array(),
+					'default_show'          => [],
 					'section_order'         => 200,
-				),
-			);
+				],
+			];
 
 			$order = 0;
 			foreach ( $elements as $key => $element ) {
@@ -1007,7 +1007,7 @@ class Agent extends Base_CPT_Post {
 	 *
 	 * @return mixed Element value or false if indeterminable.
 	 */
-	public function get_element_value( $key, $atts = array() ) {
+	public function get_element_value( $key, $atts = [] ) {
 		if ( ! $this->post && empty( $atts['is_preview'] ) ) {
 			return false;
 		}
@@ -1025,7 +1025,7 @@ class Agent extends Base_CPT_Post {
 		$value   = false;
 
 		if ( ! empty( $element['consists_of'] ) ) {
-			$temp = array();
+			$temp = [];
 
 			foreach ( $element['consists_of'] as $sub_key ) {
 				$temp[] = (string) $this->get_element_value( $sub_key, $atts );
@@ -1035,7 +1035,7 @@ class Agent extends Base_CPT_Post {
 			isset( $element['compose_cb'] )
 			&& is_callable( $element['compose_cb'] )
 		) {
-			$value = call_user_func( $element['compose_cb'], array( $this, 'get_element_value' ) );
+			$value = call_user_func( $element['compose_cb'], [ $this, 'get_element_value' ] );
 		} elseif ( ! empty( $element['post_data'] ) && $this->post ) {
 			$value = apply_filters( 'inx_the_content', $this->post->{$element['post_data']} );
 		} elseif ( ! empty( $element['meta_key'] ) && $this->post ) {
@@ -1101,7 +1101,7 @@ class Agent extends Base_CPT_Post {
 	 *
 	 * @return mixed Example value or false if indeterminable.
 	 */
-	protected function get_preview_value( $key, $atts = array() ) {
+	protected function get_preview_value( $key, $atts = [] ) {
 		if ( empty( $this->preview_data ) ) {
 			$demo_photo_url = plugin_dir_url( __DIR__ ) . 'assets/demo-images/' . self::DEMO_PHOTO_FILENAME;
 			$demo_photo_tag = wp_sprintf(
@@ -1110,13 +1110,13 @@ class Agent extends Base_CPT_Post {
 				__( 'Demo Photo by', 'immonex-kickstart-team' ) . ' ' . self::DEMO_PHOTO_CREDITS
 			);
 
-			$this->preview_data = array(
-				'photo'                       => array(
+			$this->preview_data = [
+				'photo'                       => [
 					'id'  => 0,
 					'url' => $demo_photo_url,
 					'tag' => $demo_photo_tag,
 					'raw' => $demo_photo_tag,
-				),
+				],
 				'gender'                      => 'f',
 				'title'                       => '',
 				'first_name'                  => _x( 'Elena', 'Sample data', 'immonex-kickstart-team' ),
@@ -1124,7 +1124,7 @@ class Agent extends Base_CPT_Post {
 				'full_name'                   => _x( 'Elena Example', 'Sample data', 'immonex-kickstart-team' ),
 				'full_name_incl_title'        => _x( 'Elena Example', 'Sample data', 'immonex-kickstart-team' ),
 				'position'                    => _x( 'Real Estate Agent', 'Sample data', 'immonex-kickstart-team' ),
-				'position_incl_company'       => array(
+				'position_incl_company'       => [
 					'raw'  => _x( 'Real Estate Agent', 'Sample data', 'immonex-kickstart-team' )
 						. ' ' . __( 'at', 'immonex-kickstart-team' )
 						. ' ' . _x( 'ONE Realty Group', 'Sample data', 'immonex-kickstart-team' ),
@@ -1134,7 +1134,7 @@ class Agent extends Base_CPT_Post {
 						__( 'at', 'immonex-kickstart-team' ),
 						_x( 'ONE Realty Group', 'Sample data', 'immonex-kickstart-team' )
 					),
-				),
+				],
 				'bio'                         => _x( 'I am a specialist in the marketing of high-quality properties with more than ten years of experience.', 'Sample data', 'immonex-kickstart-team' ),
 				'email'                       => _x( 'elena@immonex.one', 'Sample data', 'immonex-kickstart-team' ),
 				'email_auto_select'           => _x( 'elena@immonex.one', 'Sample data', 'immonex-kickstart-team' ),
@@ -1144,10 +1144,10 @@ class Agent extends Base_CPT_Post {
 				'phone_main_office'           => _x( '+999 123 4567890', 'Sample data', 'immonex-kickstart-team' ),
 				'phone_mobile'                => _x( '+999 3212 987654321', 'Sample data', 'immonex-kickstart-team' ),
 				'company'                     => _x( 'ONE Realty Group', 'Sample data', 'immonex-kickstart-team' ),
-				'company_link'                => array(
+				'company_link'                => [
 					'raw'  => _x( 'ONE Realty Group', 'Sample data', 'immonex-kickstart-team' ),
 					'link' => wp_sprintf( '<a href="#" target="_blank">%s</a>', _x( 'ONE Realty Group', 'Sample data', 'immonex-kickstart-team' ) ),
-				),
+				],
 				'street'                      => _x( 'Fake Street', 'Sample data', 'immonex-kickstart-team' ),
 				'house_number'                => '123',
 				'zip_code'                    => '99999',
@@ -1156,22 +1156,22 @@ class Agent extends Base_CPT_Post {
 				'address'                     => _x( 'Fake Street 123<br>99999 Demotown', 'Sample data', 'immonex-kickstart-team' ),
 				'address_single_line'         => _x( 'Fake Street 123, 99999 Demotown', 'Sample data', 'immonex-kickstart-team' ),
 				'url'                         => '#',
-				'network_urls'                => array(
-					array(
+				'network_urls'                => [
+					[
 						'name' => 'X',
 						'url'  => 'https://x.com/immonexhq',
-					),
-					array(
+					],
+					[
 						'name' => 'Facebook',
 						'url'  => 'https://facebook.com/immonex',
-					),
-				),
+					],
+				],
 				'network_icons'               => PHP_EOL
 					. '<ul class="inx-team-network-icons">' . PHP_EOL
 					. '<li><a href="https://x.com/immonexhq" title="X" target="_blank"><span uk-icon="x"></span></a></li>' . PHP_EOL
 					. '<li><a href="https://facebook.com/immonex" title="Facebook" target="_blank"><span uk-icon="facebook"></span></a></li>' . PHP_EOL
 					. '</ul>',
-			);
+			];
 		}
 
 		return parent::get_preview_value( $key, $atts );
@@ -1230,10 +1230,10 @@ class Agent extends Base_CPT_Post {
 			}
 		}
 
-		return array(
+		return [
 			'raw'  => ! empty( $position_plain ) ? $position_plain : $position,
 			'link' => ! empty( $position_link ) ? $position_link : $position,
-		);
+		];
 	} // get_position_incl_company
 
 	/**
@@ -1247,10 +1247,10 @@ class Agent extends Base_CPT_Post {
 	 * @return string|bool Mail address or false if indeterminable.
 	 */
 	private function get_email_auto_select( $value_getter ) {
-		$email_type_keys = array(
+		$email_type_keys = [
 			'email',
 			'email_main_office',
-		);
+		];
 
 		foreach ( $email_type_keys as $key ) {
 			$value = call_user_func( $value_getter, $key );
@@ -1273,12 +1273,12 @@ class Agent extends Base_CPT_Post {
 	 * @return string|bool Phone number or false if indeterminable.
 	 */
 	private function get_phone_auto_select( $value_getter ) {
-		$phone_type_keys = array(
+		$phone_type_keys = [
 			'phone',
 			'phone_main_office',
 			'phone_mobile',
 			'phone_other',
-		);
+		];
 
 		foreach ( $phone_type_keys as $key ) {
 			$value = call_user_func( $value_getter, $key );
@@ -1339,10 +1339,10 @@ class Agent extends Base_CPT_Post {
 			}
 		}
 
-		return array(
+		return [
 			'raw'  => $company,
 			'link' => $link ? $link : $company,
-		);
+		];
 	} // get_company_link
 
 	/**
@@ -1372,11 +1372,11 @@ class Agent extends Base_CPT_Post {
 
 		return apply_filters(
 			'inx_get_properties',
-			array(),
-			array(
+			[],
+			[
 				'inx-agent' => $this->post->ID,
 				'count'     => true,
-			)
+			]
 		);
 	} // get_property_count
 
@@ -1430,7 +1430,7 @@ class Agent extends Base_CPT_Post {
 	 *
 	 * @return string[]|int[] Agent IDs - primary first.
 	 */
-	public static function fetch_agent_ids( $property_post_id = false, $agent_ids = array() ) {
+	public static function fetch_agent_ids( $property_post_id = false, $agent_ids = [] ) {
 		global $immonex_kickstart_team;
 
 		if ( ! $property_post_id ) {
@@ -1469,7 +1469,7 @@ class Agent extends Base_CPT_Post {
 	 *
 	 * @return string[] Keys of optional sections to display.
 	 */
-	private function get_single_view_optional_sections( $post_id, $atts = array() ) {
+	private function get_single_view_optional_sections( $post_id, $atts = [] ) {
 		$sections = $this->config['agent_single_view_optional_sections'];
 
 		if ( ! $post_id && empty( $atts['is_preview'] ) ) {
@@ -1477,19 +1477,19 @@ class Agent extends Base_CPT_Post {
 		}
 
 		// Custom field name (meta key excl. prefix)/shortcode attribute => section key.
-		$option_mapping = array(
+		$option_mapping = [
 			'show_property_list' => 'properties',
 			'show_agency_link'   => 'agency_link',
-		);
+		];
 
 		foreach ( $option_mapping as $cf_name => $section ) {
 			$meta_value = '';
 
 			if ( isset( $atts[ $cf_name ] ) ) {
 				// Shortcode attributes may override eponymous custom field values.
-				if ( in_array( $atts[ $cf_name ], array( 'yes', '1' ), true ) ) {
+				if ( in_array( $atts[ $cf_name ], [ 'yes', '1' ], true ) ) {
 					$meta_value = 'yes';
-				} elseif ( in_array( $atts[ $cf_name ], array( 'no', '0' ), true ) ) {
+				} elseif ( in_array( $atts[ $cf_name ], [ 'no', '0' ], true ) ) {
 					$meta_value = 'no';
 				}
 			}
@@ -1502,7 +1502,7 @@ class Agent extends Base_CPT_Post {
 			if ( 'yes' === $meta_value && ! in_array( $section, $sections, true ) ) {
 				$sections[] = $section;
 			} elseif ( 'no' === $meta_value && in_array( $section, $sections, true ) ) {
-				$sections = array_diff( $sections, array( $section ) );
+				$sections = array_diff( $sections, [ $section ] );
 			}
 		}
 

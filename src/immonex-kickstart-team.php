@@ -4,10 +4,10 @@
  * Requires Plugins:  immonex-kickstart
  * Plugin URI:        https://wordpress.org/plugins/immonex-kickstart-team/
  * Description:       immonex Kickstart add-on for handling, linking and embedding OpenImmo-XML-based real estate agent/agency information and contact forms
- * Version:           1.10.0
+ * Version:           1.11.0
  * Text Domain:       immonex-kickstart-team
  * Domain Path:       /languages
- * Requires at least: 5.5
+ * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            inveris OHG / immonex
  * Author URI:        https://immonex.dev/

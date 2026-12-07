@@ -21,7 +21,7 @@ $inx_skin_logo = isset( $template_data['elements']['logo'] ) ?
 	false;
 
 $inx_skin_legal_notice = in_array( 'legal_notice', $template_data['single_view_optional_sections'], true ) ?
-	apply_filters( 'inx_team_get_agency_legal_notice', '', 0, array( 'is_preview' => $template_data['is_preview'] ) ) :
+	apply_filters( 'inx_team_get_agency_legal_notice', '', 0, [ 'is_preview' => $template_data['is_preview'] ] ) :
 	false;
 ?>
 <article class="inx-team-single-agency inx-team-single-agency--type--single inx-container">
@@ -63,8 +63,8 @@ $inx_skin_legal_notice = in_array( 'legal_notice', $template_data['single_view_o
 			<?php endif; ?>
 
 			<?php
-			$inx_skin_displayed_elements = array( 'logo', 'company', 'about' );
-			$inx_skin_displayed_values   = array();
+			$inx_skin_displayed_elements = [ 'logo', 'company', 'about' ];
+			$inx_skin_displayed_values   = [];
 
 			foreach ( $template_data['elements'] as $inx_skin_element_key => $inx_skin_element ) :
 				if (
@@ -99,11 +99,11 @@ $inx_skin_legal_notice = in_array( 'legal_notice', $template_data['single_view_o
 							// phpcs:ignore
 							$inx_skin_action,
 							'',
-							array(
+							[
 								'origin_post_id'     => $template_data['agency_id'],
 								'contact_form_scope' => $template_data['contact_form_scope'],
 								'is_preview'         => $template_data['is_preview'],
-							)
+							]
 						);
 						continue;
 					}
@@ -144,11 +144,11 @@ $inx_skin_legal_notice = in_array( 'legal_notice', $template_data['single_view_o
 
 		do_action(
 			'inx_team_render_agent_list',
-			array(
+			[
 				'inx-agency'            => $template_data['agency_id'],
 				'inx-ignore-pagination' => true,
 				'is_preview'            => ! empty( $template_data['is_preview'] ),
-			)
+			]
 		);
 		?>
 	</div>
@@ -165,12 +165,12 @@ $inx_skin_legal_notice = in_array( 'legal_notice', $template_data['single_view_o
 
 		do_action(
 			'inx_render_property_list',
-			array(
+			[
 				'inx-agency'     => $template_data['agency_id'],
 				'inx-limit'      => ! empty( $template_data['limit'] ) ? (int) $template_data['limit'] : null,
 				'inx-limit-page' => ! empty( $template_data['limit-page'] ) ? (int) $template_data['limit-page'] : null,
 				'is_preview'     => ! empty( $template_data['is_preview'] ),
-			)
+			]
 		);
 
 		do_action( 'inx_render_pagination' );

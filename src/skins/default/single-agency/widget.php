@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<?php
 	if ( ! empty( $template_data['elements'] ) ) :
-		$inx_skin_displayed_values      = array();
+		$inx_skin_displayed_values      = [];
 		$inx_skin_current_section_order = false;
 
 		foreach ( $template_data['elements'] as $inx_skin_element_key => $inx_skin_element ) :
@@ -86,11 +86,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 					// phpcs:ignore
 					$inx_skin_action,
 					'',
-					array(
+					[
 						'origin_post_id'     => $template_data['agency_id'],
 						'contact_form_scope' => $template_data['contact_form_scope'],
 						'is_preview'         => $template_data['is_preview'],
-					)
+					]
 				);
 				continue;
 			}

@@ -44,42 +44,42 @@ class Agency_Hooks extends Base_CPT_Hooks {
 		 */
 
 		// Hook save_post instead of save_post_inx_agency due to CMB2 priority issue.
-		add_action( 'save_post', array( $this, 'maybe_update_post_title' ), 90, 3 );
-		add_action( 'save_post', array( $this, 'update_property_agency_ids' ), 90, 3 );
-		add_action( 'deleted_post', array( $this, 'remove_outdated_agency_ids' ) );
-		add_action( 'template_redirect', array( $this, 'prevent_page_param_redirect' ), 0 );
+		add_action( 'save_post', [ $this, 'maybe_update_post_title' ], 90, 3 );
+		add_action( 'save_post', [ $this, 'update_property_agency_ids' ], 90, 3 );
+		add_action( 'deleted_post', [ $this, 'remove_outdated_agency_ids' ] );
+		add_action( 'template_redirect', [ $this, 'prevent_page_param_redirect' ], 0 );
 
-		add_filter( 'template_include', array( $this, 'maybe_disable_single_view' ) );
+		add_filter( 'template_include', [ $this, 'maybe_disable_single_view' ] );
 
 		/**
 		 * Kickstart filters
 		 */
 
-		add_filter( 'inx_special_query_vars', array( $this, 'add_agency_query_var' ), 10, 2 );
-		add_filter( 'inx_search_tax_and_meta_queries', array( $this, 'maybe_add_agency_query' ), 10, 3 );
-		add_filter( 'inx_agency_has_single_view', array( $this, 'has_single_view' ) );
+		add_filter( 'inx_special_query_vars', [ $this, 'add_agency_query_var' ], 10, 2 );
+		add_filter( 'inx_search_tax_and_meta_queries', [ $this, 'maybe_add_agency_query' ], 10, 3 );
+		add_filter( 'inx_agency_has_single_view', [ $this, 'has_single_view' ] );
 
 		/**
 		 * Plugin-specific filters
 		 */
 
-		add_filter( 'inx_team_get_agency_template_data', array( $this, 'get_agency_data' ), 10, 2 );
+		add_filter( 'inx_team_get_agency_template_data', [ $this, 'get_agency_data' ], 10, 2 );
 
 		// Internal hooks.
-		add_filter( 'inx_team_get_agency_checksum', array( $this, 'get_agency_checksum' ), 10, 2 );
-		add_filter( 'inx_team_get_agency_elements', array( $this, 'get_agency_elements' ) );
-		add_filter( 'inx_team_get_agency_legal_notice', array( $this, 'get_agency_legal_notice' ), 10, 3 );
-		add_filter( 'inx_team_get_agency_count', array( $this, 'get_agency_count' ), 10, 2 );
+		add_filter( 'inx_team_get_agency_checksum', [ $this, 'get_agency_checksum' ], 10, 2 );
+		add_filter( 'inx_team_get_agency_elements', [ $this, 'get_agency_elements' ] );
+		add_filter( 'inx_team_get_agency_legal_notice', [ $this, 'get_agency_legal_notice' ], 10, 3 );
+		add_filter( 'inx_team_get_agency_count', [ $this, 'get_agency_count' ], 10, 2 );
 
 		// Filters for "manually" creating and updating agencies.
-		add_filter( 'inx_team_create_agency', array( $this, 'create_agency' ), 10, 2 );
-		add_filter( 'inx_team_update_agency', array( $this, 'update_agency' ), 10, 3 );
+		add_filter( 'inx_team_create_agency', [ $this, 'create_agency' ], 10, 2 );
+		add_filter( 'inx_team_update_agency', [ $this, 'update_agency' ], 10, 3 );
 
 		/**
 		 * Shortcodes
 		 */
 
-		add_shortcode( 'inx-team-agency', array( $this, 'shortcode_agency' ) );
+		add_shortcode( 'inx-team-agency', [ $this, 'shortcode_agency' ] );
 	} // __construct
 
 	/**
@@ -98,9 +98,9 @@ class Agency_Hooks extends Base_CPT_Hooks {
 			return false;
 		}
 
-		$initial_agency_post_data = array(
+		$initial_agency_post_data = [
 			'post_title' => ! empty( $data['post_title'] ) ? $data['post_title'] : $data['company'],
-		);
+		];
 
 		$post_author = false;
 		if ( ! empty( $data['post_author'] ) ) {
@@ -114,10 +114,10 @@ class Agency_Hooks extends Base_CPT_Hooks {
 		}
 
 		$agency_prefix       = '_' . $this->config['plugin_prefix'] . 'agency_';
-		$initial_agency_meta = array(
+		$initial_agency_meta = [
 			'_immonex_import_folder'      => ! empty( $data['import_folder'] ) ? $data['import_folder'] : 'global',
 			"{$agency_prefix}auto_update" => isset( $data['auto_update'] ) ? (bool) $data['auto_update'] : true,
-		);
+		];
 
 		$agency    = $this->get_post_instance();
 		$agency_id = $agency->create(
@@ -211,7 +211,7 @@ class Agency_Hooks extends Base_CPT_Hooks {
 		);
 		$queries['meta_query']   = is_array( $queries['meta_query'] ) ?
 			$queries['meta_query'] :
-			array( 'relation' => 'AND' );
+			[ 'relation' => 'AND' ];
 		$queries['meta_query'][] = $agency_query;
 
 		return $queries;
@@ -264,34 +264,35 @@ class Agency_Hooks extends Base_CPT_Hooks {
 		$email = '',
 		$best_match_only = false
 	) {
-		$meta_query = array(
+		$meta_query = [
 			'relation' => 'AND',
-			array(
+			[
 				'key'   => '_immonex_import_folder',
 				'value' => $import_folder,
-			),
-		);
+			],
+		];
 
 		if ( $anid ) {
-			$meta_query[] = array(
+			$meta_query[] = [
 				'key'   => '_openimmo_anid',
 				'value' => sanitize_text_field( $anid ),
-			);
+			];
 		}
 
 		if ( $email ) {
-			$meta_query[] = array(
+			$meta_query[] = [
 				'key'   => '_inx_team_agency_email',
 				'value' => sanitize_email( $email ),
-			);
+			];
 		}
 
-		$args = array(
+		$args = [
 			'post_type'        => $this->post_type_name,
 			'numberposts'      => -1,
 			'meta_query'       => $meta_query,
 			'suppress_filters' => false,
-		);
+			'lang'             => substr( get_locale(), 0, 2 ),
+		];
 
 		if ( (int) $author_id ) {
 			$args['post_author'] = (int) $author_id;
@@ -300,14 +301,14 @@ class Agency_Hooks extends Base_CPT_Hooks {
 		$posts = get_posts( $args );
 
 		if ( 0 === count( $posts ) ) {
-			return $best_match_only ? false : array();
+			return $best_match_only ? false : [];
 		}
 
 		if ( ! $company ) {
 			return $best_match_only ? $posts[0] : $posts;
 		}
 
-		$agencies = array();
+		$agencies = [];
 
 		foreach ( $posts as $post ) {
 			if ( $post->post_title === $company ) {
@@ -343,10 +344,10 @@ class Agency_Hooks extends Base_CPT_Hooks {
 			$company = $agency->get_element_value( 'legal_company' );
 
 			if ( $company ) {
-				remove_filter( 'save_post', array( $this, __FUNCTION__ ), 90, 3 );
+				remove_filter( 'save_post', [ $this, __FUNCTION__ ], 90, 3 );
 				$post->post_title = $company;
 				wp_update_post( $post );
-				add_filter( 'save_post', array( $this, __FUNCTION__ ), 90, 3 );
+				add_filter( 'save_post', [ $this, __FUNCTION__ ], 90, 3 );
 			}
 		}
 	} // maybe_update_post_title
@@ -381,7 +382,7 @@ class Agency_Hooks extends Base_CPT_Hooks {
 			);
 		}
 
-		$agency_ids = array();
+		$agency_ids = [];
 		if ( count( $agent_ids ) > 0 ) {
 			foreach ( $agent_ids as $agent_id ) {
 				$agency_id = get_post_meta( $agent_id, '_inx_team_agency_id', true );
@@ -411,18 +412,18 @@ class Agency_Hooks extends Base_CPT_Hooks {
 			return;
 		}
 
-		$args       = array(
+		$args       = [
 			'post_type'                     => Kickstart::PROPERTY_POST_TYPE_NAME,
 			'fields'                        => 'ids',
 			'suppress_pre_get_posts_filter' => true,
 			'numberposts'                   => -1,
-			'meta_query'                    => array(
-				array(
+			'meta_query'                    => [
+				[
 					'key'   => '_inx_team_agency_id',
 					'value' => $agency_post_id,
-				),
-			),
-		);
+				],
+			],
+		];
 		$properties = get_posts( $args );
 
 		$args['post_type'] = 'inx_agent';
@@ -448,20 +449,20 @@ class Agency_Hooks extends Base_CPT_Hooks {
 	 *
 	 * @return mixed[] Property and related meta data.
 	 */
-	public function get_agency_data( $template_data = array(), $atts = array() ) {
+	public function get_agency_data( $template_data = [], $atts = [] ) {
 		$agency = false;
 
 		if ( ! empty( $atts['post_id'] ) ) {
 			$agency = $this->get_post_instance( $atts['post_id'] );
 
 			if ( ! $agency || empty( $agency->post ) ) {
-				return array();
+				return [];
 			}
 		} else {
 			$agency = $this->get_current_property_agency();
 		}
 
-		return $agency ? $agency->get_template_data() : array();
+		return $agency ? $agency->get_template_data() : [];
 	} // get_agency_data
 
 	/**
@@ -493,7 +494,7 @@ class Agency_Hooks extends Base_CPT_Hooks {
 	 * @return mixed[]|string Legal notice as plain text (raw) and html version
 	 *                        or empty string if unavailable.
 	 */
-	public function get_agency_legal_notice( $legal_notice, $agency_id = false, $atts = array() ) {
+	public function get_agency_legal_notice( $legal_notice, $agency_id = false, $atts = [] ) {
 		$agency = $this->get_post_instance( $agency_id );
 
 		return $agency ? $agency->get_element_value( 'legal_notice_auto_select', $atts ) : '';
@@ -508,7 +509,7 @@ class Agency_Hooks extends Base_CPT_Hooks {
 	 *
 	 * @return mixed[] Agency elements.
 	 */
-	public function get_agency_elements( $elements = array() ) {
+	public function get_agency_elements( $elements = [] ) {
 		$agency = new Agency( 0, $this->config, $this->utils );
 
 		$elements = $agency->get_elements();
@@ -617,13 +618,13 @@ class Agency_Hooks extends Base_CPT_Hooks {
 	 *
 	 * @return string Rendered shortcode contents.
 	 */
-	public function shortcode_agency( $atts = array() ) {
+	public function shortcode_agency( $atts = [] ) {
 		if ( is_admin() && empty( $atts['is_preview'] ) ) {
 			return '';
 		}
 
 		if ( empty( $atts ) ) {
-			$atts = array();
+			$atts = [];
 		}
 
 		$default_template = 'index';

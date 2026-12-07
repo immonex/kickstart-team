@@ -26,6 +26,7 @@ $inx_skin_logo = isset( $template_data['elements']['logo'] ) ?
 			<a href="<?php echo $template_data['url']; ?>" tabindex="-1" aria-hidden="true">
 				<?php
 			endif;
+
 			echo ! empty( $inx_skin_logo['value'] ) ?
 				$inx_skin_logo['value']['tag'] :
 				'<span uk-icon="icon: home; ratio: 6"></span>';
@@ -50,7 +51,7 @@ $inx_skin_logo = isset( $template_data['elements']['logo'] ) ?
 
 			<?php
 			if ( ! empty( $template_data['elements'] ) ) :
-				$inx_skin_displayed_values      = array();
+				$inx_skin_displayed_values      = [];
 				$inx_skin_current_section_order = false;
 				?>
 			<div class="inx-team-agency-list-item__var-elements uk-margin-top">

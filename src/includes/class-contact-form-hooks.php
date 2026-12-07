@@ -52,16 +52,16 @@ class Contact_Form_Hooks {
 		 * Plugin-specific actions and filters
 		 */
 
-		add_action( "{$plugin_prefix}render_contact_form", array( $this, 'render_form' ), 10, 3 );
+		add_action( "{$plugin_prefix}render_contact_form", [ $this, 'render_form' ], 10, 3 );
 
-		add_action( "wp_ajax_{$plugin_prefix}submit_contact_form", array( $this, 'process_submission' ) );
-		add_action( "wp_ajax_nopriv_{$plugin_prefix}submit_contact_form", array( $this, 'process_submission' ) );
+		add_action( "wp_ajax_{$plugin_prefix}submit_contact_form", [ $this, 'process_submission' ] );
+		add_action( "wp_ajax_nopriv_{$plugin_prefix}submit_contact_form", [ $this, 'process_submission' ] );
 
 		/**
 		 * Shortcodes
 		 */
 
-		add_shortcode( 'inx-team-contact-form-confirmation-message', array( $this, 'shortcode_confirmation_message' ) );
+		add_shortcode( 'inx-team-contact-form-confirmation-message', [ $this, 'shortcode_confirmation_message' ] );
 	} // __construct
 
 	/**
@@ -75,7 +75,7 @@ class Contact_Form_Hooks {
 	 *
 	 * @return string Rendered template contents.
 	 */
-	public function render_form( $template = '', $atts = array(), $output = true ) {
+	public function render_form( $template = '', $atts = [], $output = true ) {
 		if ( ! $template ) {
 			$template = 'contact-form';
 		}
@@ -136,7 +136,7 @@ class Contact_Form_Hooks {
 	 *
 	 * @return string Rendered shortcode contents.
 	 */
-	public function shortcode_confirmation_message( $atts = array() ) {
+	public function shortcode_confirmation_message( $atts = [] ) {
 		return wp_sprintf(
 			'<div class="inx-team-contact-form-confirmation-message">%s</div>',
 			$this->config['form_confirmation_message']

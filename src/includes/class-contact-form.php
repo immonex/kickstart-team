@@ -64,12 +64,12 @@ class Contact_Form {
 	 *
 	 * @return string Rendered contents (HTML).
 	 */
-	public function render( $template = '', $atts = array() ) {
+	public function render( $template = '', $atts = [] ) {
 		if ( ! $template ) {
 			$template = 'contact-form';
 		}
 
-		$core_options = apply_filters( 'inx_options', array(), 'core' );
+		$core_options = apply_filters( 'inx_options', [], 'core' );
 
 		$scope            = $this->get_scope( $atts );
 		$origin_post_id   = ! empty( $atts['origin_post_id'] ) ? $atts['origin_post_id'] : false;
@@ -92,12 +92,13 @@ class Contact_Form {
 			);
 		}
 
-		$recipients_enc = $this->get_obfuscated_recipients( $atts );
+		$recipients_enc         = $this->get_obfuscated_recipients( $atts );
+		$mandatory_consent_text = $this->get_consent_text( 'mandatory' );
 
 		$template_data = array_merge(
 			$this->config,
 			$atts,
-			array(
+			[
 				'instance'                  => $this,
 				'scope'                     => $scope,
 				'is_demo'                   => $is_demo,
@@ -108,7 +109,8 @@ class Contact_Form {
 				'fields'                    => $fields,
 				'consent_text'              => $this->get_consent_text(),
 				'privacy_consent_text'      => $this->get_consent_text( 'privacy' ),
-				'cancellation_consent_text' => $this->get_consent_text( 'cancellation' ),
+				'mandatory_consent_text'    => $mandatory_consent_text,
+				'cancellation_consent_text' => $mandatory_consent_text, // DEPRECATED – only included for compatibility reasons.
 				'recipients_enc'            => $recipients_enc['recipients'],
 				'cc_enc'                    => $recipients_enc['cc'],
 				'honeypot_field_name'       => self::HONEYPOT_FIELD_NAME,
@@ -117,7 +119,7 @@ class Contact_Form {
 				'obfuscated_timestamp'      => $this->obfuscated_timestamp,
 				'turnstile_sitekey'         => ! empty( $core_options['turnstile_sitekey'] ) ? $core_options['turnstile_sitekey'] : '',
 				'is_preview'                => ! empty( $atts['is_preview'] ),
-			)
+			]
 		);
 
 		$template_content = $this->utils['template']->render_php_template(
@@ -139,7 +141,7 @@ class Contact_Form {
 	 * @return mixed[] Send Result (status, user message).
 	 */
 	public function send( $form_data ) {
-		$core_options = apply_filters( 'inx_options', array(), 'core' );
+		$core_options = apply_filters( 'inx_options', [], 'core' );
 
 		if ( ! empty( $form_data['autofilled'] ) ) {
 			foreach ( $form_data['autofilled'] as $field_name ) {
@@ -162,14 +164,23 @@ class Contact_Form {
 				sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : '';
 			// phpcs:enable
 
-			$ts_verify = $token ? Turnstile::verify( $token ) : false;
+			if ( $token ) {
+				$ts_verify = Turnstile::verify( $token );
 
-			if ( ! $ts_verify ) {
-				return array(
+				if ( ! $ts_verify ) {
+					return [
+						'valid'        => false,
+						'message'      => __( 'Your submission could not be verified.', 'immonex-kickstart-team' ),
+						'field_errors' => [],
+					];
+				}
+			} else {
+				return [
 					'valid'        => false,
-					'message'      => __( 'Your submission could not be verified.', 'immonex-kickstart-team' ),
-					'field_errors' => array(),
-				);
+					'spam_check'   => true,
+					'message'      => __( 'Please confirm the anti-spam check above and then click the submit button again.', 'immonex-kickstart-team' ),
+					'field_errors' => [],
+				];
 			}
 		}
 
@@ -200,11 +211,11 @@ class Contact_Form {
 
 		if ( $this->is_demo_context( $origin_post_id, $property_post_id ) ) {
 			// Don't submit data when in demo context.
-			return array(
+			return [
 				'valid'        => true,
 				'message'      => __( "If this wasn't a demo form, the inquiry would have been sent now!", 'immonex-kickstart-team' ),
-				'field_errors' => array(),
-			);
+				'field_errors' => [],
+			];
 		}
 
 		if (
@@ -215,32 +226,32 @@ class Contact_Form {
 			)
 		) {
 			// Don't submit data if honeypot fields are filled.
-			return array(
+			return [
 				'valid'        => false,
 				'message'      => __( 'A problem occured while processing your inquiry data. Please try again later!', 'immonex-kickstart-team' ),
-				'field_errors' => array(),
-			);
+				'field_errors' => [],
+			];
 		}
 
 		if ( $this->config['spam_prot_enable_time_threshold'] && ! $this->timestamp_check( $form_data ) ) {
 			// Don't submit data if the timestamp check threshold has not been exceeded yet.
-			return array(
+			return [
 				'valid'        => false,
 				'message'      => __( 'Uh-oh! A problem occured while processing your inquiry data. Please try again later!', 'immonex-kickstart-team' ),
-				'field_errors' => array(),
-			);
+				'field_errors' => [],
+			];
 		}
 
 		$scope         = $this->get_scope( $form_data );
 		$site_title    = get_bloginfo( 'name' );
 		$fields        = $this->get_fields( false, $scope );
-		$template_data = array(
+		$template_data = [
 			'site_title'              => $this->utils['string']->get_excerpt( $site_title, 32, '…' ),
-			'form_data'               => array(),
+			'form_data'               => [],
 			'inline_oi_feedback'      => '',
 			'admin_mails_as_html'     => $this->config['admin_mails_as_html'],
 			'rcpt_conf_mails_as_html' => $this->config['rcpt_conf_mails_as_html'],
-		);
+		];
 
 		if (
 			empty( $form_data['name'] )
@@ -259,9 +270,9 @@ class Contact_Form {
 			}
 
 			if ( ! isset( $template_data['form_data']['name'] ) ) {
-				$template_data['form_data']['name'] = array(
+				$template_data['form_data']['name'] = [
 					'value' => $form_data['name'],
-				);
+				];
 			}
 		}
 
@@ -287,7 +298,7 @@ class Contact_Form {
 				&& ! empty( $property_data['agent_ids'] )
 				&& $form_post_id !== (int) $property_data['agent_ids'][0]
 			) {
-				$property_data['mail_recipients'] = array();
+				$property_data['mail_recipients'] = [];
 			}
 		}
 
@@ -338,7 +349,7 @@ class Contact_Form {
 		// This type of variable replacement is DEPRECATED, see Twig variant below.
 		$subject = $this->replace_vars( $subject, 'admin', $template_data );
 
-		$headers = array( "From: {$sender}" );
+		$headers = [ "From: {$sender}" ];
 
 		if ( ! empty( $form_data['email'] ) ) {
 			$recipient_name = ! empty( $form_data['name'] ) ? $form_data['name'] : '';
@@ -369,7 +380,7 @@ class Contact_Form {
 			'admin'
 		);
 
-		$attachments = array();
+		$attachments = [];
 
 		if ( $this->config['oi_feedback_type'] && ! empty( $property_data ) ) {
 			$qoi_feedback = new Quick_Openimmo_Feedback( $this->config, $this->utils );
@@ -402,7 +413,7 @@ class Contact_Form {
 			// Render Twig-based template (plugin options).
 			$twig_template = $this->config['admin_contact_form_mail_template'];
 
-			$body = array(
+			$body = [
 				'txt'  => $this->utils['template']->render_twig_template_string(
 					$twig_template,
 					$template_data['prerendered']
@@ -411,7 +422,7 @@ class Contact_Form {
 					$twig_template,
 					$template_data['prerendered_html']
 				),
-			);
+			];
 		} else {
 			/**
 			 * Fallback: PHP-based template (skin)
@@ -421,7 +432,7 @@ class Contact_Form {
 			$template_data_html                = $template_data;
 			$template_data_html['prerendered'] = $template_data['prerendered_html'];
 
-			$body = array(
+			$body = [
 				'txt'  => $this->utils['template']->render_php_template(
 					'mail/contact-form-to-admin',
 					$template_data,
@@ -432,7 +443,7 @@ class Contact_Form {
 					$template_data_html,
 					$this->utils
 				),
-			);
+			];
 		}
 
 		if (
@@ -443,18 +454,22 @@ class Contact_Form {
 			$body['html'] .= $template_data['prerendered_html']['inline_oi_feedback'];
 		}
 
-		// Strip tags and slashes and apply wpautop to textarea form inputs.
+		// Strip tags and slashes and add HTML line breaks to textarea form inputs.
 		$body['html'] = preg_replace_callback(
 			'/(?<=\<span).*?(?=\<\/span\>)/s',
 			function ( $matches ) {
 				$span_attrs    = substr( $matches[0], 0, strpos( $matches[0], '>' ) + 1 );
 				$inner_content = substr( $matches[0], strlen( $span_attrs ) );
-				return $span_attrs . nl2br( wp_strip_all_tags( $inner_content ) );
+
+				return $span_attrs . str_replace( PHP_EOL, '[BR]', wp_strip_all_tags( $inner_content ) );
 			},
-			wpautop( stripslashes( $body['html'] ) )
+			stripslashes( $body['html'] )
 		);
 
-		$html_frame_template_data = array();
+		$body['html'] = wpautop( $body['html'] );
+		$body['html'] = str_replace( '[BR]', '<br>' . PHP_EOL, $body['html'] );
+
+		$html_frame_template_data = [];
 
 		if ( $this->config['admin_mails_as_html'] ) {
 			$html_frame_template_data['preset'] = 'admin_info';
@@ -552,108 +567,108 @@ class Contact_Form {
 			$scope = $this->get_scope();
 		}
 
-		$variable_fields = array(
-			'salutation'  => array(
+		$variable_fields = [
+			'salutation'  => [
 				'type'        => 'radio',
 				'required'    => false,
 				'caption'     => __( 'Salutation', 'immonex-kickstart-team' ),
-				'options'     => array(
+				'options'     => [
 					''                                    => __( 'not specified', 'immonex-kickstart-team' ),
 					__( 'Ms.', 'immonex-kickstart-team' ) => __( 'Ms.', 'immonex-kickstart-team' ),
 					__( 'Mr.', 'immonex-kickstart-team' ) => __( 'Mr.', 'immonex-kickstart-team' ),
-				),
+				],
 				'layout_type' => 'full',
-				'scope'       => array( 'extended' ),
+				'scope'       => [ 'extended' ],
 				'order'       => 10,
-			),
-			'first_name'  => array(
+			],
+			'first_name'  => [
 				'type'        => 'text',
 				'required'    => true,
 				'caption'     => __( 'First Name', 'immonex-kickstart-team' ),
 				'placeholder' => __( 'First Name', 'immonex-kickstart-team' ),
-				'scope'       => array( 'extended' ),
+				'scope'       => [ 'extended' ],
 				'order'       => 20,
-			),
-			'last_name'   => array(
+			],
+			'last_name'   => [
 				'type'        => 'text',
 				'required'    => true,
 				'caption'     => __( 'Last Name', 'immonex-kickstart-team' ),
 				'placeholder' => __( 'Last Name', 'immonex-kickstart-team' ),
-				'scope'       => array( 'extended' ),
+				'scope'       => [ 'extended' ],
 				'order'       => 30,
-			),
-			'street'      => array(
+			],
+			'street'      => [
 				'type'        => 'text',
 				'required'    => true,
 				'caption'     => __( 'Street', 'immonex-kickstart-team' ),
 				'placeholder' => __( 'Street', 'immonex-kickstart-team' ),
-				'scope'       => array( 'extended' ),
+				'scope'       => [ 'extended' ],
 				'layout_type' => 'full',
 				'order'       => 40,
-			),
-			'postal_code' => array(
+			],
+			'postal_code' => [
 				'type'        => 'text',
 				'required'    => true,
 				'caption'     => __( 'Postal Code', 'immonex-kickstart-team' ),
 				'placeholder' => __( 'Postal Code', 'immonex-kickstart-team' ),
 				'layout_type' => 'half',
-				'scope'       => array( 'extended' ),
+				'scope'       => [ 'extended' ],
 				'order'       => 50,
-			),
-			'city'        => array(
+			],
+			'city'        => [
 				'type'        => 'text',
 				'required'    => true,
 				'caption'     => __( 'City', 'immonex-kickstart-team' ),
 				'placeholder' => __( 'City', 'immonex-kickstart-team' ),
 				'layout_type' => 'half',
-				'scope'       => array( 'extended' ),
+				'scope'       => [ 'extended' ],
 				'order'       => 60,
-			),
-			'name'        => array(
+			],
+			'name'        => [
 				'type'         => 'text',
 				'required'     => true,
 				'caption'      => __( 'Name', 'immonex-kickstart-team' ),
 				'caption_mail' => __( 'Prospect', 'immonex-kickstart-team' ),
 				'placeholder'  => __( 'Name', 'immonex-kickstart-team' ),
-				'scope'        => array( 'basic' ),
+				'scope'        => [ 'basic' ],
 				'order'        => 70,
-			),
-			'phone'       => array(
+			],
+			'phone'       => [
 				'type'        => 'text',
 				'required'    => false,
 				'required_or' => 'email',
 				'caption'     => __( 'Phone', 'immonex-kickstart-team' ),
 				'placeholder' => __( 'Phone', 'immonex-kickstart-team' ),
-				'scope'       => array( 'basic', 'extended' ),
+				'scope'       => [ 'basic', 'extended' ],
 				'order'       => 80,
-			),
-			'email'       => array(
+			],
+			'email'       => [
 				'type'        => 'email',
 				'required'    => false,
 				'required_or' => 'phone',
 				'caption'     => __( 'Email Address', 'immonex-kickstart-team' ),
 				'placeholder' => __( 'Email Address', 'immonex-kickstart-team' ),
-				'scope'       => array( 'basic', 'extended' ),
+				'scope'       => [ 'basic', 'extended' ],
 				'order'       => 90,
-			),
-			'message'     => array(
+			],
+			'message'     => [
 				'type'        => 'textarea',
 				'required'    => true,
 				'caption'     => __( 'Message', 'immonex-kickstart-team' ),
 				'placeholder' => __( 'Message', 'immonex-kickstart-team' ),
 				'layout_type' => 'full',
-				'scope'       => array( 'basic', 'extended' ),
+				'scope'       => [ 'basic', 'extended' ],
 				'order'       => 100,
-			),
-		);
+			],
+		];
 
-		$mandatory_fields = array(
-			'consent' => array(
+		$mandatory_fields = [
+			'consent' => [
 				'type'     => 'checkbox',
-				'required' => (int) $this->config['cancellation_page_id'] ? true : false,
+				'required' => trim( $this->config['consent_text_mandatory'] ) ? true : false,
 				'order'    => 200,
-			),
-		);
+			],
+		];
 
 		$fields = apply_filters(
 			'inx_team_contact_form_fields',
@@ -667,10 +682,10 @@ class Contact_Form {
 		}
 
 		$default_scope   = $this->get_scope();
-		$filtered_fields = array();
+		$filtered_fields = [];
 		foreach ( $fields as $field_name => $field ) {
 			if ( empty( $field['scope'] ) ) {
-				$field['scope'] = array( $default_scope );
+				$field['scope'] = [ $default_scope ];
 			}
 			if ( in_array( $scope, $field['scope'], true ) ) {
 				$filtered_fields[ $field_name ] = $field;
@@ -708,11 +723,11 @@ class Contact_Form {
 	public function validate( $form_data ) {
 		$scope  = $this->get_scope( $form_data );
 		$fields = $this->get_fields( false, $scope );
-		$result = array(
+		$result = [
 			'valid'        => true,
 			'message'      => $this->config['form_confirmation_message'],
-			'field_errors' => array(),
-		);
+			'field_errors' => [],
+		];
 
 		if ( count( $fields ) > 0 ) {
 			foreach ( $fields as $field_name => $field ) {
@@ -757,18 +772,18 @@ class Contact_Form {
 	 * @return mixed[] User form data.
 	 */
 	public function get_user_form_data() {
-		$form_data = array();
+		$form_data = [];
 
 		// phpcs:ignore
 		$scope  = $this->get_scope( $_POST );
 		$fields = $this->get_fields( false, $scope );
 
-		foreach ( array( self::HONEYPOT_FIELD_NAME, self::HONEYPOT_FIELD_NAME2, self::TS_CHECK_FIELD_NAME ) as $hp_field_name ) {
+		foreach ( [ self::HONEYPOT_FIELD_NAME, self::HONEYPOT_FIELD_NAME2, self::TS_CHECK_FIELD_NAME ] as $hp_field_name ) {
 			// Add a honeypot/spam check field if missing.
 			if ( ! isset( $fields[ $hp_field_name ] ) ) {
-				$fields[ $hp_field_name ] = array(
+				$fields[ $hp_field_name ] = [
 					'is_honeypot' => true,
-				);
+				];
 			}
 		}
 
@@ -869,7 +884,7 @@ class Contact_Form {
 			$template_data['prerendered']
 		);
 
-		$headers = array( "From: {$sender}" );
+		$headers = [ "From: {$sender}" ];
 
 		if ( ! empty( $sender_info['email'] ) ) {
 			$replyto_recipient = wp_sprintf(
@@ -891,7 +906,7 @@ class Contact_Form {
 			// Render Twig-based template (plugin options).
 			$twig_template = $this->config['rcpt_conf_mail_template'];
 
-			$body = array(
+			$body = [
 				'txt'  => $this->utils['template']->render_twig_template_string(
 					$twig_template,
 					$template_data['prerendered']
@@ -900,7 +915,7 @@ class Contact_Form {
 					$twig_template,
 					$template_data['prerendered_html']
 				),
-			);
+			];
 		} else {
 			/**
 			 * Fallback: PHP-based template (skin)
@@ -910,7 +925,7 @@ class Contact_Form {
 			$template_data_html                = $template_data;
 			$template_data_html['prerendered'] = $template_data['prerendered_html'];
 
-			$body = array(
+			$body = [
 				'txt'  => $this->utils['template']->render_php_template(
 					'mail/receipt-confirmation',
 					$template_data,
@@ -921,13 +936,14 @@ class Contact_Form {
 					$template_data_html,
 					$this->utils
 				),
-			);
+			];
 		}
 
 		$body['txt']  = $this->utils['string']->html_to_plain_text( $body['txt'] );
 		$body['html'] = $this->config['rcpt_conf_mails_as_html'] ?
 			wpautop( stripslashes( $body['html'] ) ) : false;
-		$signature    = trim(
+
+		$signature = trim(
 			$this->utils['template']->render_twig_template_string(
 				$this->config['rcpt_conf_mail_signature'],
 				$template_data['prerendered_html']
@@ -944,23 +960,35 @@ class Contact_Form {
 			$signature   = wpautop( stripslashes( $signature ) );
 		}
 
+		$pdf_atts = [];
+		$att_ids  = ! empty( $this->config['rcpt_conf_attachment_ids'] ) ?
+			explode( ',', $this->config['rcpt_conf_attachment_ids'] ) : [];
+
+		if ( ! empty( $att_ids ) ) {
+			foreach ( $att_ids as $att_id ) {
+				if ( 'application/pdf' === get_post_mime_type( (int) $att_id ) ) {
+					$pdf_atts[] = get_attached_file( (int) $att_id );
+				}
+			}
+		}
+
 		$attachments = apply_filters(
 			'inx_team_contact_form_rcpt_conf_attachments',
-			array()
+			$pdf_atts
 		);
 
 		$html_frame_template_data = apply_filters(
 			'inx_team_contact_form_rcpt_conf_html_frame_params',
-			array(
+			[
 				'logo'          => $this->config['rcpt_conf_logo_id'] ?
 					wp_get_attachment_url( $this->config['rcpt_conf_logo_id'] ) : '',
 				'logo_link_url' => $this->config['rcpt_conf_logo_id'] ?
 					home_url() : '',
 				'footer_text'   => $signature,
-				'layout'        => array(
+				'layout'        => [
 					'logo_position' => $this->config['rcpt_conf_logo_position'],
-				),
-			)
+				],
+			]
 		);
 
 		if ( ! empty( $body ) ) {
@@ -978,55 +1006,53 @@ class Contact_Form {
 	} // send_receipt_confirmation
 
 	/**
-	 * Assemble the form consent text (cancellation/privacy policies).
+	 * Assemble the form consent text (privacy/mandatory policies).
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string|bool $type Consent text type (privacy, cancellation or false
+	 * @param string|bool $type Consent text type (privacy, mandatory or false
 	 *                          for a combined version due to compatibility).
 	 *
 	 * @return string Requested consent text.
 	 */
 	private function get_consent_text( $type = false ) {
-		$core_options      = apply_filters( 'inx_options', [], 'core' );
-		$privacy_text      = '';
-		$cancellation_text = '';
+		$core_options   = apply_filters( 'inx_options', [], 'core' );
+		$privacy_text   = '';
+		$mandatory_text = '';
+		$privacy_url    = get_privacy_policy_url();
+		$lang           = isset( $_GET['inx-force-lang'] ) ?
+			strtolower( substr( sanitize_key( wp_unslash( $_GET['inx-force-lang'] ), 0, 2 ) ) ) :
+			false;
 
-		if ( 'cancellation' !== $type ) {
-			$privacy_url = get_privacy_policy_url();
+		if ( 'privacy' === $type || ! $type ) {
+			$privacy_text = $this->config['consent_text_privacy'];
+		}
 
-			if ( $privacy_url ) {
-				$privacy_link = wp_sprintf(
+		if ( 'mandatory' === $type || ! $type ) {
+			$mandatory_text = $this->config['consent_text_mandatory'];
+		}
+
+		if ( $this->config['spam_prot_enable_turnstile'] ) {
+			Turnstile::add_consent_note( $privacy_text );
+		}
+
+		$combined_text = trim( $privacy_text . PHP_EOL . $mandatory_text );
+
+		if ( false !== strpos( $combined_text, '[privacy_policy]' ) ) {
+			$privacy_policy_link = $privacy_url ?
+				wp_sprintf(
 					'<a href="%s" target="_blank">%s</a>',
 					$privacy_url,
 					__( 'Privacy Policy', 'immonex-kickstart-team' )
-				);
-			} else {
-				$privacy_link = __( 'Privacy Policy', 'immonex-kickstart-team' );
-			}
+				) :
+				__( 'Privacy Policy', 'immonex-kickstart-team' );
 
-			$privacy_text = wp_sprintf(
-				'<p>%s</p>',
-				str_replace(
-					'[privacy_policy]',
-					$privacy_link,
-					$this->config['consent_text_privacy']
-				)
-			);
-
-			if ( 'privacy' === $type ) {
-				return $privacy_text;
-			}
+			$privacy_text   = str_replace( '[privacy_policy]', $privacy_policy_link, $privacy_text );
+			$mandatory_text = str_replace( '[privacy_policy]', $privacy_policy_link, $mandatory_text );
+			$combined_text  = str_replace( '[privacy_policy]', $privacy_policy_link, $combined_text );
 		}
 
-		if (
-			'privacy' !== $type
-			&& (int) $this->config['cancellation_page_id']
-		) {
-			$lang = isset( $_GET['inx-force-lang'] ) ?
-				strtolower( substr( sanitize_key( wp_unslash( $_GET['inx-force-lang'] ), 0, 2 ) ) ) :
-				false;
-
+		if ( false !== strpos( $combined_text, '[cancellation_policy]' ) ) {
 			$cancellation_page_id = apply_filters(
 				'inx_element_translation_id',
 				(int) $this->config['cancellation_page_id'],
@@ -1034,36 +1060,26 @@ class Contact_Form {
 				$lang
 			);
 
-			$cancellation_link = wp_sprintf(
-				'<a href="%s" target="_blank">%s</a>',
-				get_permalink( $cancellation_page_id ),
-				__( 'Cancellation Policy', 'immonex-kickstart-team' )
-			);
+			$cancellation_policy_link = $cancellation_page_id ?
+				wp_sprintf(
+					'<a href="%s" target="_blank">%s</a>',
+					get_permalink( $cancellation_page_id ),
+					__( 'Cancellation Policy', 'immonex-kickstart-team' )
+				) :
+				__( 'Cancellation Policy', 'immonex-kickstart-team' );
 
-			$cancellation_text = wp_sprintf(
-				'<p>%s</p>',
-				str_replace(
-					'[cancellation_policy]',
-					$cancellation_link,
-					$this->config['consent_text_cancellation']
-				)
-			);
+			$privacy_text   = str_replace( '[cancellation_policy]', $cancellation_policy_link, $privacy_text );
+			$mandatory_text = str_replace( '[cancellation_policy]', $cancellation_policy_link, $mandatory_text );
+			$combined_text  = str_replace( '[cancellation_policy]', $cancellation_policy_link, $combined_text );
 		}
 
-		if ( $this->config['spam_prot_enable_turnstile'] ) {
-			Turnstile::add_consent_note( $cancellation_text );
+		if ( 'privacy' === $type ) {
+			return apply_filters( 'inx_the_content', $privacy_text );
+		} elseif ( 'mandatory' === $type ) {
+			return apply_filters( 'inx_the_content', $mandatory_text );
 		}
 
-		if ( 'cancellation' === $type ) {
-			return $cancellation_text;
-		}
-
-		$combined = $privacy_text;
-		if ( ! empty( $cancellation_text ) ) {
-			$combined .= PHP_EOL . $cancellation_text;
-		}
-
-		return $combined;
+		return apply_filters( 'inx_the_content', $combined_text );
 	} // get_consent_text
 
 	/**
@@ -1094,10 +1110,10 @@ class Contact_Form {
 			}
 		}
 
-		return array(
+		return [
 			'recipients' => $recipients_enc,
 			'cc'         => $cc_enc,
-		);
+		];
 	} // get_obfuscated_recipients
 
 	/**
@@ -1116,7 +1132,7 @@ class Contact_Form {
 		}
 
 		$property      = get_post( $property_id );
-		$property_data = array(
+		$property_data = [
 			'post_id'               => $property->ID,
 			'external_id'           => get_post_meta( $property->ID, '_inx_property_id', true ),
 			'obid'                  => get_post_meta( $property->ID, '_openimmo_obid', true ),
@@ -1126,7 +1142,7 @@ class Contact_Form {
 			'primary_agent_name'    => '',
 			'primary_agent_company' => '',
 			'primary_agent_email'   => '',
-		);
+		];
 
 		/**
 		 * Retrieve recipient mail addresses from related agent/agency records.
@@ -1164,12 +1180,12 @@ class Contact_Form {
 		 */
 
 		if ( 0 === count( $mail_recipients ) ) {
-			$email_mapping_names = array(
+			$email_mapping_names = [
 				'kontaktperson.email_direkt',
 				'kontaktperson.email_zentrale',
 				'kontaktperson.email_sonstige.emailart.em_direkt',
 				'kontaktperson.email_sonstige.emailart.em_zentrale',
-			);
+			];
 
 			foreach ( $email_mapping_names as $mapping_name ) {
 				$email = apply_filters(
@@ -1207,11 +1223,11 @@ class Contact_Form {
 	 */
 	private function compose_recipient_lists( $post_type, $post_id, $form_data, $property_data ) {
 		$default_addresses  = $this->get_default_recipients();
-		$property_addresses = isset( $property_data['mail_recipients'] ) ? $property_data['mail_recipients'] : array();
-		$mail_addresses     = array(
-			'recipients' => array(),
+		$property_addresses = isset( $property_data['mail_recipients'] ) ? $property_data['mail_recipients'] : [];
+		$mail_addresses     = [
+			'recipients' => [],
 			'cc'         => $default_addresses['cc'],
-		);
+		];
 
 		// Encoded recipient string submitted with the form data.
 		$form_recipient_string = ! empty( $form_data['recipients_enc'] ) ? $form_data['recipients_enc'] : '';
@@ -1244,12 +1260,12 @@ class Contact_Form {
 				$agent = new Agent( $post_id, $this->config, $this->utils );
 				$email = sanitize_email( $agent->get_element_value( 'email_auto_select' ) );
 
-				$receipt_conf_sender_info = array(
+				$receipt_conf_sender_info = [
 					'type'    => 'agent',
 					'name'    => $agent->get_element_value( 'full_name_incl_title' ),
 					'company' => $agent->get_element_value( 'company' ),
 					'email'   => $email,
-				);
+				];
 
 				if ( $email ) {
 					if ( empty( $mail_addresses['recipients'] ) ) {
@@ -1261,12 +1277,12 @@ class Contact_Form {
 				$agency = new Agency( $post_id, $this->config, $this->utils );
 				$email  = sanitize_email( $agency->get_element_value( 'email' ) );
 
-				$receipt_conf_sender_info = array(
+				$receipt_conf_sender_info = [
 					'type'    => 'agency',
 					'name'    => $agency->get_element_value( 'company' )['raw'],
 					'company' => $agency->get_element_value( 'company' )['raw'],
 					'email'   => $email,
-				);
+				];
 
 				if ( $email ) {
 					if ( empty( $mail_addresses['recipients'] ) ) {
@@ -1275,12 +1291,12 @@ class Contact_Form {
 				}
 				break;
 			default:
-				$receipt_conf_sender_info = array(
+				$receipt_conf_sender_info = [
 					'type'    => 'agent',
 					'name'    => ! empty( $property_data['primary_agent_name'] ) ? $property_data['primary_agent_name'] : '',
 					'company' => ! empty( $property_data['primary_agent_company'] ) ? $property_data['primary_agent_company'] : '',
 					'email'   => ! empty( $property_data['primary_agent_email'] ) ? $property_data['primary_agent_email'] : '',
-				);
+				];
 
 				if (
 					empty( $mail_addresses['recipients'] )
@@ -1291,7 +1307,7 @@ class Contact_Form {
 					 * if no override address is given.
 					 */
 					$primary_agent_address        = array_shift( $property_addresses );
-					$mail_addresses['recipients'] = array( $primary_agent_address );
+					$mail_addresses['recipients'] = [ $primary_agent_address ];
 				}
 		}
 
@@ -1321,11 +1337,11 @@ class Contact_Form {
 
 		return apply_filters(
 			'inx_team_contact_form_notification_recipients',
-			array(
+			[
 				'recipients'               => array_unique( $mail_addresses['recipients'] ),
 				'cc'                       => array_unique( $mail_addresses['cc'] ),
 				'receipt_conf_sender_info' => $receipt_conf_sender_info,
-			),
+			],
 			$form_data,
 			$property_data
 		);
@@ -1344,8 +1360,8 @@ class Contact_Form {
 	 * @return string[] Two recipient arrays (regular recipients and CC).
 	 */
 	private function get_override_recipients( $form_recipient_string, $form_cc_string ) {
-		$override_recipients    = array();
-		$override_cc_recipients = array();
+		$override_recipients    = [];
+		$override_cc_recipients = [];
 
 		if ( $form_recipient_string ) {
 			$form_recipients_string_decode = $this->utils['string']->xor_string(
@@ -1369,10 +1385,10 @@ class Contact_Form {
 			);
 		}
 
-		return array(
+		return [
 			'recipients' => $override_recipients,
 			'cc'         => $override_cc_recipients,
-		);
+		];
 	} // get_override_recipients
 
 	/**
@@ -1383,8 +1399,8 @@ class Contact_Form {
 	 * @return string[] Two recipient arrays (regular recipients and CC).
 	 */
 	private function get_default_recipients() {
-		$fallback_recipients = array();
-		$cc_recipients       = array();
+		$fallback_recipients = [];
+		$cc_recipients       = [];
 
 		if ( ! empty( $this->config['fallback_form_mail_recipients'] ) ) {
 			$fallback_recipients = $this->utils['string']->split_mail_address_string(
@@ -1405,10 +1421,10 @@ class Contact_Form {
 			);
 		}
 
-		return array(
+		return [
 			'recipients' => $fallback_recipients,
 			'cc'         => $cc_recipients,
-		);
+		];
 	} // get_default_recipients
 
 	/**
@@ -1431,7 +1447,7 @@ class Contact_Form {
 
 		$replace = apply_filters(
 			'inx_team_contact_form_notification_subject_variables',
-			array(
+			[
 				'site_title'     => $template_data['site_title'],
 				'post_id'        => ! empty( $template_data['property']['post_id'] ) ?
 					$template_data['property']['post_id'] : '',
@@ -1441,7 +1457,7 @@ class Contact_Form {
 					$template_data['property']['external_id'] : '',
 				'property_title' => ! empty( $template_data['property']['title'] ) ?
 					$template_data['property']['title'] : '',
-			),
+			],
 			$context
 		);
 
@@ -1484,7 +1500,7 @@ class Contact_Form {
 	 * @param mixed $template_data Template source data.
 	 */
 	private function add_prerendered_data( &$template_data ) {
-		$data = array(
+		$data = [
 			'site_title'                => $template_data['site_title'],
 			'site_url'                  => home_url(),
 			'is_property_inquiry'       => false,
@@ -1501,10 +1517,10 @@ class Contact_Form {
 			'admin_mails_as_html'       => $template_data['admin_mails_as_html'],
 			'rcpt_conf_mails_as_html'   => $template_data['rcpt_conf_mails_as_html'],
 			'sender_info'               => ! empty( $template_data['sender_info'] ) ?
-				$template_data['sender_info'] : array(),
-		);
+				$template_data['sender_info'] : [],
+		];
 
-		$data_html                       = array( 'merged_form_data' => '' );
+		$data_html                       = [ 'merged_form_data' => '' ];
 		$data_html['inline_oi_feedback'] = htmlspecialchars( $data['inline_oi_feedback'], ENT_XML1 );
 
 		if ( ! empty( $template_data['property'] ) ) {
@@ -1661,14 +1677,14 @@ class Contact_Form {
 	 * @return string Form scope (basic or extended).
 	 */
 	private function get_scope( $elements = false ) {
-		$valid_scopes  = array( 'basic', 'extended' );
+		$valid_scopes  = [ 'basic', 'extended' ];
 		$default_scope = $this->config['extended_form'] ?
 			'extended' : $valid_scopes[0];
 		if ( empty( $elements ) ) {
 			return $default_scope;
 		}
 
-		foreach ( array( 'scope', 'contact_form_scope' ) as $scope_key ) {
+		foreach ( [ 'scope', 'contact_form_scope' ] as $scope_key ) {
 			$scope = isset( $elements[ $scope_key ] ) ?
 				trim( strtolower( $elements[ $scope_key ] ) ) : '';
 

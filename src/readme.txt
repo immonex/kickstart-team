@@ -1,9 +1,9 @@
 === immonex Kickstart Team ===
 Contributors: immonex
 Tags: immobilien, immobilienmakler, realestate, agent, openimmo
-Requires at least: 5.5
-Tested up to: 7.0
-Stable Tag: 1.10.0
+Requires at least: 6.5
+Tested up to: 7.2
+Stable Tag: 1.11.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -103,11 +103,11 @@ immonex Kickstart Team is free software. Sources, development docs/support and i
 1. Real estate agent list view via shortcode (team page)
 2. Real estate agency detail view including related agent and property lists
 3. Real estate agent detail view including list of related properties
-4. Extended contact section and form on property detail pages
-5. Agent/Contact person widget in property details sidebar
-6. Agency list view in default archive page (Twenty Sixteen theme)
-7. Agent list view in default archive page (Twenty Sixteen theme)
-8. Agency and agent CPT provided by this add-on plugin
+4. Contact section with default form on property detail pages
+5. Contact section with extended form (alternative theme)
+6. Agent/Contact person widget in property details sidebar
+7. Agency list view
+8. Agency and agent CPT provided by this add-on plugin (multilingual)
 9. Inquiry (CPT) list view in WP backend
 10. Agent widget configuration in Customizer
 11. Add-on options (agencies tab)
@@ -115,6 +115,16 @@ immonex Kickstart Team is free software. Sources, development docs/support and i
 13. Add-on options (form spam protection)
 
 == Changelog ==
+
+= 1.11.0 =
+* Release date: 2026-12-07
+* Reworked the unified contact/inquiry contact form (no consent text by default anymore).
+* Added an option to customize the label of the submit button.
+* Added the option to attach PDF files to form data receipt confirmation mails.
+* Optimized the processing of legal notes imported via immonex OpenImmo2WP.
+* Extended default skin to improve compatibility with block-based themes.
+* Optimized the agency list item display.
+* Updated dependencies.
 
 = 1.10.0 =
 * Release date: 2026-08-06
@@ -127,14 +137,6 @@ immonex Kickstart Team is free software. Sources, development docs/support and i
 = 1.9.1 =
 * Release date: 2026-04-09
 * Improved inquiry form compatibility with different autofill solutions.
-* Updated dependencies.
-
-= 1.9.0 =
-* Release date: 2026-03-27
-* Added the option to save form-based inquiry data in the WP database (new CPT).
-* Added support for Cloudflare Turnstile for form spam and bot protection.
-* Added spam protection controls to plugin options.
-* Removed unneccessary geocoding requests.
 * Updated dependencies.
 
 See changelog.txt for the complete version history.

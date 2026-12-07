@@ -115,8 +115,8 @@ $inx_skin_photo = isset( $template_data['elements']['photo'] ) ?
 			<?php endif; ?>
 
 			<?php
-			$inx_skin_displayed_elements = array( 'photo', 'full_name_incl_title', 'position_incl_company' );
-			$inx_skin_displayed_values   = array();
+			$inx_skin_displayed_elements = [ 'photo', 'full_name_incl_title', 'position_incl_company' ];
+			$inx_skin_displayed_values   = [];
 
 			foreach ( $template_data['elements'] as $inx_skin_element_key => $inx_skin_element ) :
 				if (
@@ -145,11 +145,11 @@ $inx_skin_photo = isset( $template_data['elements']['photo'] ) ?
 							// phpcs:ignore
 							$inx_skin_action,
 							'',
-							array(
+							[
 								'origin_post_id'     => $template_data['agent_id'],
 								'contact_form_scope' => $template_data['contact_form_scope'],
 								'is_preview'         => $template_data['is_preview'],
-							)
+							]
 						);
 						continue;
 					}
