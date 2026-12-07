@@ -3,7 +3,7 @@ Contributors: immonex
 Tags: immobilien, immobilienmakler, realestate, agent, openimmo
 Requires at least: 6.5
 Tested up to: 7.2
-Stable Tag: 1.11.0
+Stable Tag: 1.11.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -116,6 +116,10 @@ immonex Kickstart Team is free software. Sources, development docs/support and i
 
 == Changelog ==
 
+= 1.11.1 =
+* Release date: 2026-12-07
+* Fixed a formatting error in a plugin option description.
+
 = 1.11.0 =
 * Release date: 2026-12-07
 * Reworked the unified contact/inquiry contact form (no consent text by default anymore).
@@ -132,11 +136,6 @@ immonex Kickstart Team is free software. Sources, development docs/support and i
 * Added support for limit and limit-page attributes to agent/agency list shortcodes.
 * Improved compatibility with WP 7.1.
 * Changed minimum PHP version to 8.1.
-* Updated dependencies.
-
-= 1.9.1 =
-* Release date: 2026-04-09
-* Improved inquiry form compatibility with different autofill solutions.
 * Updated dependencies.
 
 See changelog.txt for the complete version history.

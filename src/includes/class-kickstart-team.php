@@ -17,7 +17,7 @@ class Kickstart_Team extends \immonex\WordPressFreePluginCore\V2_15_0\Base {
 	const ADDON_TAB_ID               = 'addon_team';
 	const PLUGIN_PREFIX              = 'inx_team_';
 	const PUBLIC_PREFIX              = 'inx-team-';
-	const PLUGIN_VERSION             = '1.11.0';
+	const PLUGIN_VERSION             = '1.11.1';
 	const PLUGIN_HOME_URL            = 'https://de.wordpress.org/plugins/immonex-kickstart-team/';
 	const PLUGIN_DOC_URLS            = [
 		'de' => 'https://docs.immonex.de/kickstart-team/',

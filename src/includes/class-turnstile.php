@@ -62,7 +62,7 @@ class Turnstile {
 		if ( ! $turnstile_note ) {
 			$turnstile_note = wp_sprintf(
 				/* translators: %s = Cloudflare Turnstile privacy policy URL */
-				__( '<em>Cloudflare Turnstile<em> is used to protect this form from spam and bots. <a href="%s" target="_blank">Cloudflare’s privacy policy</a> applies to this service. Further details can be found in our [privacy_policy].', 'immonex-kickstart-team' ),
+				__( '<em>Cloudflare Turnstile</em> is used to protect this form from spam and bots. <a href="%s" target="_blank">Cloudflare’s privacy policy</a> applies to this service. Further details can be found in our [privacy_policy].', 'immonex-kickstart-team' ),
 				__( 'https://www.cloudflare.com/privacypolicy/', 'immonex-kickstart-team' )
 			);
 		}

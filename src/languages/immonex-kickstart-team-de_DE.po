@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: immonex Kickstart Team 1.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/src\n"
-"POT-Creation-Date: 2026-12-02T09:04:38+00:00\n"
-"PO-Revision-Date: 2026-12-02 10:05+0100\n"
+"POT-Creation-Date: 2026-12-07T11:27:42+00:00\n"
+"PO-Revision-Date: 2026-12-07 12:28+0100\n"
 "Last-Translator: \n"
 "Language-Team: Carsten Scheuer <scheuer@inveris.de>\n"
 "Language: de\n"
@@ -1906,7 +1906,7 @@ msgstr "Herr"
 #: includes/class-turnstile.php:65
 #, php-format
 msgid ""
-"<em>Cloudflare Turnstile<em> is used to protect this form from spam and "
+"<em>Cloudflare Turnstile</em> is used to protect this form from spam and "
 "bots. <a href=\"%s\" target=\"_blank\">Cloudflare’s privacy policy</a> "
 "applies to this service. Further details can be found in our "
 "[privacy_policy]."
@@ -1930,12 +1930,12 @@ msgstr "Kontaktperson"
 #, php-format
 msgid ""
 "This should be a single term in its plural form and in the site's "
-"<strong>main language</strong> (usually <strong>%1$s</strong>). If empty, "
-"<em>%2$s</em> will be used as base slug."
+"<strong>main language</strong> (usually <code>%1$s</code>). If empty, "
+"<code>%2$s</code> will be used as base slug."
 msgstr ""
 "Dies sollte ein einzelner Begriff in seiner Pluralform und in der "
-"<strong>Hauptsprache</strong> der Website sein (normalerweise <strong>%1$s</"
-"strong>). Falls leer, wird <em>%2$s</em> als Basis-Slug verwendet."
+"<strong>Hauptsprache</strong> der Website sein (normalerweise <code>%1$s</"
+"code>). Falls leer, wird <code>%2$s</code> als Basis-Slug verwendet."
 
 #: includes/class-wp-bootstrap.php:118
 msgid "Add New Agency"
@@ -2605,7 +2605,7 @@ msgstr "Alle Agenturen"
 msgid "No agencies found."
 msgstr "Keine Agenturen gefunden."
 
-#: skins/default/agency-list/item.php:124
+#: skins/default/agency-list/item.php:125
 msgid "Team & Offers"
 msgstr "Team & Angebote"
 

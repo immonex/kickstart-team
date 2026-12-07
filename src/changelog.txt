@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.11.1 =
+* Release date: 2026-12-07
+* Fixed a formatting error in a plugin option description.
+
 = 1.11.0 =
 * Release date: 2026-12-07
 * Reworked the unified contact/inquiry contact form (no consent text by default anymore).
